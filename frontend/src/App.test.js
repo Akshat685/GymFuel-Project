@@ -3,12 +3,12 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { configureStore } from '@reduxjs/toolkit';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import axios from 'axios';
+import axios from './lib/api';
 import Login from './Pages/Login';
 import authReducer from './redux/authSlice';
 import { canRenderScene } from './components/fuel/FuelHero';
 
-jest.mock('axios', () => ({ post: jest.fn() }));
+jest.mock('./lib/api', () => ({ __esModule: true, default: { post: jest.fn() }, apiError: error => error.response?.data?.message || 'Request failed' }));
 jest.mock('react-toastify', () => ({ toast: { success: jest.fn() } }));
 
 beforeEach(() => {
@@ -52,7 +52,7 @@ test('failed authentication remains readable and permits another attempt', async
 });
 
 test('successful authentication retains the existing token and dashboard flow', async () => {
-  axios.post.mockResolvedValueOnce({ data: { token: 'test-token', email: 'test@example.com', username: 'Test' } });
+  axios.post.mockResolvedValueOnce({ data: { token: 'test-token', user: { email: 'test@example.com', username: 'Test' } } });
   renderLogin();
   fireEvent.change(screen.getByLabelText('Email address'), { target: { value: 'test@example.com' } });
   fireEvent.change(screen.getByLabelText('Password', { exact: true }), { target: { value: 'test-password' } });

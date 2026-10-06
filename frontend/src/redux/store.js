@@ -13,16 +13,19 @@ import dietReducer from '../features/customers/dietSlice';
 const persistConfig = {
   key: 'root',
   storage,
+  whitelist: ['auth'],
 };
 
 // Combine reducers
-const rootReducer = combineReducers({
+const combinedReducer = combineReducers({
   auth: authReducer,
   customers: customerReducer,
   nutrition: nutritionReducer,
   dietCategories: dietCategoryReducer,
   diets: dietReducer,
 });
+
+const rootReducer = (state, action) => combinedReducer(action.type === 'auth/logout' ? undefined : state, action);
 
 // Create a persisted reducer
 const persistedReducer = persistReducer(persistConfig, rootReducer);

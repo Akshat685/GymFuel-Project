@@ -1,3 +1,4 @@
+import { requireAuth } from '../middleware/requireAuth.js';
 // dietCategoryRoutes.js
 import express from 'express';
 import {
@@ -9,6 +10,7 @@ import {
   } from '../controllers/dietCategoryController.js'; // Make sure to include the .js extension
   
 const router = express.Router();
+router.use(requireAuth);
 
 // Route to create a new diet category
 router.post('/',addDietCategory );

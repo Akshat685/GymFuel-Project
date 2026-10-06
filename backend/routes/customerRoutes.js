@@ -1,7 +1,9 @@
+import { requireAuth } from '../middleware/requireAuth.js';
 import express from 'express';
 import { createCustomer, getCustomers, getCustomerById, updateCustomer, deleteCustomer } from '../controllers/customerController.js';
 
 const router = express.Router();
+router.use(requireAuth);
 
 // Create a new customer
 router.post('/', createCustomer);

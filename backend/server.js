@@ -18,13 +18,10 @@ let isConnected = false; // Flag to track connection
 
 const connectDB = async () => {
     if (isConnected) {
-        console.log("MongoDB is already connected.");
         return; // Prevent multiple connections
     }
 
     try {
-        console.log('Attempting MongoDB connection...');
-        console.log('URI starts with:', mongoURI ? mongoURI.substring(0, 20) + '...' : 'UNDEFINED');
         
         await mongoose.connect(mongoURI, {
             serverSelectionTimeoutMS: 10000, // Timeout after 10 seconds
@@ -33,10 +30,8 @@ const connectDB = async () => {
 
         // Test the connection with an actual DB operation
         await mongoose.connection.db.admin().ping();
-        console.log('MongoDB ping successful - connection fully verified');
 
         isConnected = true; // Set flag to true after successful connection
-        console.log('MongoDB connected successfully');
     } catch (error) {
         console.error('MongoDB connection error:', error.message);
         isConnected = false; // Reset flag if connection fails
@@ -64,7 +59,6 @@ app.use('/api/diets', dietRoutes);
 const PORT = process.env.PORT || 5000;
 if (!process.env.VERCEL) {
     app.listen(PORT, () => {
-        console.log(`Server is running on port ${PORT}`);
     });
 }
 

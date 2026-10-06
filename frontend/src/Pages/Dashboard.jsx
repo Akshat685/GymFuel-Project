@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchNutrition } from '../features/customers/nutritionSlice';
 import { fetchDietCategories } from '../features/customers/dietCategorySlice';
@@ -11,6 +11,7 @@ import FitnessCenterIcon from '@mui/icons-material/FitnessCenter';
 import { fetchCustomers } from '../features/customers/customerSlice';
 import { AppBar, Toolbar, Typography } from '@mui/material';
 import '../styles/Dashboard.css';
+import { adultBmi, selectMeals } from '../lib/planning';
 
 const Dashboard = () => {
     const dispatch = useDispatch();
@@ -20,273 +21,39 @@ const Dashboard = () => {
     const diets = useSelector((state) => state.diets.diets);
 
     const [selectedCustomerId, setSelectedCustomerId] = useState('');
-    const [selectedCustomerBMI, setSelectedCustomerBMI] = useState(null);
-    const [bmiCategory, setBmiCategory] = useState('');
-    const [proteinNeeds, setProteinNeeds] = useState(null);
-    const [suggestedMeals, setSuggestedMeals] = useState([]);
+    const [weightGoal, setWeightGoal] = useState(0);
+    const [goalType, setGoalType] = useState('');
     const [isLoading, setIsLoading] = useState(true);
-    const [weightGoalMeals, setWeightGoalMeals] = useState([]);
-
-    // New state variables for weight goal
-    const [weightGoal, setWeightGoal] = useState(0); // Weight goal (1 to 5 kg)
-    const [goalType, setGoalType] = useState(''); // Goal type (gain or loss)
-
-    // Fetch initial data
-    useEffect(() => {
-        const loadData = async () => {
-            setIsLoading(true);
-            try {
-                await Promise.all([
-                    dispatch(fetchNutrition()),
-                    dispatch(fetchDietCategories()),
-                    dispatch(fetchDiets()),
-                    dispatch(fetchCustomers())
-                ]);
-            } catch (error) {
-                console.error("Error loading data:", error);
-            } finally {
-                setIsLoading(false);
-            }
-        };
-
-        loadData();
+    const [loadError, setLoadError] = useState('');
+    const loadData = useCallback(async () => {
+        setIsLoading(true); setLoadError('');
+        const results = await Promise.allSettled([fetchNutrition, fetchDietCategories, fetchDiets, fetchCustomers].map(fetch => dispatch(fetch()).unwrap()));
+        if (results.some(result => result.status === 'rejected')) setLoadError('Some workspace data could not be loaded. Please try again.');
+        setIsLoading(false);
     }, [dispatch]);
-
-    // Calculate meal counts
-    const countMealsByCategory = () => {
-        try {
-            const mealCounts = {};
-
-            if (!diets || !dietCategories) {
-                console.log("Waiting for diets or categories to load");
-                return {};
-            }
-
-            diets.forEach(diet => {
-                const category = dietCategories.find(cat => cat._id === diet.category);
-                const categoryName = category ? category.name : 'Uncategorized';
-                mealCounts[categoryName] = (mealCounts[categoryName] || 0) + 1;
-            });
-
-            return mealCounts;
-        } catch (error) {
-            console.error("Error counting meals:", error);
-            return {};
-        }
-    };
-
-    // Effect to calculate BMI and protein needs when a customer is selected
-    useEffect(() => {
-        const selectedCustomer = customers.find(customer => customer._id === selectedCustomerId);
-
-        if (selectedCustomer) {
-            const { weight, height } = selectedCustomer;
-            const heightInMeters = parseFloat(height) / 100;
-            const weightNum = parseFloat(weight);
-
-            if (!isNaN(weightNum) && !isNaN(heightInMeters) && weightNum > 0 && heightInMeters > 0) {
-                const bmi = weightNum / (heightInMeters ** 2);
-                setSelectedCustomerBMI(bmi.toFixed(2));
-                setBmiCategory(getBmiCategory(bmi));
-                const protein = weightNum * 1.6;
-                setProteinNeeds(protein.toFixed(2));
-                fetchSuggestedMeals(protein);
-            }
-        } else {
-            resetStates();
-        }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [selectedCustomerId, customers]);
-
-    // Fetch suggested meals based on protein needs
-    const fetchSuggestedMeals = (proteinTarget) => {
-        try {
-            const maintenanceCategory = dietCategories.find(cat => cat.name === 'Maintenance');
-            if (!maintenanceCategory) {
-                console.log("Maintenance category not found");
-                return;
-            }
-    
-            const maintenanceMeals = diets.filter(diet => diet.category === maintenanceCategory._id);
-            let totalProtein = 0;
-            const selectedMeals = [];
-            const mealOrder = ['Breakfast', 'Snack', 'Lunch', 'Snack', 'Dinner']; // Desired sequence with an extra Snack
-            const selectedFoodItems = new Set(); // To track selected food items
-    
-            // Continue looping until the protein target is met
-            while (totalProtein < proteinTarget) {
-                // Iterate over the meal order
-                for (const mealType of mealOrder) {
-                    // Find meals of the current type that haven't been selected yet
-                    // eslint-disable-next-line no-loop-func
-                const availableMeals = maintenanceMeals.filter(meal =>
-                        meal.mealType === mealType &&
-                        !selectedFoodItems.has(meal.foodItem) &&
-                        totalProtein < proteinTarget
-                    );
-    
-                    // If there are available meals of this type
-                    if (availableMeals.length > 0) {
-                        // Select the first available meal
-                        const meal = availableMeals[0]; // Select the first available meal
-                        totalProtein += parseFloat(meal.protein);
-                        selectedMeals.push(meal);
-                        selectedFoodItems.add(meal.foodItem); // Mark this food item as selected
-                    }
-                }
-            }
-    
-            setSuggestedMeals(selectedMeals);
-        } catch (error) {
-            console.error("Error fetching suggested meals:", error);
-            setSuggestedMeals([]);
-        }
-    };
-
-
-  const fetchWeightGoalMeals = () => {
-    try {
-        const proteinNeeds = calculateProteinNeeds();
-        if (!proteinNeeds) return;
-
-        const categoryName = goalType === 'gain' ? 'Weight Gain' : 'Weight Loss';
-        const category = dietCategories.find(cat => cat.name === categoryName);
-
-        if (!category) {
-            console.log(`${categoryName} category not found`);
-            return;
-        }
-
-        const mealsForGoal = diets.filter(diet =>
-            diet.category === category._id &&
-            parseFloat(diet.protein) <= parseFloat(proteinNeeds)
-        );
-
-        let totalProtein = 0;
-        const selectedMeals = [];
-        const mealOrder = ['Breakfast', 'Snack', 'Lunch', 'Snack', 'Dinner']; // Desired sequence
-        const selectedFoodItems = new Set(); // To track selected food items
-
-        // Continue looping until the protein target is met
-        while (totalProtein < proteinNeeds) {
-            // Iterate over the meal order
-            for (const mealType of mealOrder) {
-                // Find meals of the current type that haven't been selected yet
-                // eslint-disable-next-line no-loop-func
-                const availableMeals = mealsForGoal.filter(meal =>
-                    meal.mealType === mealType &&
-                    !selectedFoodItems.has(meal.foodItem) &&
-                    totalProtein < proteinNeeds
-                );
-
-                // If there are available meals of this type
-                if (availableMeals.length > 0) {
-                    // Select the first available meal
-                    const meal = availableMeals[0]; // Select the first available meal
-                    totalProtein += parseFloat(meal.protein);
-                    selectedMeals.push(meal);
-                    selectedFoodItems.add(meal.foodItem); // Mark this food item as selected
-                }
-            }
-        }
-
-        setWeightGoalMeals(selectedMeals);
-    } catch (error) {
-        console.error("Error fetching meals for weight goal:", error);
-        setWeightGoalMeals([]);
-    }
-};
-
-    const calculateProteinNeeds = () => {
-        const selectedCustomer = customers.find(customer => customer._id === selectedCustomerId);
-        if (!selectedCustomer || !goalType) return null;
-
-        const weightNum = parseFloat(selectedCustomer.weight);
-
-        if (goalType === 'gain') {
-            return (weightNum * 2.1).toFixed(2);  // Increased protein for weight gain
-        } else if (goalType === 'loss') {
-            return (weightNum * 1.5).toFixed(2);  // Higher protein for weight loss
-        }
-        return (weightNum * 2.2).toFixed(2);  // Default protein needs
-    };
-
-
-   
-
-    useEffect(() => {
-        if (weightGoal && goalType) {
-            fetchWeightGoalMeals();
-        } else {
-            setWeightGoalMeals([]);
-        }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [weightGoal, goalType]);
-
-    // Handle customer selection
-    const handleCustomerChange = (event) => {
-        setSelectedCustomerId(event.target.value);
-    };
-
-    // Get BMI category
-    const getBmiCategory = (bmi) => {
-        if (bmi < 18.5) return 'Underweight';
-        if (bmi < 24.9) return 'Normal weight';
-        if (bmi < 29.9) return 'Overweight';
-        return 'Obesity';
-    };
-
-    // Reset states function
-    const resetStates = () => {
-        setSelectedCustomerBMI(null);
-        setBmiCategory('');
-        setProteinNeeds(null);
-        setSuggestedMeals([]);
-    };
-
-    // Card data for dashboard display
-    const cardData = [
-        {
-            title: 'Customer List',
-            description: `Manage your customer details effectively. (${customers.length} customers)`,
-            icon: <GroupIcon sx={{ fontSize: 40, color: '#1976d2' }} />,
-            background: '#E3F2FD',
-        },
-        {
-            title: 'Nutrition',
-            description: `View and edit nutrition details easily. (${nutritionItems.length} items)`,
-            icon: <RestaurantIcon sx={{ fontSize: 40, color: '#388E3C' }} />,
-            background: '#E8F5E9',
-        },
-        {
-            title: 'Diet Categories',
-            description: `Total Diet Categories: ${dietCategories.length}`,
-            icon: <CategoryIcon sx={{ fontSize: 40, color: '#F57C00' }} />,
-            background: '#FFF3E0',
-        },
-        {
-            title: 'Diet Plans',
-            description: (
-                <div>
-                    Diet plans according to Diet Category <br />
-                    {isLoading ? (
-                        <span>Loading...</span>
-                    ) : (
-                        Object.entries(countMealsByCategory()).map(([category, count]) => (
-                            <span key={category} className="category-count">
-                                <span>{category}:</span> {count} meals<br />
-                            </span>
-                        ))
-                    )}
-                </div>
-            ),
-            icon: <FitnessCenterIcon sx={{ fontSize: 40, color: '#D32F2F' }} />,
-            background: '#FFEBEE',
-        },
-    ];
+    useEffect(() => { loadData(); }, [loadData]);
+    const selectedCustomer = customers.find(customer => customer._id === selectedCustomerId);
+    const bmi = adultBmi(selectedCustomer);
+    const selectedCustomerBMI = bmi?.value ?? null;
+    const bmiCategory = bmi?.category ?? '';
+    const proteinNeeds = Number(selectedCustomer?.weight) > 0 ? (Number(selectedCustomer.weight) * 1.6).toFixed(1) : null;
+    const calculateProteinNeeds = () => selectedCustomer && goalType ? (Number(selectedCustomer.weight) * (goalType === 'gain' ? 2.1 : 1.5)).toFixed(1) : null;
+    const goalProtein = calculateProteinNeeds();
+    const suggestedMeals = useMemo(() => {
+        const category = dietCategories.find(cat => cat.name.toLowerCase() === 'maintenance');
+        return selectMeals(diets.filter(diet => diet.category === category?._id), proteinNeeds);
+    }, [dietCategories, diets, proteinNeeds]);
+    const weightGoalMeals = useMemo(() => {
+        if (!weightGoal || !goalType) return [];
+        const category = dietCategories.find(cat => cat.name.toLowerCase() === (goalType === 'gain' ? 'weight gain' : 'weight loss'));
+        return selectMeals(diets.filter(diet => diet.category === category?._id), goalProtein);
+    }, [diets, dietCategories, weightGoal, goalType, goalProtein]);
+    const countMealsByCategory = () => Object.fromEntries(dietCategories.map(category => [category.name, diets.filter(diet => diet.category === category._id).length]));
+    const handleCustomerChange = event => setSelectedCustomerId(event.target.value);
 
     return (
         <Container className="dashboard-3d">
+            {loadError && <div className="workspace-error" role="alert">{loadError} <button type="button" onClick={loadData}>Retry</button></div>}
             <div style={{ marginBottom: '20px' }}>
                 <AppBar position="static">
                     <Toolbar>
@@ -384,7 +151,7 @@ const Dashboard = () => {
                                 <div>
                                     <div className="bmi-indicator">
                                         <div>
-                                            <div className={`bmi-value bmi-value--${bmiCategory.toLowerCase().replace(' ', '')}`}>
+                                            <div className={`bmi-value bmi-value--${bmiCategory.toLowerCase().replaceAll(' ', '')}`}>
                                                 {selectedCustomerBMI}
                                             </div>
                                             <div className={`bmi-category`} style={{color: '#94A3B8'}}>
@@ -410,7 +177,7 @@ const Dashboard = () => {
                             </Card.Title>
                             {proteinNeeds !== null && (
                                 <div className="protein-needs">
-                                    Protein Target: {proteinNeeds}g
+                                    Planning estimate: {proteinNeeds}g
                                 </div>
                             )}
                             <div style={{ maxHeight: '220px', overflowY: 'auto' }}>
@@ -486,7 +253,7 @@ const Dashboard = () => {
                                         </div>
                                         <div className="weight-target__label">{goalType === 'gain' ? 'Weight Gain' : 'Weight Loss'}</div>
                                         <div className="weight-target__time">
-                                            ~{Math.round(weightGoal * 7)} days estimated
+                                            Review the target with your customer
                                         </div>
                                     </div>
                                 </div>
@@ -503,7 +270,7 @@ const Dashboard = () => {
                                 Meals Based on Weight Goal
                             </Card.Title>
                             <div className="protein-needs">
-                                Required Daily Protein: {calculateProteinNeeds() || '—'}g
+                                Planning protein estimate: {calculateProteinNeeds() || '—'}g
                             </div>
                             <div style={{ maxHeight: '220px', overflowY: 'auto' }}>
                                 <Table hover responsive className="mb-0">

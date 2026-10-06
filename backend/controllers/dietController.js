@@ -40,14 +40,11 @@ export const getDietPlans = async (req, res) => {
 // Update a diet plan by ID
 export const updateDietPlan = async (req, res) => {
     const { id } = req.params;
-    console.log("Received ID:", id); // Debugging the ID
 
     const { mealType, foodItem, servingSize, calories, protein, carbs, fats, fiber, notes, category } = req.body;
-    console.log("Received Payload:", req.body); // Debugging the request body
 
     try {
         const existingDietPlan = await DietPlan.findById(id);
-        console.log("Existing Diet Plan:", existingDietPlan); // Check if the diet plan exists
 
         if (!existingDietPlan) {
             return res.status(404).json({ message: "Diet plan not found" });
@@ -70,7 +67,6 @@ export const updateDietPlan = async (req, res) => {
         }
 
         const updatedDietPlan = await existingDietPlan.save();
-        console.log("Updated Diet Plan:", updatedDietPlan); // Debug the updated object
 
         res.status(200).json({
             message: "Diet plan updated successfully",

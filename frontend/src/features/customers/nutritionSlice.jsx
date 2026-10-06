@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import axios from 'axios';
+import axios from '../../lib/api';
 
 // API Base URL
 const API_URL = '/api/nutrition';
@@ -31,6 +31,8 @@ const nutritionSlice = createSlice({
   reducers: {},
   extraReducers: (builder) => {
     builder
+      .addCase(fetchNutrition.pending, state => { state.status = 'loading'; state.error = null; })
+      .addCase(fetchNutrition.rejected, (state, action) => { state.status = 'failed'; state.error = action.error.message; })
       .addCase(fetchNutrition.fulfilled, (state, action) => {
         state.items = action.payload;
         state.status = 'succeeded';
@@ -40,7 +42,7 @@ const nutritionSlice = createSlice({
       })
       .addCase(updateNutrition.fulfilled, (state, action) => {
         const index = state.items.findIndex(item => item._id === action.payload._id);
-        state.items[index] = action.payload;
+        if (index !== -1) state.items[index] = action.payload;
       })
       .addCase(deleteNutrition.fulfilled, (state, action) => {
         state.items = state.items.filter(item => item._id !== action.payload);

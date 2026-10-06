@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios from '../../lib/api';
 
 const API_URL = '/api/customers';
 

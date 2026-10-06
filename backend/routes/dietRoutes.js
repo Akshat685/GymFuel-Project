@@ -1,3 +1,4 @@
+import { requireAuth } from '../middleware/requireAuth.js';
 import express from 'express';
 import {
     createDietPlan,
@@ -7,6 +8,7 @@ import {
 } from '../controllers/dietController.js';
 
 const router = express.Router();
+router.use(requireAuth);
 
 // Create a new diet plan
 router.post('/', createDietPlan);

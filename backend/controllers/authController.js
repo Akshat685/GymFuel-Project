@@ -2,52 +2,32 @@ import User from '../models/userModel.js';
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
 
-// User Registration
 export const registerUser = async (req, res) => {
-    const { username, email, password } = req.body;
-    console.log("Registering user:", { username, email }); // Debug logging
-    try {
-        const existingUser = await User.findOne({ email });
-        if (existingUser) {
-            console.log("User already exists:", email); // Debug logging
-            return res.status(400).json({ message: 'User already exists' });
-        }
-
-        const hashedPassword = await bcrypt.hash(password, 10);
-        const user = new User({ username, email, password: hashedPassword });
-        await user.save();
-
-        res.status(201).json({ message: "User created successfully" });
-    } catch (error) {
-        console.error("Error during user registration:", error); // Debug logging
-        res.status(500).json({ message: error.message });
-    }
+  const { username, email, password } = req.body;
+  if (typeof username !== 'string' || !username.trim() || typeof email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) || typeof password !== 'string' || password.length < 8 || Buffer.byteLength(password, 'utf8') > 72) {
+    return res.status(400).json({ message: 'Enter a name, a valid email, and a password of at least 8 characters (up to 72 UTF-8 bytes).' });
+  }
+  try {
+    const normalizedEmail = email.trim().toLowerCase();
+    if (await User.findOne({ email: normalizedEmail })) return res.status(409).json({ message: 'An account with this email already exists.' });
+    const user = new User({ username: username.trim(), email: normalizedEmail, password: await bcrypt.hash(password, 10) });
+    await user.save();
+    res.status(201).json({ message: 'Account created successfully.' });
+  } catch (error) {
+    res.status(error.code === 11000 ? 409 : 500).json({ message: error.code === 11000 ? 'An account with this email already exists.' : 'Unable to create your account. Please try again.' });
+  }
 };
 
-// User Login
 export const loginUser = async (req, res) => {
-    const { email, password } = req.body;
-
-    try {
-        const user = await User.findOne({ email });
-        if (!user) {
-            console.log("Invalid credentials for email:", email); // Debug logging
-            return res.status(401).json({ message: 'Invalid credentials' });
-        }
-
-        const isPasswordValid = await bcrypt.compare(password, user.password);
-        if (!isPasswordValid) {
-            console.log("Invalid password for email:", email); // Debug logging
-            return res.status(401).json({ message: 'Invalid credentials' });
-        }
-
-        const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '10h' });
-        res.status(200).json({
-            token,
-            user: { id: user._id, username: user.username, email: user.email }
-        });
-    } catch (error) {
-        console.error("Error during user login:", error); // Debug logging
-        res.status(500).json({ message: error.message });
-    }
+  const { email, password } = req.body;
+  if (typeof email !== 'string' || typeof password !== 'string' || !email.trim() || !password) return res.status(400).json({ message: 'Email and password are required.' });
+  if (!process.env.JWT_SECRET) return res.status(503).json({ message: 'Authentication is temporarily unavailable.' });
+  try {
+    const user = await User.findOne({ email: email.trim().toLowerCase() });
+    if (!user || !(await bcrypt.compare(password, user.password))) return res.status(401).json({ message: 'Invalid credentials' });
+    const token = jwt.sign({ id: String(user._id) }, process.env.JWT_SECRET, { algorithm: 'HS256', expiresIn: '10h' });
+    res.json({ token, user: { id: user._id, username: user.username, email: user.email } });
+  } catch {
+    res.status(500).json({ message: 'Unable to sign in. Please try again.' });
+  }
 };

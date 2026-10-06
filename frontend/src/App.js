@@ -1,4 +1,6 @@
-import React from "react";
+import React, { useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { logout } from "./redux/authSlice";
 import { BrowserRouter as Router, Route, Routes, Navigate, Outlet } from "react-router-dom";
 import Sidebar from "./components/SideBar";
 import Navbar from "./components/Navbar";
@@ -45,7 +47,10 @@ const ProtectedRoute = ({ children }) => {
   return token ? children : <Navigate to="/" />;
 };
 
-const App = () => (
+const App = () => {
+  const dispatch = useDispatch();
+  useEffect(() => { const expire = () => dispatch(logout()); window.addEventListener('gymfuel:session-expired', expire); return () => window.removeEventListener('gymfuel:session-expired', expire); }, [dispatch]);
+  return (
   <PageTitleProvider> 
     <Router>
       <Routes>
@@ -124,5 +129,6 @@ const App = () => (
     </Router>
   </PageTitleProvider>
 );
+};
 
 export default App;

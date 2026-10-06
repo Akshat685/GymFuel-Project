@@ -1,7 +1,9 @@
+import { requireAuth } from '../middleware/requireAuth.js';
 import express from 'express';
 import { createNutrition, getNutrition, getOneNutrition, updateNutrition, deleteNutrition } from '../controllers/nutritionController.js';
 
 const router = express.Router();
+router.use(requireAuth);
 
 // Create a new nutrition item
 router.post('/', createNutrition);

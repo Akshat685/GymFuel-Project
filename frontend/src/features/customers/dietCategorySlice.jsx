@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import axios from 'axios';
+import axios from '../../lib/api';
 
 // Async thunk to fetch all diet categories
 export const fetchDietCategories = createAsyncThunk(
@@ -9,7 +9,7 @@ export const fetchDietCategories = createAsyncThunk(
       const response = await axios.get('/api/dietcategory');
       return response.data;
     } catch (error) {
-      return rejectWithValue(error.response.data);
+      return rejectWithValue(error.response?.data?.message || error.response?.data?.error || 'Unable to load categories. Please try again.');
     }
   }
 );
@@ -20,9 +20,9 @@ export const addCategory = createAsyncThunk(
   async (category, { rejectWithValue }) => {
     try {
       const response = await axios.post('/api/dietcategory', category);
-      return response.data;
+      return response.data.newCategory;
     } catch (error) {
-      return rejectWithValue(error.response.data);
+      return rejectWithValue(error.response?.data?.message || error.response?.data?.error || 'Unable to load categories. Please try again.');
     }
   }
 );
@@ -33,9 +33,9 @@ export const updateCategory = createAsyncThunk(
   async ({ id, updatedCategory }, { rejectWithValue }) => {
     try {
       const response = await axios.put(`/api/dietcategory/${id}`, updatedCategory);
-      return response.data;
+      return response.data.updatedCategory;
     } catch (error) {
-      return rejectWithValue(error.response.data);
+      return rejectWithValue(error.response?.data?.message || error.response?.data?.error || 'Unable to load categories. Please try again.');
     }
   }
 );
@@ -48,7 +48,7 @@ export const deleteCategory = createAsyncThunk(
       await axios.delete(`/api/dietcategory/${id}`);
       return id;
     } catch (error) {
-      return rejectWithValue(error.response.data);
+      return rejectWithValue(error.response?.data?.message || error.response?.data?.error || 'Unable to load categories. Please try again.');
     }
   }
 );

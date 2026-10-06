@@ -1,7 +1,7 @@
 // src/slices/dietSlice.js
 
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import axios from "axios";
+import axios from '../../lib/api';
 
 export const fetchDiets = createAsyncThunk("diets/fetchDiets", async () => {
     const response = await axios.get("/api/diets");
@@ -10,7 +10,7 @@ export const fetchDiets = createAsyncThunk("diets/fetchDiets", async () => {
 
 export const createDiet = createAsyncThunk("diets/createDiet", async (newDiet) => {
     const response = await axios.post("/api/diets", newDiet);
-    return response.data;
+    return response.data.dietPlan;
 });
 
 export const updateDiet = createAsyncThunk("diets/updateDiet", async (diet) => {
@@ -29,7 +29,7 @@ export const updateDiet = createAsyncThunk("diets/updateDiet", async (diet) => {
         category,  // Ensure category is sent with the request
     });
 
-    return response.data;
+    return response.data.dietPlan;
 });
 
 export const deleteDiet = createAsyncThunk("diets/deleteDiet", async (id) => {
@@ -92,7 +92,6 @@ const dietSlice = createSlice({
                 state.status = "loading";
             })
             .addCase(fetchDiets.fulfilled, (state, action) => {
-                console.log("Fetched Diets:", action.payload); // Debug the payload
                 state.status = "succeeded";
                 state.diets = action.payload;
             })

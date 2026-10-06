@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import axios from 'axios';
+import axios from '../../lib/api';
 
 const API_URL = '/api/customers';
 
@@ -32,26 +32,29 @@ const customerSlice = createSlice({
     initialState: {
         customers: [],
         loading: false,
+        error: null,
     },
     reducers: {},
     extraReducers: (builder) => {
         builder
             .addCase(fetchCustomers.pending, (state) => {
                 state.loading = true;
+                state.error = null;
             })
             .addCase(fetchCustomers.fulfilled, (state, action) => {
                 state.loading = false;
                 state.customers = action.payload;
             })
-            .addCase(fetchCustomers.rejected, (state) => {
+            .addCase(fetchCustomers.rejected, (state, action) => {
                 state.loading = false;
+                state.error = action.error.message;
             })
             .addCase(createCustomer.fulfilled, (state, action) => {
                 state.customers.push(action.payload);
             })
             .addCase(updateCustomer.fulfilled, (state, action) => {
                 const index = state.customers.findIndex((c) => c._id === action.payload._id);
-                state.customers[index] = action.payload;
+                if (index !== -1) state.customers[index] = action.payload;
             })
             .addCase(deleteCustomer.fulfilled, (state, action) => {
                 state.customers = state.customers.filter((c) => c._id !== action.payload);

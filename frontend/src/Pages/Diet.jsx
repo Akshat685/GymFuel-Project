@@ -12,7 +12,7 @@ import {
     Col,
     Alert,
 } from "react-bootstrap";
-import axios from 'axios';
+import axios from '../lib/api';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import "../styles/diet.css";
