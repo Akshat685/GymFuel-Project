@@ -39,7 +39,7 @@ const store = configureStore({
     getDefaultMiddleware({
       serializableCheck: false, // Disable serializable check for persistence
     }),
-  devTools: process.env.NODE_ENV !== 'production', // Enable Redux DevTools only in development
+  devTools: import.meta.env.DEV, // Enable Redux DevTools only in development
 });
 
 // Create a persistor

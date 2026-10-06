@@ -1,83 +1,73 @@
 [
   {
-    "file": "build/static/js/161.ef73e939.chunk.js",
-    "bytes": 72973,
-    "gzipBytes": 21442
+    "file": "build/static/js/AppShell-C0eHgVHL.js",
+    "bytes": 19611,
+    "gzipBytes": 6967
   },
   {
-    "file": "build/static/js/318.8c8c5958.chunk.js",
-    "bytes": 30237,
-    "gzipBytes": 9394
+    "file": "build/static/js/CustomerManagement-14pNT8jN.js",
+    "bytes": 2582,
+    "gzipBytes": 1099
   },
   {
-    "file": "build/static/js/329.79d72916.chunk.js",
-    "bytes": 9923,
-    "gzipBytes": 3609
+    "file": "build/static/js/Dashboard-CczY9w2o.js",
+    "bytes": 6103,
+    "gzipBytes": 2300
   },
   {
-    "file": "build/static/js/471.68d73a31.chunk.js",
-    "bytes": 925883,
-    "gzipBytes": 238219
+    "file": "build/static/js/Diet-OmbIQVbT.js",
+    "bytes": 2944,
+    "gzipBytes": 1435
   },
   {
-    "file": "build/static/js/534.d150552c.chunk.js",
-    "bytes": 8467,
-    "gzipBytes": 2996
+    "file": "build/static/js/DietCategory-BsC-J34P.js",
+    "bytes": 1005,
+    "gzipBytes": 600
   },
   {
-    "file": "build/static/js/677.095c7e2c.chunk.js",
-    "bytes": 14889,
-    "gzipBytes": 5085
+    "file": "build/static/js/FuelModel-pwNDnR0S.js",
+    "bytes": 72267,
+    "gzipBytes": 21259
   },
   {
-    "file": "build/static/js/719.4180d81c.chunk.js",
-    "bytes": 11615,
-    "gzipBytes": 4211
+    "file": "build/static/js/FuelScene-BJcQezpC.js",
+    "bytes": 877829,
+    "gzipBytes": 230563
   },
   {
-    "file": "build/static/js/725.ea7c1118.chunk.js",
-    "bytes": 100715,
-    "gzipBytes": 34237
+    "file": "build/static/js/index-BkXZz4OK.js",
+    "bytes": 287162,
+    "gzipBytes": 94877
   },
   {
-    "file": "build/static/js/741.69dceb04.chunk.js",
-    "bytes": 3658,
-    "gzipBytes": 1554
+    "file": "build/static/js/Modal-BieDgowY.js",
+    "bytes": 91039,
+    "gzipBytes": 31931
   },
   {
-    "file": "build/static/js/764.bd529a63.chunk.js",
-    "bytes": 3586,
-    "gzipBytes": 1605
+    "file": "build/static/js/Nutrition-DGDZ1-yp.js",
+    "bytes": 2224,
+    "gzipBytes": 1056
   },
   {
-    "file": "build/static/js/779.ca982646.chunk.js",
-    "bytes": 6217,
-    "gzipBytes": 2436
+    "file": "build/static/js/planning-CuLrcG40.js",
+    "bytes": 1025,
+    "gzipBytes": 571
   },
   {
-    "file": "build/static/js/821.f656c4b5.chunk.js",
-    "bytes": 17332,
-    "gzipBytes": 6072
+    "file": "build/static/js/Profile-BC8E3GIJ.js",
+    "bytes": 1048,
+    "gzipBytes": 532
   },
   {
-    "file": "build/static/js/825.2066a68e.chunk.js",
-    "bytes": 483,
-    "gzipBytes": 374
+    "file": "build/static/js/ResourcePage-DhaXBH1M.js",
+    "bytes": 34628,
+    "gzipBytes": 10899
   },
   {
-    "file": "build/static/js/927.c8ac34be.chunk.js",
-    "bytes": 8404,
-    "gzipBytes": 3089
-  },
-  {
-    "file": "build/static/js/98.09440c00.chunk.js",
-    "bytes": 10122,
-    "gzipBytes": 3619
-  },
-  {
-    "file": "build/static/js/main.2c469b81.js",
-    "bytes": 302504,
-    "gzipBytes": 98890
+    "file": "build/static/js/Signup-BX8V8JGO.js",
+    "bytes": 3510,
+    "gzipBytes": 1461
   },
   {
     "file": "build/fuel-studio.bin",

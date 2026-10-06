@@ -13,7 +13,7 @@ const BODY_PROFILE = [[0, -1.27], [.48, -1.27], [.59, -1.23], [.63, -1.13], [.72
 
 function StudioLighting() {
   const { scene } = useThree();
-  const buffer = useLoader(FileLoader, `${process.env.PUBLIC_URL}/fuel-studio.bin`, loader => loader.setResponseType('arraybuffer'));
+  const buffer = useLoader(FileLoader, `${import.meta.env.BASE_URL}fuel-studio.bin`, loader => loader.setResponseType('arraybuffer'));
   useEffect(() => {
     const map = new DataTexture(new Uint16Array(buffer), studioMap.width, studioMap.height, RGBAFormat, HalfFloatType);
     map.mapping = CubeUVReflectionMapping;
@@ -129,7 +129,7 @@ export default function FuelScene({ active, motion, onReady, onFailure }) {
   return <div className="fuel-canvas" aria-hidden="true">
     <Canvas frameloop={active && compiled ? 'always' : 'never'} dpr={dpr} camera={{ position: [0, .3, 6.4], fov: 36 }} gl={{ alpha: true, antialias: false, powerPreference: 'low-power' }}>
       <PerformanceMonitor bounds={() => [35, 55]} flipflops={2} onDecline={() => setDpr(1)} onIncline={() => setDpr(mobile ? 1.25 : 1.5)} onFallback={() => setDpr(1)} />
-      {process.env.NODE_ENV === 'development' && <PerformanceProbe />}
+      {import.meta.env.DEV && <PerformanceProbe />}
       <StudioLighting />
       <MotionRig motion={motion} active={active} />
       <Lifecycle onReady={ready} onFailure={onFailure} />

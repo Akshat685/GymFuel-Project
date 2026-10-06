@@ -8,7 +8,7 @@ The starting branch was `main` at `1207d10`. Existing uncommitted dashboard, sig
 
 ## Keep
 
-- React 18, React Router 6, Redux Toolkit/Persist, Express, Mongoose, npm, and the existing deployment layout.
+- React 18, React Router 7, Redux Toolkit/Persist, Express, Mongoose, npm, and the existing deployment layout.
 - Customer, nutrition, category, meal-plan, authentication, and profile workflows.
 - The blue GymFuel identity and the user's direction toward dark surfaces.
 - The existing procedural live shaker, locally baked lighting, lazy scene loading, and accessibility fallbacks.
@@ -36,7 +36,7 @@ The starting branch was `main` at `1207d10`. Existing uncommitted dashboard, sig
 
 ## Main files changed
 
-- `frontend/src/App.js`, `index.js`, `index.css`, `routes/AppRouter.jsx`: routing, lazy loading, session handling, and baseline styling.
+- `frontend/src/App.jsx`, `index.jsx`, `index.css`, `routes/AppRouter.jsx`: routing, lazy loading, session handling, and baseline styling.
 - `frontend/src/components/workspace/AppShell.jsx`, `ResourcePage.jsx`: navigation, shared theme, accessible record editing, loading/error/empty states.
 - `frontend/src/Pages/{Dashboard,Diet,DietCategory,Nutrition,Profile,Login,Signup}.jsx` and `components/CustomerManagement.jsx`: preserved workflows with refreshed presentation and corrected behavior.
 - `frontend/src/styles/theme-3d.css`, `FuelLogin.css`: responsive design and motion integration.
@@ -47,7 +47,11 @@ The starting branch was `main` at `1207d10`. Existing uncommitted dashboard, sig
 
 ## Dependencies and assets
 
-Updated existing runtime dependencies to `axios@1.20.0` and `react-router-dom@6.30.6` after npm audit identified direct advisories. Added `@babel/plugin-proposal-private-property-in-object@7.21.11` as an explicit development dependency because CRA’s Babel preset imports that package without declaring it. The legacy package name is required by CRA even though Babel now prefers its transform equivalent. Reused installed `three@0.186.1`, `@react-three/fiber@8.18.0`, `@react-three/drei@9.122.0`, Playwright, and Lighthouse. WebGLRenderer fits the existing React 18/CRA application; a WebGPU migration would add compatibility work without demonstrated benefit here. The version-checked Fiber Timer adapter remains necessary for this combination.
+The dependency follow-up upgraded React Router DOM to 7.18.4 and retained Axios 1.20.0. Replaced CRA/react-scripts with Vite 8.3.3, Vitest 5.0.3, modern Testing Library, jsdom, and explicit ESLint configuration. JSX entry files now use .jsx extensions. Development API proxying, the build output directory, lazy routes, and production preview behavior are preserved. Node 24.15+ within the 24.x release line is required by the selected tooling. Vercel configuration now identifies Vite and its build output; deployment remains untested.
+
+Reused Three 0.186.1, Fiber 8.18.0, Drei 9.122.0, Playwright, and Lighthouse. WebGLRenderer remains appropriate for the existing React 18 application. The version-checked Fiber Timer adapter remains necessary for this combination. No new animation package was added.
+
+Backend dependencies were patched, unused packages removed, and nodemon replaced with Node's built-in watch mode. Generated backend node_modules files are no longer tracked; local dependencies were preserved. Both complete npm audits, including development dependencies, now report zero findings. This removes known dependency advisories, but does not resolve the access-control constraints below.
 
 All visible 3D geometry, the CSS poster, and label are original project assets. Studio lighting was generated locally using Three.js RoomEnvironment. See `ASSETS.md` for license details and replacement instructions.
 
@@ -56,8 +60,8 @@ All visible 3D geometry, the CSS poster, and label are original project assets. 
 1. **Access control:** registration is public and authenticated users share all records. Organization/account ownership, staff invitations, roles, rate limiting, and session revocation need a separately designed backend change before treating this as an isolated multi-tenant product. Sensitive customer fields make this consequential.
 2. **Verification scope:** browser CRUD tests use mock responses; backend tests use validation and model stubs. Live MongoDB reads/writes and deployed Vercel behavior were not tested. A dedicated staging database should be the next integration check.
 3. **Performance:** live rendering meets the measured frame-rate target in Chrome emulation, but mobile cold-start Lighthouse performance is 72. Initial Three.js work remains the main bottleneck. Actual mid-range phones, Safari, and Firefox still need device coverage.
-4. **Toolchain:** CRA 5 emits existing Node/Browserslist warnings, and the older Testing Library emits a React test `act` warning. JavaScript has no configured standalone typecheck. A scoped toolchain/dependency modernization is preferable to an untested bulk upgrade. The repository also already tracks backend `node_modules`; cleaning that history and packaging is separate work.
+4. **Toolchain:** Vite/Vitest replaces CRA. No standalone TypeScript check exists because this remains JavaScript. ESLint 9 is pinned for compatibility with the React lint plugin; npm marks that major as unsupported, so a future supported ESLint/plugin update remains maintenance work.
 
-The final frontend `npm audit --omit=dev` reports 107 dependency findings: 6 low, 17 moderate, 80 high, and 4 critical. Counts include inherited build/server tooling because CRA is declared in production dependencies; they are not proof of browser exploitability. The Axios finding and high React Router findings were addressed. A moderate React Router finding and CRA-related findings remain. A full dependency remediation and reachability review is still needed; this refresh is not a clean security bill of health. The backend audit additionally reports 11 findings: 1 low, 3 moderate, 5 high, and 2 critical. Backend dependencies were not upgraded in this frontend refresh; its tracked dependency directory also needs repository cleanup. Machine-readable details are in `frontend/verification/dependency-audit-final.json` and `backend-dependency-audit.json`.
+Current full audit evidence is in frontend/verification/dependency-audit-followup.json and backend-dependency-audit.json: zero frontend and zero backend findings. dependency-audit-final.json is the historical pre-migration baseline, not the current result.
 
-Optional next upgrades: a staging integration suite with isolated database fixtures; organization-scoped access and staff roles; a measured CRA migration plus a branded, optimized GLB if art direction calls for one.
+Optional next upgrades: a staging integration suite with isolated database fixtures; organization-scoped access and staff roles; physical-device performance profiling and a branded, optimized GLB if art direction calls for one.

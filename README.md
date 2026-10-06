@@ -1,10 +1,10 @@
 # GymFuel
 
-A React coaching workspace with a live Three.js shaker, customer records, a nutrition library, diet categories, and meal planning. The frontend uses React 18, React Router, Redux Toolkit, and npm; the API uses Express and MongoDB.
+A React coaching workspace with a live Three.js shaker, customer records, a nutrition library, diet categories, and meal planning. The frontend uses React 18, React Router 7, Redux Toolkit, Vite 8, and npm; the API uses Express and MongoDB.
 
 ## Local development
 
-Install each application's dependencies:
+Use Node.js 24.15 or newer within the Node 24 release line. Install each application's dependencies:
 
 ```powershell
 npm --prefix frontend ci
@@ -30,7 +30,7 @@ Open http://localhost:3000. The frontend proxies `/api` to http://127.0.0.1:5000
 ```powershell
 npm --prefix frontend run build
 npm --prefix frontend run lint
-npm --prefix frontend test -- --watchAll=false --runInBand
+npm --prefix frontend test
 npm --prefix backend test
 ```
 

@@ -1,3 +1,4 @@
+import { vi } from 'vitest';
 import React from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { Provider } from 'react-redux';
@@ -8,14 +9,14 @@ import Login from './Pages/Login';
 import authReducer from './redux/authSlice';
 import { canRenderScene } from './components/fuel/FuelHero';
 
-jest.mock('./lib/api', () => ({ __esModule: true, default: { post: jest.fn() }, apiError: error => error.response?.data?.message || 'Request failed' }));
-jest.mock('react-toastify', () => ({ toast: { success: jest.fn() } }));
+vi.mock('./lib/api', () => ({ __esModule: true, default: { post: vi.fn() }, apiError: error => error.response?.data?.message || 'Request failed' }));
+vi.mock('react-toastify', () => ({ toast: { success: vi.fn() } }));
 
 beforeEach(() => {
   localStorage.clear();
-  window.matchMedia = jest.fn(() => ({ matches: true, addEventListener: jest.fn(), removeEventListener: jest.fn() }));
+  window.matchMedia = vi.fn(() => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
   window.IntersectionObserver = class { observe() {} disconnect() {} };
-  jest.clearAllMocks();
+  vi.clearAllMocks();
 });
 function renderLogin() {
   const store = configureStore({ reducer: { auth: authReducer } });
@@ -64,7 +65,7 @@ test('successful authentication retains the existing token and dashboard flow', 
 
 test('unsupported WebGL returns a fallback instead of throwing', () => {
   window.matchMedia.mockReturnValue({ matches: false });
-  const getContext = jest.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+  const getContext = vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
   expect(canRenderScene()).toBe(false);
   getContext.mockRestore();
 });

@@ -2,7 +2,7 @@
 import React from 'react';
 import { toast } from 'react-toastify';
 
-const Modal = ({ isOpen, onClose, onCancel, onSubmit, form, handleInputChange, modalType }) => {
+const Modal = ({ isOpen, onCancel, onSubmit, form, handleInputChange, modalType }) => {
   if (!isOpen) return null;
 
   const handleCancel = () => {

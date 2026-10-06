@@ -5,7 +5,7 @@
     "desktop": {
       "metrics": {
         "samples": [
-          52.5,
+          53.5,
           60,
           60,
           60,
@@ -15,7 +15,7 @@
           60,
           60
         ],
-        "frames": 563,
+        "frames": 552,
         "drawCalls": 10,
         "triangles": 5120,
         "dpr": 1
@@ -30,7 +30,7 @@
     "mobile": {
       "metrics": {
         "samples": [
-          59.1,
+          58.4,
           60,
           60,
           60,
@@ -38,9 +38,9 @@
           60,
           60,
           60,
-          60
+          59
         ],
-        "frames": 560,
+        "frames": 558,
         "drawCalls": 10,
         "triangles": 5120,
         "dpr": 1
@@ -70,15 +70,15 @@
       "network": "1.6 Mbps / 150 ms",
       "metrics": {
         "samples": [
-          58.4,
+          37.8,
+          60.4,
+          59,
           60,
-          60,
-          60,
-          60.1,
-          60,
-          59.9
+          59.9,
+          60.2,
+          60
         ],
-        "frames": 430,
+        "frames": 422,
         "drawCalls": 10,
         "triangles": 5120,
         "dpr": 1.25
