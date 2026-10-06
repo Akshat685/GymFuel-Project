@@ -1,97 +1,208 @@
+/* ============================================
+   GymFuel 3D Sidebar
+   ============================================ */
+
+.sidenav.bg-gradient-darkblue,
 .sidenav {
-  width: 250px;
-  height: 94vh;
-  position: fixed;
+  background: rgba(8, 8, 18, 0.92) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
+  box-shadow: 4px 0 40px rgba(0, 0, 0, 0.5) !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1000;
+}
+
+/* Neon accent line on left edge */
+.sidenav::before {
+  content: '';
+  position: absolute;
+  top: 80px;
+  right: -1px;
+  width: 2px;
+  height: 60%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 212, 255, 0.4) 20%,
+    rgba(0, 255, 135, 0.3) 50%,
+    rgba(168, 85, 247, 0.3) 80%,
+    transparent 100%
+  );
+  border-radius: 2px;
+  filter: blur(1px);
+}
+
+/* Logo area */
+.sidenav-header {
+  padding: 20px 16px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  position: relative;
+}
+
+.sidenav-header .logo-image {
+  filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.3));
+  transition: all 0.3s ease;
+}
+
+.sidenav-header .logo-image:hover {
+  filter: drop-shadow(0 0 16px rgba(0, 212, 255, 0.5));
+  transform: scale(1.05);
+}
+
+.sidenav-header .font-weight-bold {
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 800 !important;
+  font-size: 20px !important;
+  background: linear-gradient(135deg, #00D4FF, #00FF87);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.5px;
+}
+
+/* Divider */
+.sidenav .horizontal.light {
+  border-color: rgba(255, 255, 255, 0.04) !important;
+  margin: 0 16px !important;
+}
+
+/* Nav links */
+.sidenav .navbar-nav .nav-item {
+  margin: 2px 10px;
+}
+
+.sidenav .nav-link {
+  color: rgba(148, 163, 184, 0.9) !important;
+  border-radius: 10px !important;
+  padding: 12px 16px !important;
+  margin: 0 !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.sidenav .nav-link::before {
+  content: '';
+  position: absolute;
   top: 0;
   left: 0;
-  z-index: 1030;
-  background-color: #333;
-  overflow-y: auto;
-  transition: transform 0.3s ease-in-out;
-  margin-top: 20px;
-  margin-left: 20px;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.08), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 10px;
 }
 
+.sidenav .nav-link:hover {
+  color: #F1F5F9 !important;
+  transform: translateX(4px);
+}
+
+.sidenav .nav-link:hover::before {
+  opacity: 1;
+}
+
+.sidenav .nav-link .me-3 {
+  width: 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.sidenav .nav-link:hover .me-3 {
+  color: #00D4FF !important;
+  filter: drop-shadow(0 0 6px rgba(0, 212, 255, 0.4));
+  transform: scale(1.15);
+}
+
+/* Active state */
+.sidenav .nav-link.active {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(0, 102, 255, 0.06)) !important;
+  color: #00D4FF !important;
+  box-shadow: 0 4px 20px rgba(0, 212, 255, 0.08), inset 0 0 20px rgba(0, 212, 255, 0.03);
+  border: 1px solid rgba(0, 212, 255, 0.1);
+}
+
+.sidenav .nav-link.active .me-3 {
+  color: #00D4FF !important;
+  filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.5));
+}
+
+.sidenav .nav-link.active .nav-link-text {
+  color: #00D4FF !important;
+  font-weight: 600 !important;
+}
+
+/* Active indicator dot */
+.sidenav .nav-link.active::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00D4FF;
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.6);
+  animation: pulseActive 2s ease-in-out infinite;
+}
+
+@keyframes pulseActive {
+  0%, 100% { box-shadow: 0 0 10px rgba(0, 212, 255, 0.4); }
+  50% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.8); }
+}
+
+/* Footer */
+.sidenav-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.04) !important;
+}
+
+.sidenav-footer h6 {
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  background: linear-gradient(135deg, #00D4FF, #00FF87);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.sidenav-footer .text-xs {
+  color: rgba(100, 116, 139, 0.5) !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-size: 10px !important;
+}
+
+/* Mobile toggle button */
 .navbar-toggler {
-  display: none;
-}
-
-
-
-.nav-link {
+  background: rgba(17, 24, 39, 0.9) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
+  z-index: 1050 !important;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
-  padding: 0.5rem 1rem;
-  color: white;
-  text-decoration: none;
+  justify-content: center;
 }
 
-.nav-link:hover {
-  background-color: rgba(255, 255, 255, 0.1);
+.navbar-toggler .text-dark {
+  color: #00D4FF !important;
 }
 
-.nav-link.active {
-  background-color: rgba(255, 255, 255, 0.2);
-}
-
-.nav-link-text {
-  font-size: 0.9rem;
-}
-
-.sidebar-wrapper {
-  overflow-y: hidden; /* remove scrollbar */
-  padding-bottom: 80px; /* add gap between Diet Plans and Account pages */
-}
-
-
-
-@media (max-width: 767.98px) {
-  .sidenav {
-    transform: translateX(-100%);
-  }
-
-  .sidenav.show {
-    transform: translateX(0);
-  }
-
-  .navbar-toggler {
-    display: block;
-  }
-}
-
-@media (min-width: 768px) {
-  .sidenav {
-    transform: translateX(0);
-  }
-}
-
-.bg-gradient-darkblue {
-  background: linear-gradient(135deg, #1d3557, #457b9d);
-}
-
-.bg-teal {
-  background-color: #2a9d8f !important;
-}
-
-.nav-link:hover {
-  background-color: rgba(42, 157, 143, 0.8);
-  transition: background-color 0.3s ease;
-}
-
-.sidenav-footer {
-  background-color: #1d3557;
-}
-
+/* Collapsed state */
 .sidenav.collapsed {
-  width: 60px; /* Adjust width for collapsed state */
-  overflow: hidden; /* Hide overflow */
+  transform: translateX(-100%);
+  opacity: 0;
 }
 
-.sidenav.collapsed .nav-link-text {
-  display: none; /* Hide text in collapsed state */
-}
-
-
-.navheader{
- margin: 0 !important;
+.sidenav.show {
+  transform: translateX(0);
+  opacity: 1;
 }

@@ -10,6 +10,7 @@ import CategoryIcon from '@mui/icons-material/Category';
 import FitnessCenterIcon from '@mui/icons-material/FitnessCenter';
 import { fetchCustomers } from '../features/customers/customerSlice';
 import { AppBar, Toolbar, Typography } from '@mui/material';
+import '../styles/Dashboard.css';
 
 const Dashboard = () => {
     const dispatch = useDispatch();
@@ -285,12 +286,9 @@ const Dashboard = () => {
     ];
 
     return (
-        <Container>
-            <div style={{ marginBottom: '16px' }}>
-                <AppBar position="static" sx={{
-                    background: 'linear-gradient(90deg, rgba(25, 118, 210, 1) 0%, rgba(0, 150, 136, 1) 100%)',
-                    boxShadow: '0 4px 8px rgba(0, 0, 0, 0.2)'
-                }}>
+        <Container className="dashboard-3d">
+            <div style={{ marginBottom: '20px' }}>
+                <AppBar position="static">
                     <Toolbar>
                         <Typography variant="h5" color="inherit" sx={{
                             flexGrow: 1,
@@ -298,30 +296,82 @@ const Dashboard = () => {
                             letterSpacing: '1px'
                         }}>
                             <i className="bi bi-house-fill me-2" /> Dashboard
-                            <span className="underline"></span>
                         </Typography>
                     </Toolbar>
                 </AppBar>
             </div>
-            <Row className="g-4">
-                {cardData.map((card, index) => (
-                    <Col key={index} xs={12} sm={6} md={3}>
-                        <Card className="text-center shadow-sm" style={{ backgroundColor: card.background }}>
-                            <Card.Body>
-                                <div className="mb-3">{card.icon}</div>
-                                <Card.Title>{card.title}</Card.Title>
-                                <Card.Text>{card.description}</Card.Text>
-                            </Card.Body>
-                        </Card>
-                    </Col>
-                ))}
 
-                {/* BMI Card */}
+            {/* Stat Cards Row */}
+            <Row className="g-3 mb-3">
                 <Col xs={12} sm={6} md={3}>
-                    <Card className="text-center shadow-sm" style={{ backgroundColor: '#E3F2FD' }}>
-                        <Card.Body>
-                            <Card.Title>BMI</Card.Title>
-                            <Form.Select className="mb-3" value={selectedCustomerId} onChange={handleCustomerChange}>
+                    <Card className="dash-stat-card">
+                        <Card.Body className="text-center p-0">
+                            <div className="dash-stat-icon dash-stat-icon--blue mx-auto">
+                                <GroupIcon />
+                            </div>
+                            <div className="dash-stat-title">Customers</div>
+                            <div className="dash-stat-value">{customers.length}</div>
+                            <div className="dash-stat-desc">Manage your clients</div>
+                        </Card.Body>
+                    </Card>
+                </Col>
+                <Col xs={12} sm={6} md={3}>
+                    <Card className="dash-stat-card">
+                        <Card.Body className="text-center p-0">
+                            <div className="dash-stat-icon dash-stat-icon--green mx-auto">
+                                <RestaurantIcon />
+                            </div>
+                            <div className="dash-stat-title">Nutrition</div>
+                            <div className="dash-stat-value">{nutritionItems.length}</div>
+                            <div className="dash-stat-desc">Food items tracked</div>
+                        </Card.Body>
+                    </Card>
+                </Col>
+                <Col xs={12} sm={6} md={3}>
+                    <Card className="dash-stat-card">
+                        <Card.Body className="text-center p-0">
+                            <div className="dash-stat-icon dash-stat-icon--orange mx-auto">
+                                <CategoryIcon />
+                            </div>
+                            <div className="dash-stat-title">Diet Categories</div>
+                            <div className="dash-stat-value">{dietCategories.length}</div>
+                            <div className="dash-stat-desc">Active categories</div>
+                        </Card.Body>
+                    </Card>
+                </Col>
+                <Col xs={12} sm={6} md={3}>
+                    <Card className="dash-stat-card">
+                        <Card.Body className="text-center p-0">
+                            <div className="dash-stat-icon dash-stat-icon--red mx-auto">
+                                <FitnessCenterIcon />
+                            </div>
+                            <div className="dash-stat-title">Diet Plans</div>
+                            <div className="dash-stat-value">{diets.length}</div>
+                            <div className="dash-stat-desc">
+                                {isLoading ? 'Loading...' :
+                                    Object.entries(countMealsByCategory()).map(([category, count]) => (
+                                        <span key={category} className="category-count">
+                                            <span>{category}:</span> {count}
+                                        </span>
+                                    ))
+                                }
+                            </div>
+                        </Card.Body>
+                    </Card>
+                </Col>
+            </Row>
+
+            {/* BMI + Suggested Meals Row */}
+            <Row className="g-3 mb-3">
+                <Col xs={12} md={3}>
+                    <Card className="dash-bmi-card h-100">
+                        <Card.Body className="p-0">
+                            <Card.Title>
+                                <span style={{color: '#00D4FF', marginRight: '8px'}}>◉</span>
+                                BMI Calculator
+                            </Card.Title>
+                            <Form.Select className="mb-3" value={selectedCustomerId} onChange={handleCustomerChange}
+                                style={{background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', color: '#F1F5F9'}}>
                                 <option value="">Select Customer</option>
                                 {customers.map(customer => (
                                     <option key={customer._id} value={customer._id}>
@@ -332,45 +382,66 @@ const Dashboard = () => {
 
                             {selectedCustomerBMI !== null && (
                                 <div>
-                                    <h6>BMI: {selectedCustomerBMI}</h6>
-                                    <p>Category: {bmiCategory}</p>
+                                    <div className="bmi-indicator">
+                                        <div>
+                                            <div className={`bmi-value bmi-value--${bmiCategory.toLowerCase().replace(' ', '')}`}>
+                                                {selectedCustomerBMI}
+                                            </div>
+                                            <div className={`bmi-category`} style={{color: '#94A3B8'}}>
+                                                {bmiCategory}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="bmi-bar">
+                                        <div className={`bmi-bar__fill bmi-bar__fill--${bmiCategory.toLowerCase().replace(' ', '')}`} />
+                                    </div>
                                 </div>
                             )}
                         </Card.Body>
                     </Card>
                 </Col>
 
-                {/* Suggested Meals Card */}
-                <Col xs={12} sm={6} md={9}>
-                    <Card className="text-center shadow-sm" style={{ backgroundColor: '#FFF3E0' }}>
-                        <Card.Body>
-                            <Card.Title>Suggested Meals</Card.Title>
+                <Col xs={12} md={9}>
+                    <Card className="dash-meals-card h-100">
+                        <Card.Body className="p-0">
+                            <Card.Title>
+                                <span style={{color: '#00FF87', marginRight: '8px'}}>◉</span>
+                                Suggested Meals
+                            </Card.Title>
                             {proteinNeeds !== null && (
-                                <h6>Protein Needs: {proteinNeeds} grams</h6>
+                                <div className="protein-needs">
+                                    Protein Target: {proteinNeeds}g
+                                </div>
                             )}
-                            <div style={{ maxHeight: '200px', overflowY: 'auto' }}>
-                                <Table striped bordered hover responsive>
+                            <div style={{ maxHeight: '220px', overflowY: 'auto' }}>
+                                <Table hover responsive className="mb-0">
                                     <thead>
                                         <tr>
-                                            <th>No.</th>
+                                            <th>#</th>
                                             <th>Meal Type</th>
                                             <th>Food Item</th>
                                             <th>Protein (g)</th>
-                                        </tr>   
+                                        </tr>
                                     </thead>
                                     <tbody>
                                         {suggestedMeals.length > 0 ? (
                                             suggestedMeals.map((meal, index) => (
                                                 <tr key={meal._id}>
                                                     <td>{index + 1}</td>
-                                                    <td className="text-capitalize">{meal.mealType}</td>
+                                                    <td>
+                                                        <span className={`meal-type-badge meal-type-badge--${meal.mealType?.toLowerCase()}`}>
+                                                            {meal.mealType}
+                                                        </span>
+                                                    </td>
                                                     <td>{meal.foodItem}</td>
-                                                    <td>{meal.protein}</td>
+                                                    <td style={{color: '#00FF87', fontWeight: 600}}>{meal.protein}</td>
                                                 </tr>
                                             ))
                                         ) : (
                                             <tr>
-                                                <td colSpan="4" className="text-center">No meals available for the selected goal.</td>
+                                                <td colSpan="4" className="text-center" style={{color: '#64748B'}}>
+                                                    Select a customer to see suggested meals
+                                                </td>
                                             </tr>
                                         )}
                                     </tbody>
@@ -379,13 +450,19 @@ const Dashboard = () => {
                         </Card.Body>
                     </Card>
                 </Col>
+            </Row>
 
-                {/* Weight Goal Card */}
-                <Col xs={12} sm={6} md={3}>
-                    <Card className="text-center shadow-sm" style={{ backgroundColor: '#E3F2FD' }}>
-                        <Card.Body>
-                            <Card.Title>Weight Goal</Card.Title>
-                            <Form.Select className="mb-3" value={weightGoal} onChange={(event) => setWeightGoal(parseFloat(event.target.value))}>
+            {/* Weight Goal + Weight Goal Meals Row */}
+            <Row className="g-3 mb-3">
+                <Col xs={12} md={3}>
+                    <Card className="dash-weight-card h-100">
+                        <Card.Body className="p-0">
+                            <Card.Title>
+                                <span style={{color: '#A855F7', marginRight: '8px'}}>◉</span>
+                                Weight Goal
+                            </Card.Title>
+                            <Form.Select className="mb-3" value={weightGoal} onChange={(event) => setWeightGoal(parseFloat(event.target.value))}
+                                style={{background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', color: '#F1F5F9'}}>
                                 <option value="0">Select Weight Goal</option>
                                 <option value="1">1 kg</option>
                                 <option value="2">2 kg</option>
@@ -394,40 +471,48 @@ const Dashboard = () => {
                                 <option value="5">5 kg</option>
                             </Form.Select>
 
-                            <Form.Select className="mb-3" value={goalType} onChange={(event) => setGoalType(event.target.value)}>
+                            <Form.Select className="mb-3" value={goalType} onChange={(event) => setGoalType(event.target.value)}
+                                style={{background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', color: '#F1F5F9'}}>
                                 <option value="">Select Goal Type</option>
                                 <option value="gain">Weight Gain</option>
                                 <option value="loss">Weight Loss</option>
                             </Form.Select>
 
                             {weightGoal > 0 && goalType && (
-                                <div className="mt-3">
-                                    <p>Target: {weightGoal} kg {goalType}</p>
-                                    <p>Estimated Time: {Math.round(weightGoal * 7)} days</p>
+                                <div className="weight-target">
+                                    <div>
+                                        <div className={`weight-target__value weight-target__value--${goalType}`}>
+                                            {goalType === 'gain' ? '+' : '-'}{weightGoal} kg
+                                        </div>
+                                        <div className="weight-target__label">{goalType === 'gain' ? 'Weight Gain' : 'Weight Loss'}</div>
+                                        <div className="weight-target__time">
+                                            ~{Math.round(weightGoal * 7)} days estimated
+                                        </div>
+                                    </div>
                                 </div>
                             )}
                         </Card.Body>
                     </Card>
                 </Col>
 
-
-                {/* Meals Based on Weight Goal Card */}
-                <Col xs={12} sm={6} md={9} className="mb-3">
-
-                    <Card className="text-center shadow-sm" style={{ backgroundColor: '#FFF3E0' }}>
-                        <Card.Body>
-                            <Card.Title>Meals Based on Weight Goal</Card.Title>
-                            <h6>Required Daily Protein: {calculateProteinNeeds()} </h6>
-
-                            <div style={{ maxHeight: '200px', overflowY: 'auto' }}>
-                                <Table striped bordered hover responsive>
+                <Col xs={12} md={9}>
+                    <Card className="dash-meals-card h-100">
+                        <Card.Body className="p-0">
+                            <Card.Title>
+                                <span style={{color: '#FF6B35', marginRight: '8px'}}>◉</span>
+                                Meals Based on Weight Goal
+                            </Card.Title>
+                            <div className="protein-needs">
+                                Required Daily Protein: {calculateProteinNeeds() || '—'}g
+                            </div>
+                            <div style={{ maxHeight: '220px', overflowY: 'auto' }}>
+                                <Table hover responsive className="mb-0">
                                     <thead>
                                         <tr>
-                                            <th>No.</th>
+                                            <th>#</th>
                                             <th>Meal Type</th>
                                             <th>Food Item</th>
                                             <th>Protein (g)</th>
-
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -435,14 +520,20 @@ const Dashboard = () => {
                                             weightGoalMeals.map((meal, index) => (
                                                 <tr key={meal._id}>
                                                     <td>{index + 1}</td>
-                                                    <td className="text-capitalize">{meal.mealType}</td>
+                                                    <td>
+                                                        <span className={`meal-type-badge meal-type-badge--${meal.mealType?.toLowerCase()}`}>
+                                                            {meal.mealType}
+                                                        </span>
+                                                    </td>
                                                     <td>{meal.foodItem}</td>
-                                                    <td>{meal.protein}</td>
+                                                    <td style={{color: '#00FF87', fontWeight: 600}}>{meal.protein}</td>
                                                 </tr>
                                             ))
                                         ) : (
                                             <tr>
-                                                <td colSpan="4" className="text-center">No meals available for the selected goal.</td>
+                                                <td colSpan="4" className="text-center" style={{color: '#64748B'}}>
+                                                    Set a weight goal to see meal suggestions
+                                                </td>
                                             </tr>
                                         )}
                                     </tbody>

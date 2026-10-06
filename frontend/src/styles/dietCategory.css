@@ -1,19 +1,160 @@
-table {
-    border-collapse: collapse;
-    width: 100%;
-    margin-top: 20px;
-  }
-  
-  th, td {
-    border: 1px solid #ddd;
-    padding: 10px;
-    text-align: left;
-  }
-  
-  th {
-    background-color: #f0f0f0;
-  }
-  
-  tr:nth-child(even) {
-    background-color: #f2f2f2;
-  }
+/* ============================================
+   GymFuel 3D Diet Category
+   ============================================ */
+
+.dietcategory-3d .MuiAppBar-root {
+  background: rgba(17, 24, 39, 0.4) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+}
+
+.dietcategory-3d .MuiAppBar-root::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #A855F7, #00D4FF);
+}
+
+/* Category cards grid */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+/* Category card */
+.category-card {
+  background: rgba(255, 255, 255, 0.03) !important;
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 16px !important;
+  padding: 24px !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+}
+
+.category-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #A855F7, #00D4FF);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4) !important;
+  border-color: rgba(168, 85, 247, 0.15) !important;
+}
+
+.category-card:hover::before {
+  opacity: 1;
+}
+
+/* Category icon */
+.category-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(124, 58, 237, 0.08));
+  color: #A855F7;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.1);
+  animation: float 3.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.category-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #F1F5F9;
+  margin-bottom: 4px;
+}
+
+.category-desc {
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  color: #64748B;
+}
+
+/* Category actions */
+.category-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.category-actions .btn {
+  flex: 1;
+  border-radius: 8px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  padding: 8px 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  color: #94A3B8 !important;
+  transition: all 0.2s ease;
+}
+
+.category-actions .btn-edit:hover {
+  background: rgba(0, 212, 255, 0.08) !important;
+  color: #00D4FF !important;
+  border-color: rgba(0, 212, 255, 0.15) !important;
+}
+
+.category-actions .btn-delete:hover {
+  background: rgba(255, 71, 87, 0.08) !important;
+  color: #FF4757 !important;
+  border-color: rgba(255, 71, 87, 0.15) !important;
+}
+
+/* Add category button */
+.btn-add-category {
+  background: linear-gradient(135deg, #A855F7, #7C3AED) !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3) !important;
+  color: #fff !important;
+}
+
+.btn-add-category:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(168, 85, 247, 0.4) !important;
+}
+
+/* Animation for new cards */
+.category-card {
+  animation: cardSlideIn 0.4s ease both;
+}
+
+.category-card:nth-child(1) { animation-delay: 0.05s; }
+.category-card:nth-child(2) { animation-delay: 0.1s; }
+.category-card:nth-child(3) { animation-delay: 0.15s; }
+.category-card:nth-child(4) { animation-delay: 0.2s; }
+
+@keyframes cardSlideIn {
+  from { opacity: 0; transform: translateY(15px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}

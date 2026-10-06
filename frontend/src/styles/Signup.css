@@ -1,109 +1,270 @@
-/* General reset */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Roboto', sans-serif;
+/* ============================================
+   GymFuel 3D Signup Page
+   ============================================ */
+
+.signup-3d {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0a0f 0%, #0d1117 50%, #111827 100%);
+  display: flex;
+  flex-direction: column;
+  font-family: 'Outfit', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated background particles */
+.signup-3d::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, rgba(0, 212, 255, 0.25) 0%, transparent 100%),
+    radial-gradient(2px 2px at 70% 60%, rgba(0, 255, 135, 0.2) 0%, transparent 100%),
+    radial-gradient(2px 2px at 50% 80%, rgba(168, 85, 247, 0.15) 0%, transparent 100%),
+    radial-gradient(2px 2px at 85% 15%, rgba(255, 107, 53, 0.15) 0%, transparent 100%);
+  animation: particleDrift 15s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* Brand header */
+.signup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+  position: relative;
+  z-index: 10;
+}
+
+.signup-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none !important;
+  color: #F1F5F9 !important;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.signup-brand__mark {
+  font-size: 26px;
+  background: linear-gradient(135deg, #00D4FF, #00FF87);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.signup-nav-link {
+  color: #94A3B8 !important;
+  text-decoration: none !important;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.signup-nav-link:hover {
+  color: #00D4FF !important;
+}
+
+/* Main content */
+.signup-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 32px 40px;
+  position: relative;
+  z-index: 10;
+}
+
+/* Glass form card */
+.signup-card {
+  width: 100%;
+  max-width: 520px;
+  background: rgba(17, 24, 39, 0.5);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 24px;
+  padding: 40px 36px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4), 0 0 60px rgba(0, 212, 255, 0.03);
+  position: relative;
+  overflow: hidden;
+  animation: cardFadeIn 0.6s ease both;
+}
+
+.signup-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #00D4FF, #00FF87, #A855F7);
+}
+
+@keyframes cardFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Card kicker */
+.signup-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #00D4FF;
+  margin-bottom: 8px;
+}
+
+/* Card title */
+.signup-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #F1F5F9;
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+
+.signup-subtitle {
+  font-size: 14px;
+  color: #64748B;
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+
+/* Form fields */
+.signup-field {
+  margin-bottom: 20px;
+}
+
+.signup-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #94A3B8;
+  margin-bottom: 6px;
+}
+
+.signup-field input,
+.signup-field select {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 10px !important;
+  color: #F1F5F9 !important;
+  padding: 12px 16px !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-size: 14px !important;
+  transition: all 0.3s ease !important;
+  outline: none;
+}
+
+.signup-field input:focus,
+.signup-field select:focus {
+  border-color: #00D4FF !important;
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.12), 0 0 20px rgba(0, 212, 255, 0.06) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+.signup-field input::placeholder {
+  color: #4a5568 !important;
+}
+
+/* Submit button */
+.signup-submit {
+  width: 100%;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #00D4FF, #0066FF);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+  margin-top: 8px;
+}
+
+.signup-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 212, 255, 0.4);
+}
+
+.signup-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Error message */
+.signup-error {
+  background: rgba(255, 71, 87, 0.1);
+  border: 1px solid rgba(255, 71, 87, 0.2);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #FF4757;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+/* Login link */
+.signup-login-link {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #64748B;
+}
+
+.signup-login-link a {
+  color: #00D4FF !important;
+  text-decoration: none !important;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.signup-login-link a:hover {
+  color: #00FF87 !important;
+}
+
+/* Footer */
+.signup-footer {
+  text-align: center;
+  padding: 20px;
+  color: #4a5568;
+  font-size: 12px;
+  position: relative;
+  z-index: 10;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .signup-card {
+    padding: 28px 24px;
+    border-radius: 18px;
   }
-  
-  body, html {
-    height: 100%;
-    background-color: #f0f4f7;
+
+  .signup-header {
+    padding: 16px 20px;
   }
-  
-  /* body {
-    background:  
-      url('https://img.freepik.com/premium-photo/highquality-gym-scene-weights-exercise-equipment-dark-neonlit-warehouse_976564-10420.jpg') no-repeat center center/cover;
-  } */
-  
-  /* Container for split layout */
-  .signup-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: 100vh;
+
+  .signup-main {
+    padding: 12px 16px 32px;
   }
-  
-  /* Signup form styling */
-  .signup-form {
-    background-color: rgba(255, 255, 255, 0.5);
-    padding: 40px;
-    border-radius: 8px;
-    box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.15);
-    width: 80%;
-    max-width: 400px;
+
+  .signup-title {
+    font-size: 24px;
   }
-  
-  .signup-form h2 {
-    margin-bottom: 30px;
-    color: #000000;
-    text-align: center;
-    font-family: 'Roboto', sans-serif;
-    font-size: 38px;
-    font-weight: 700;
-  }
-  
-  .signup-form input {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 20px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
-    font-size: 16px;
-    background: #f7f7f7;
-    box-shadow: inset 0px 2px 4px rgba(0, 0, 0, 0.1);
-    transition: background-color 0.3s ease;
-  }
-  
-  .signup-form input:focus {
-    background-color: #fff;
-  }
-  
-  .signup-form button {
-    width: 100%;
-    padding: 12px;
-    background-color: #0078FF;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 16px;
-    font-family: 'Roboto', sans-serif;
-    font-weight: 500;
-    box-shadow: 0px 4px 10px rgba(0, 120, 255, 0.3);
-    transition: background-color 0.3s ease;
-  }
-  
-  .signup-form button:hover {
-    background-color: #005bbb;
-  }
-  
-  .login-prompt {
-    text-align: center;
-    margin-top: 20px;
-    font-size: 14px;
-  }
-  
-  .login-prompt a {
-    color: #0078FF;
-    text-decoration: none;
-    cursor: pointer;
-  }
-  
-  .login-prompt a:hover {
-    text-decoration: underline;
-  }
-  
-  .error-message {
-    color: red;
-    margin-bottom: 20px;
-    text-align: center;
-  }
-  
-  .success-message {
-    color: green;
-    margin-bottom: 20px;
-    text-align: center;
-  }
-  
+}

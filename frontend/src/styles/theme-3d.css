@@ -1,0 +1,932 @@
+/* ============================================
+   GymFuel 3D Dark Theme — Design System
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  /* Core Colors */
+  --gf-bg-primary: #0a0a0f;
+  --gf-bg-secondary: #111827;
+  --gf-bg-card: rgba(17, 24, 39, 0.6);
+  --gf-bg-glass: rgba(255, 255, 255, 0.04);
+  --gf-bg-glass-hover: rgba(255, 255, 255, 0.08);
+
+  /* Accent Colors */
+  --gf-blue: #00D4FF;
+  --gf-green: #00FF87;
+  --gf-orange: #FF6B35;
+  --gf-purple: #A855F7;
+  --gf-red: #FF4757;
+  --gf-cyan: #22D3EE;
+
+  /* Text Colors */
+  --gf-text-primary: #F1F5F9;
+  --gf-text-secondary: #94A3B8;
+  --gf-text-muted: #64748B;
+
+  /* Glass Effect */
+  --gf-glass-border: rgba(255, 255, 255, 0.08);
+  --gf-glass-blur: 16px;
+  --gf-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+  /* Gradients */
+  --gf-gradient-blue: linear-gradient(135deg, #00D4FF 0%, #0066FF 100%);
+  --gf-gradient-green: linear-gradient(135deg, #00FF87 0%, #00C9A7 100%);
+  --gf-gradient-orange: linear-gradient(135deg, #FF6B35 0%, #FF4500 100%);
+  --gf-gradient-purple: linear-gradient(135deg, #A855F7 0%, #7C3AED 100%);
+  --gf-gradient-dark: linear-gradient(180deg, #0a0a0f 0%, #111827 100%);
+
+  /* Spacing */
+  --gf-radius-sm: 8px;
+  --gf-radius-md: 12px;
+  --gf-radius-lg: 16px;
+  --gf-radius-xl: 24px;
+
+  /* Font */
+  --gf-font: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Transitions */
+  --gf-transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --gf-transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --gf-transition-spring: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ============================================
+   BASE RESET FOR 3D THEME
+   ============================================ */
+
+body {
+  font-family: var(--gf-font) !important;
+  background: var(--gf-gradient-dark) !important;
+  color: var(--gf-text-primary) !important;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Animated particle background */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(0, 212, 255, 0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 80% 30%, rgba(0, 255, 135, 0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 40% 70%, rgba(168, 85, 247, 0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 80%, rgba(255, 107, 53, 0.15) 0%, transparent 100%),
+    radial-gradient(1px 1px at 20% 90%, rgba(0, 212, 255, 0.15) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 10%, rgba(0, 255, 135, 0.1) 0%, transparent 100%);
+  animation: particleDrift 20s ease-in-out infinite alternate;
+}
+
+@keyframes particleDrift {
+  0% { transform: translate(0, 0); opacity: 0.6; }
+  50% { transform: translate(-10px, -15px); opacity: 0.8; }
+  100% { transform: translate(5px, -5px); opacity: 0.6; }
+}
+
+/* ============================================
+   GLASSMORPHIC CARD SYSTEM
+   ============================================ */
+
+.gf-card {
+  background: var(--gf-bg-glass) !important;
+  backdrop-filter: blur(var(--gf-glass-blur));
+  -webkit-backdrop-filter: blur(var(--gf-glass-blur));
+  border: 1px solid var(--gf-glass-border) !important;
+  border-radius: var(--gf-radius-lg) !important;
+  box-shadow: var(--gf-glass-shadow);
+  color: var(--gf-text-primary) !important;
+  transition: all var(--gf-transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.gf-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 100%);
+}
+
+.gf-card:hover {
+  background: var(--gf-bg-glass-hover) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 212, 255, 0.05);
+}
+
+/* Glow variants */
+.gf-card--blue { box-shadow: var(--gf-glass-shadow), inset 0 0 30px rgba(0, 212, 255, 0.03); }
+.gf-card--green { box-shadow: var(--gf-glass-shadow), inset 0 0 30px rgba(0, 255, 135, 0.03); }
+.gf-card--orange { box-shadow: var(--gf-glass-shadow), inset 0 0 30px rgba(255, 107, 53, 0.03); }
+.gf-card--purple { box-shadow: var(--gf-glass-shadow), inset 0 0 30px rgba(168, 85, 247, 0.03); }
+
+.gf-card--blue:hover { box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5), 0 0 40px rgba(0, 212, 255, 0.1); }
+.gf-card--green:hover { box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5), 0 0 40px rgba(0, 255, 135, 0.1); }
+.gf-card--orange:hover { box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 107, 53, 0.1); }
+.gf-card--purple:hover { box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5), 0 0 40px rgba(168, 85, 247, 0.1); }
+
+/* ============================================
+   STAT CARD (Dashboard)
+   ============================================ */
+
+.gf-stat-card {
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.gf-stat-card__icon {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--gf-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.gf-stat-card__icon--blue {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(0, 102, 255, 0.1));
+  color: var(--gf-blue);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.15);
+}
+
+.gf-stat-card__icon--green {
+  background: linear-gradient(135deg, rgba(0, 255, 135, 0.15), rgba(0, 201, 167, 0.1));
+  color: var(--gf-green);
+  box-shadow: 0 0 20px rgba(0, 255, 135, 0.15);
+}
+
+.gf-stat-card__icon--orange {
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.15), rgba(255, 69, 0, 0.1));
+  color: var(--gf-orange);
+  box-shadow: 0 0 20px rgba(255, 107, 53, 0.15);
+}
+
+.gf-stat-card__icon--purple {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(124, 58, 237, 0.1));
+  color: var(--gf-purple);
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.15);
+}
+
+.gf-stat-card__icon--red {
+  background: linear-gradient(135deg, rgba(255, 71, 87, 0.15), rgba(255, 0, 0, 0.1));
+  color: var(--gf-red);
+  box-shadow: 0 0 20px rgba(255, 71, 87, 0.15);
+}
+
+.gf-stat-card__content h3 {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--gf-text-secondary);
+  margin: 0 0 4px;
+}
+
+.gf-stat-card__content .gf-stat-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--gf-text-primary);
+  line-height: 1.1;
+}
+
+.gf-stat-card__content .gf-stat-desc {
+  font-size: 13px;
+  color: var(--gf-text-muted);
+  margin-top: 4px;
+}
+
+/* ============================================
+   GLASSMORPHIC TABLE
+   ============================================ */
+
+.gf-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.gf-table thead th {
+  background: rgba(255, 255, 255, 0.03) !important;
+  color: var(--gf-text-secondary) !important;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 14px 16px;
+  border: none !important;
+  border-bottom: 1px solid var(--gf-glass-border) !important;
+}
+
+.gf-table tbody td {
+  background: transparent !important;
+  color: var(--gf-text-primary) !important;
+  padding: 14px 16px;
+  border: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03) !important;
+  font-size: 14px;
+}
+
+.gf-table tbody tr {
+  transition: background var(--gf-transition-fast);
+}
+
+.gf-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+.gf-btn {
+  font-family: var(--gf-font);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 24px;
+  border: none;
+  border-radius: var(--gf-radius-sm);
+  cursor: pointer;
+  transition: all var(--gf-transition-normal);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.5px;
+}
+
+.gf-btn--primary {
+  background: var(--gf-gradient-blue);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+}
+
+.gf-btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 212, 255, 0.4);
+}
+
+.gf-btn--success {
+  background: var(--gf-gradient-green);
+  color: #0a0a0f;
+  box-shadow: 0 4px 15px rgba(0, 255, 135, 0.3);
+}
+
+.gf-btn--danger {
+  background: linear-gradient(135deg, #FF4757, #FF0000);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+}
+
+.gf-btn--ghost {
+  background: var(--gf-bg-glass);
+  color: var(--gf-text-primary);
+  border: 1px solid var(--gf-glass-border);
+  backdrop-filter: blur(8px);
+}
+
+.gf-btn--ghost:hover {
+  background: var(--gf-bg-glass-hover);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Animated gradient border button */
+.gf-btn--glow {
+  background: transparent;
+  color: var(--gf-text-primary);
+  position: relative;
+  z-index: 1;
+}
+
+.gf-btn--glow::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: calc(var(--gf-radius-sm) + 2px);
+  background: linear-gradient(135deg, var(--gf-blue), var(--gf-green), var(--gf-purple), var(--gf-blue));
+  background-size: 300% 300%;
+  animation: glowRotate 3s ease infinite;
+  z-index: -2;
+}
+
+.gf-btn--glow::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: calc(var(--gf-radius-sm) - 0px);
+  background: var(--gf-bg-secondary);
+  z-index: -1;
+}
+
+@keyframes glowRotate {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ============================================
+   FORM FIELDS
+   ============================================ */
+
+.gf-input {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid var(--gf-glass-border) !important;
+  border-radius: var(--gf-radius-sm) !important;
+  color: var(--gf-text-primary) !important;
+  padding: 12px 16px !important;
+  font-family: var(--gf-font) !important;
+  font-size: 14px !important;
+  transition: all var(--gf-transition-normal) !important;
+  width: 100%;
+}
+
+.gf-input:focus {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: var(--gf-blue) !important;
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.15), 0 0 20px rgba(0, 212, 255, 0.1) !important;
+  outline: none !important;
+}
+
+.gf-input::placeholder {
+  color: var(--gf-text-muted) !important;
+}
+
+.gf-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--gf-text-secondary);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.gf-select {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid var(--gf-glass-border) !important;
+  border-radius: var(--gf-radius-sm) !important;
+  color: var(--gf-text-primary) !important;
+  padding: 10px 16px !important;
+  font-family: var(--gf-font) !important;
+  transition: all var(--gf-transition-normal) !important;
+}
+
+.gf-select:focus {
+  border-color: var(--gf-blue) !important;
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.15) !important;
+}
+
+.gf-select option {
+  background: #1a1a2e;
+  color: var(--gf-text-primary);
+}
+
+/* ============================================
+   MODAL / DIALOG
+   ============================================ */
+
+.gf-modal-overlay {
+  background: rgba(0, 0, 0, 0.7) !important;
+  backdrop-filter: blur(8px);
+}
+
+.gf-modal {
+  background: rgba(17, 24, 39, 0.95) !important;
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--gf-glass-border);
+  border-radius: var(--gf-radius-xl) !important;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(0, 212, 255, 0.05);
+  color: var(--gf-text-primary) !important;
+}
+
+.gf-modal__title {
+  font-family: var(--gf-font);
+  font-weight: 800;
+  font-size: 22px;
+  background: var(--gf-gradient-blue);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================
+   PAGE HEADER
+   ============================================ */
+
+.gf-page-header {
+  background: var(--gf-bg-glass);
+  backdrop-filter: blur(var(--gf-glass-blur));
+  border: 1px solid var(--gf-glass-border);
+  border-radius: var(--gf-radius-lg);
+  padding: 20px 28px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gf-page-header h1 {
+  font-family: var(--gf-font);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  margin: 0;
+  background: var(--gf-gradient-blue);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================
+   BADGE / TAG
+   ============================================ */
+
+.gf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.gf-badge--blue { background: rgba(0, 212, 255, 0.12); color: var(--gf-blue); }
+.gf-badge--green { background: rgba(0, 255, 135, 0.12); color: var(--gf-green); }
+.gf-badge--orange { background: rgba(255, 107, 53, 0.12); color: var(--gf-orange); }
+.gf-badge--red { background: rgba(255, 71, 87, 0.12); color: var(--gf-red); }
+.gf-badge--purple { background: rgba(168, 85, 247, 0.12); color: var(--gf-purple); }
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 15px rgba(0, 212, 255, 0.2); }
+  50% { box-shadow: 0 0 30px rgba(0, 212, 255, 0.4); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.gf-animate-in {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+.gf-animate-in-1 { animation-delay: 0.05s; opacity: 0; }
+.gf-animate-in-2 { animation-delay: 0.1s; opacity: 0; }
+.gf-animate-in-3 { animation-delay: 0.15s; opacity: 0; }
+.gf-animate-in-4 { animation-delay: 0.2s; opacity: 0; }
+.gf-animate-in-5 { animation-delay: 0.25s; opacity: 0; }
+.gf-animate-in-6 { animation-delay: 0.3s; opacity: 0; }
+
+/* Float animation for 3D icons */
+.gf-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Neon text */
+.gf-neon-text {
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.5), 0 0 40px rgba(0, 212, 255, 0.2);
+}
+
+/* Holographic shimmer */
+.gf-shimmer {
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.05) 37%,
+    transparent 63%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* ============================================
+   LAYOUT OVERRIDES
+   ============================================ */
+
+.app-container {
+  background: transparent !important;
+}
+
+.main-content {
+  background: transparent !important;
+  position: relative;
+  z-index: 1;
+  padding: 16px;
+}
+
+/* Override MUI AppBar */
+.MuiAppBar-root {
+  background: var(--gf-bg-glass) !important;
+  backdrop-filter: blur(var(--gf-glass-blur)) !important;
+  border: 1px solid var(--gf-glass-border) !important;
+  border-radius: var(--gf-radius-lg) !important;
+  box-shadow: var(--gf-glass-shadow) !important;
+}
+
+/* Override Bootstrap card */
+.card {
+  background: var(--gf-bg-glass) !important;
+  backdrop-filter: blur(var(--gf-glass-blur));
+  border: 1px solid var(--gf-glass-border) !important;
+  border-radius: var(--gf-radius-lg) !important;
+  box-shadow: var(--gf-glass-shadow);
+  color: var(--gf-text-primary) !important;
+  transition: all var(--gf-transition-normal);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.card-title {
+  color: var(--gf-text-primary) !important;
+  font-family: var(--gf-font) !important;
+  font-weight: 700 !important;
+}
+
+.card-text {
+  color: var(--gf-text-secondary) !important;
+}
+
+/* Override Bootstrap table */
+.table {
+  color: var(--gf-text-primary) !important;
+}
+
+.table thead th {
+  background: rgba(255, 255, 255, 0.03) !important;
+  color: var(--gf-text-secondary) !important;
+  border-color: var(--gf-glass-border) !important;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.table tbody td {
+  color: var(--gf-text-primary) !important;
+  border-color: rgba(255, 255, 255, 0.04) !important;
+  background: transparent !important;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+  background-color: rgba(255, 255, 255, 0.02) !important;
+  color: var(--gf-text-primary) !important;
+}
+
+.table-hover > tbody > tr:hover > * {
+  background-color: rgba(0, 212, 255, 0.04) !important;
+  color: var(--gf-text-primary) !important;
+}
+
+/* Override Bootstrap form controls */
+.form-control,
+.form-select {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid var(--gf-glass-border) !important;
+  color: var(--gf-text-primary) !important;
+  border-radius: var(--gf-radius-sm) !important;
+  font-family: var(--gf-font) !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: var(--gf-blue) !important;
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.15) !important;
+  color: var(--gf-text-primary) !important;
+}
+
+.form-control::placeholder {
+  color: var(--gf-text-muted) !important;
+}
+
+.form-label {
+  color: var(--gf-text-secondary) !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+/* Override Bootstrap modal */
+.modal-content {
+  background: rgba(17, 24, 39, 0.95) !important;
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--gf-glass-border) !important;
+  border-radius: var(--gf-radius-xl) !important;
+  color: var(--gf-text-primary) !important;
+}
+
+.modal-header {
+  border-color: var(--gf-glass-border) !important;
+}
+
+.modal-footer {
+  border-color: var(--gf-glass-border) !important;
+}
+
+/* Override Bootstrap buttons */
+.btn-primary {
+  background: var(--gf-gradient-blue) !important;
+  border: none !important;
+  box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3) !important;
+  font-family: var(--gf-font) !important;
+  font-weight: 600 !important;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 212, 255, 0.4) !important;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #FF4757, #FF0000) !important;
+  border: none !important;
+}
+
+.btn-success {
+  background: var(--gf-gradient-green) !important;
+  border: none !important;
+  color: #0a0a0f !important;
+}
+
+/* Override MUI components */
+.MuiCard-root {
+  background: var(--gf-bg-glass) !important;
+  backdrop-filter: blur(var(--gf-glass-blur));
+  border: 1px solid var(--gf-glass-border) !important;
+  border-radius: var(--gf-radius-lg) !important;
+  color: var(--gf-text-primary) !important;
+}
+
+.MuiTypography-root {
+  color: var(--gf-text-primary) !important;
+  font-family: var(--gf-font) !important;
+}
+
+.MuiCardContent-root {
+  color: var(--gf-text-primary) !important;
+}
+
+.MuiButton-root {
+  font-family: var(--gf-font) !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  border-radius: var(--gf-radius-sm) !important;
+}
+
+.MuiButton-containedPrimary {
+  background: var(--gf-gradient-blue) !important;
+}
+
+.MuiDialog-paper {
+  background: rgba(17, 24, 39, 0.95) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid var(--gf-glass-border) !important;
+  border-radius: var(--gf-radius-xl) !important;
+  color: var(--gf-text-primary) !important;
+}
+
+.MuiDialogTitle-root {
+  color: var(--gf-text-primary) !important;
+}
+
+.MuiDialogContentText-root {
+  color: var(--gf-text-secondary) !important;
+}
+
+.MuiIconButton-root {
+  color: var(--gf-text-secondary) !important;
+}
+
+.MuiIconButton-root:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: var(--gf-text-primary) !important;
+}
+
+/* Override MUI TextField / Input */
+.MuiInputBase-root {
+  color: var(--gf-text-primary) !important;
+  font-family: var(--gf-font) !important;
+}
+
+.MuiOutlinedInput-notchedOutline {
+  border-color: var(--gf-glass-border) !important;
+}
+
+.MuiInputBase-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.MuiInputBase-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--gf-blue) !important;
+}
+
+.MuiInputLabel-root {
+  color: var(--gf-text-muted) !important;
+  font-family: var(--gf-font) !important;
+}
+
+.MuiInputLabel-root.Mui-focused {
+  color: var(--gf-blue) !important;
+}
+
+.MuiSelect-icon {
+  color: var(--gf-text-muted) !important;
+}
+
+.MuiMenuItem-root {
+  font-family: var(--gf-font) !important;
+  color: var(--gf-text-primary) !important;
+}
+
+/* MUI Grid override */
+.MuiGrid-root .MuiCard-root {
+  height: 100%;
+}
+
+/* ============================================
+   SIDEBAR 3D GLASS OVERRIDES
+   ============================================ */
+
+.sidenav.bg-gradient-darkblue,
+.sidenav {
+  background: rgba(10, 10, 20, 0.85) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-right: 1px solid var(--gf-glass-border) !important;
+  box-shadow: 4px 0 30px rgba(0, 0, 0, 0.4) !important;
+}
+
+.sidenav .nav-link {
+  color: var(--gf-text-secondary) !important;
+  border-radius: var(--gf-radius-sm) !important;
+  margin: 2px 12px;
+  transition: all var(--gf-transition-normal);
+  font-family: var(--gf-font) !important;
+  font-weight: 500;
+}
+
+.sidenav .nav-link:hover {
+  background: rgba(0, 212, 255, 0.08) !important;
+  color: var(--gf-text-primary) !important;
+}
+
+.sidenav .nav-link.active {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.12), rgba(0, 102, 255, 0.08)) !important;
+  color: var(--gf-blue) !important;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+  border-left: 3px solid var(--gf-blue);
+}
+
+.sidenav .nav-link.active .nav-link-text {
+  color: var(--gf-blue) !important;
+}
+
+/* Sidebar footer */
+.sidenav-footer .text-white {
+  color: var(--gf-text-muted) !important;
+  font-family: var(--gf-font) !important;
+}
+
+.sidenav-footer .text-xs {
+  color: var(--gf-text-muted) !important;
+  opacity: 0.6;
+}
+
+/* ============================================
+   NAVBAR GLASS OVERRIDE
+   ============================================ */
+
+.navbar-main {
+  background: var(--gf-bg-glass) !important;
+  backdrop-filter: blur(var(--gf-glass-blur)) !important;
+  border: 1px solid var(--gf-glass-border) !important;
+  border-radius: var(--gf-radius-lg) !important;
+  margin-bottom: 16px;
+}
+
+.breadcrumb-item a {
+  color: var(--gf-text-muted) !important;
+}
+
+.breadcrumb-item.active {
+  color: var(--gf-text-secondary) !important;
+}
+
+.font-weight-bolder {
+  color: var(--gf-text-primary) !important;
+  font-family: var(--gf-font) !important;
+}
+
+/* ============================================
+   TOAST OVERRIDE
+   ============================================ */
+
+.Toastify__toast {
+  background: rgba(17, 24, 39, 0.95) !important;
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--gf-glass-border);
+  border-radius: var(--gf-radius-md) !important;
+  color: var(--gf-text-primary) !important;
+  font-family: var(--gf-font) !important;
+}
+
+.Toastify__toast--success {
+  border-left: 3px solid var(--gf-green) !important;
+}
+
+.Toastify__toast--error {
+  border-left: 3px solid var(--gf-red) !important;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: 8px;
+  }
+
+  .gf-stat-card {
+    padding: 16px;
+  }
+
+  .gf-stat-card__icon {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+  }
+
+  .gf-stat-card__content .gf-stat-value {
+    font-size: 22px;
+  }
+}

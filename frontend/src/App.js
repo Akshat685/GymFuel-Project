@@ -13,6 +13,7 @@ import Dashboard from "./Pages/Dashboard";
 import Profile from "./Pages/Profile";
 import { ToastContainer } from "react-toastify";
 
+import "./styles/theme-3d.css";
 import "./styles/material-dashboard.css.map";
 import "./styles/material-dashboard.css";
 import "./styles/material-dashboard.min.css";

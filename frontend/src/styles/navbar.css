@@ -1,16 +1,91 @@
-.navbar {
-    background-color: #fff; /* Navbar background */
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Shadow effect */
-  }
-  
-  .navbar-logo {
-    height: 40px; /* Adjust logo size */
-    margin-right: 15px; /* Space between logo and title */
-  }
-  
-  /* Add responsive styles */
-  @media (max-width: 768px) {
-    .navbar {
-      flex-direction: column; /* Stack items on smaller screens */
-    }
-  }
+/* ============================================
+   GymFuel 3D Navbar
+   ============================================ */
+
+.navbar-main {
+  background: rgba(17, 24, 39, 0.5) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 14px !important;
+  margin-bottom: 20px !important;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3) !important;
+  padding: 8px 20px !important;
+  transition: all 0.3s ease;
+}
+
+.navbar-main:hover {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  margin-bottom: 0 !important;
+}
+
+.breadcrumb-item a {
+  color: rgba(100, 116, 139, 0.7) !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: color 0.2s ease;
+}
+
+.breadcrumb-item a:hover {
+  color: #00D4FF !important;
+}
+
+.breadcrumb-item.active {
+  color: rgba(148, 163, 184, 0.8) !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-size: 12px !important;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+  color: rgba(100, 116, 139, 0.3) !important;
+}
+
+/* Page title */
+.font-weight-bolder {
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 18px !important;
+  color: #F1F5F9 !important;
+  letter-spacing: 0.3px;
+}
+
+/* Navbar icons */
+.navbar-main .nav-link {
+  color: rgba(148, 163, 184, 0.8) !important;
+  transition: all 0.2s ease;
+}
+
+.navbar-main .nav-link:hover {
+  color: #00D4FF !important;
+}
+
+/* Search icon effect */
+.navbar-main .input-group {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.navbar-main .input-group:focus-within {
+  border-color: rgba(0, 212, 255, 0.3);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.08);
+}
+
+.navbar-main .form-control {
+  background: transparent !important;
+  border: none !important;
+  color: #F1F5F9 !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-size: 13px !important;
+}
+
+.navbar-main .form-control::placeholder {
+  color: rgba(100, 116, 139, 0.5) !important;
+}

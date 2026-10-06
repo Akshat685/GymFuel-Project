@@ -1,82 +1,212 @@
+/* ============================================
+   GymFuel 3D Customer Management
+   ============================================ */
 
-.title-background {
-    background-color: #344767; /* Background color */
-    color: white; /* Font color */
-    padding: 10px; /* Optional: add some padding */
-}
-.tbl-header {
-    background: #f1f1f1;
-}
-
-.tbl-header table {
-    width: 100%;
-    border-collapse: collapse;
+/* Page header */
+.customer-3d .MuiAppBar-root {
+  background: rgba(17, 24, 39, 0.4) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 14px !important;
+  overflow: hidden;
 }
 
-.tbl-content {
-    max-height: 400px; /* Adjust as needed */
-    overflow-y: auto;
-    margin-top: 20px;
+.customer-3d .MuiAppBar-root::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #00D4FF, #A855F7);
 }
 
-.tbl-content table {
-    width: 100%;
-    border-collapse: collapse;
+/* Customer table card */
+.customer-table-card {
+  background: rgba(255, 255, 255, 0.03) !important;
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 16px !important;
+  overflow: hidden;
 }
 
-.tbl-content th, .tbl-content td {
-    padding: 10px;
-    text-align: left;
-    border-bottom: 1px solid #ddd;
+.customer-table-card .card-header {
+  background: rgba(255, 255, 255, 0.02) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04) !important;
+  padding: 16px 20px;
 }
 
-.tbl-content tr:hover {
-    background: #f5f5f5;
+/* Add customer button */
+.btn-add-customer {
+  background: linear-gradient(135deg, #00D4FF, #0066FF) !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 10px 20px !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3) !important;
+  transition: all 0.3s ease !important;
+  color: #fff !important;
 }
 
-.tbl-header th {
-    position: sticky;
-    top: 0;
-    z-index: 10;
+.btn-add-customer:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 212, 255, 0.4) !important;
 }
 
-.table-responsive {
-    border-radius: 8px;
-    overflow-y: auto;
+/* Table rows animation */
+.customer-table-card tbody tr {
+  animation: fadeInUp 0.4s ease both;
+  transition: all 0.2s ease;
 }
 
-h2 {
-    display: inline-block;
-    padding-bottom: 5px;
-    color: black;
+.customer-table-card tbody tr:nth-child(1) { animation-delay: 0.02s; }
+.customer-table-card tbody tr:nth-child(2) { animation-delay: 0.04s; }
+.customer-table-card tbody tr:nth-child(3) { animation-delay: 0.06s; }
+.customer-table-card tbody tr:nth-child(4) { animation-delay: 0.08s; }
+.customer-table-card tbody tr:nth-child(5) { animation-delay: 0.1s; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-h2 .underline {
-    position: absolute;
-    bottom: -5px;
-    left: 0;
-    width: 100%;
-    height: 4px;
-    background-color: #0d6efd; /* Primary Bootstrap color */
-    border-radius: 2px;
+.customer-table-card tbody tr:hover {
+  background: rgba(0, 212, 255, 0.03) !important;
 }
 
-.cancelbtn,
-.deletebtn {
-    background-color: transparent;
-    border: none;
-    color: inherit; /* Keeps the text color from the parent */
-    cursor: pointer;
-    padding: 0; /* Remove padding */
-    font: inherit; /* Reset font */
+/* Action buttons */
+.customer-actions .btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  margin: 0 3px;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
 }
 
-.cancelbtn:hover,
-.deletebtn:hover {
-    text-decoration: underline; /* Optional: adds underline on hover */
+.customer-actions .btn-edit {
+  color: #00D4FF !important;
 }
 
-.addcustmerbtn{
-    background-color: #4CAF50 !important;
-    margin: auto;
+.customer-actions .btn-edit:hover {
+  background: rgba(0, 212, 255, 0.1) !important;
+  border-color: rgba(0, 212, 255, 0.2) !important;
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.customer-actions .btn-delete {
+  color: #FF4757 !important;
+}
+
+.customer-actions .btn-delete:hover {
+  background: rgba(255, 71, 87, 0.1) !important;
+  border-color: rgba(255, 71, 87, 0.2) !important;
+  box-shadow: 0 0 15px rgba(255, 71, 87, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Customer avatar */
+.customer-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  font-family: 'Outfit', sans-serif;
+  margin-right: 10px;
+}
+
+.customer-avatar--male {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(0, 102, 255, 0.1));
+  color: #00D4FF;
+}
+
+.customer-avatar--female {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(124, 58, 237, 0.1));
+  color: #A855F7;
+}
+
+/* Subscription badges */
+.sub-badge {
+  display: inline-flex;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sub-badge--monthly {
+  background: rgba(0, 212, 255, 0.1);
+  color: #00D4FF;
+}
+
+.sub-badge--quarterly {
+  background: rgba(0, 255, 135, 0.1);
+  color: #00FF87;
+}
+
+.sub-badge--yearly {
+  background: rgba(255, 107, 53, 0.1);
+  color: #FF6B35;
+}
+
+/* Loading spinner */
+.customer-loading {
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+}
+
+.customer-loading .spinner-border {
+  color: #00D4FF !important;
+  width: 48px;
+  height: 48px;
+}
+
+/* Modal overrides */
+.add-customer-modal .modal-content {
+  background: rgba(12, 12, 24, 0.96) !important;
+  backdrop-filter: blur(24px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 20px !important;
+}
+
+.add-customer-modal .modal-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04) !important;
+  padding: 20px 24px;
+}
+
+.add-customer-modal .modal-title {
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 700 !important;
+  background: linear-gradient(135deg, #00D4FF, #00FF87);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.add-customer-modal .modal-body {
+  padding: 24px;
+}
+
+.add-customer-modal .modal-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.04) !important;
+  padding: 16px 24px;
+}
+
+.add-customer-modal .btn-close {
+  filter: invert(1) brightness(0.7);
 }

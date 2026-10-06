@@ -1,56 +1,379 @@
-/* src/components/Dashboard.css */
+/* ============================================
+   GymFuel 3D Dashboard
+   ============================================ */
 
-.dashboard-container {
-    padding: 32px;
-    background-color: #f0f2f5;
-    min-height: 100vh;
-  }
-  
-  .dashboard-title {
-    margin-bottom: 32px;
-    font-weight: bold;
-    color: #333;
-    text-align: center;
-    text-transform: uppercase;
-  }
-  
-  .dashboard-card {
-    border-radius: 15px;
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s, box-shadow 0.3s;
-  }
-  
-  .dashboard-card:hover {
-    transform: scale(1.05);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
-  }
-  
-  .dashboard-icon-button {
-    background-color: white;
-    margin-bottom: 16px;
-    transition: background-color 0.3s;
-  }
-  
-  .dashboard-icon-button:hover {
-    background-color: rgba(255, 255, 255, 0.9);
-  }
-  
-  .dashboard-card-title {
-    font-weight: bold;
-    margin-bottom: 8px;
-    color: #333;
-  }
-  
-  .dashboard-card-description {
-    color: #555;
-  }
-  
+/* Dashboard container */
+.dashboard-3d {
+  padding: 0 8px;
+}
 
-  .cardmeal{
-    width: 400px !important;
-    height: 300px !important;
-  }
-  .table td.text-capitalize {
-    font-weight: 500;
-    color: #1976d2;
+/* Page header bar override */
+.dashboard-3d .MuiAppBar-root {
+  background: rgba(17, 24, 39, 0.4) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2) !important;
+  overflow: hidden;
+}
+
+.dashboard-3d .MuiAppBar-root::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #00D4FF, #00FF87, #A855F7);
+}
+
+.dashboard-3d .MuiToolbar-root {
+  padding: 12px 24px !important;
+}
+
+.dashboard-3d .MuiTypography-h5 {
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 800 !important;
+  font-size: 22px !important;
+  letter-spacing: 0.5px;
+  background: linear-gradient(135deg, #F1F5F9, #94A3B8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================
+   STAT CARDS - 3D Glass with neon icons
+   ============================================ */
+
+.dash-stat-card {
+  background: rgba(255, 255, 255, 0.03) !important;
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  padding: 24px !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+}
+
+.dash-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 100%);
+}
+
+.dash-stat-card:hover {
+  transform: translateY(-6px) scale(1.02) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Icon container */
+.dash-stat-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  position: relative;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.dash-stat-icon--blue {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 102, 255, 0.1));
+  box-shadow: 0 0 25px rgba(0, 212, 255, 0.15);
+}
+
+.dash-stat-icon--green {
+  background: linear-gradient(135deg, rgba(0, 255, 135, 0.2), rgba(0, 201, 167, 0.1));
+  box-shadow: 0 0 25px rgba(0, 255, 135, 0.15);
+  animation-delay: 0.5s;
+}
+
+.dash-stat-icon--orange {
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.2), rgba(255, 69, 0, 0.1));
+  box-shadow: 0 0 25px rgba(255, 107, 53, 0.15);
+  animation-delay: 1s;
+}
+
+.dash-stat-icon--red {
+  background: linear-gradient(135deg, rgba(255, 71, 87, 0.2), rgba(255, 0, 0, 0.1));
+  box-shadow: 0 0 25px rgba(255, 71, 87, 0.15);
+  animation-delay: 1.5s;
+}
+
+.dash-stat-icon .MuiSvgIcon-root {
+  font-size: 28px !important;
+}
+
+.dash-stat-icon--blue .MuiSvgIcon-root { color: #00D4FF !important; }
+.dash-stat-icon--green .MuiSvgIcon-root { color: #00FF87 !important; }
+.dash-stat-icon--orange .MuiSvgIcon-root { color: #FF6B35 !important; }
+.dash-stat-icon--red .MuiSvgIcon-root { color: #FF4757 !important; }
+
+/* Stat card title */
+.dash-stat-title {
+  font-family: 'Outfit', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #F1F5F9 !important;
+  margin-bottom: 6px;
+}
+
+/* Stat card value */
+.dash-stat-value {
+  font-family: 'Outfit', sans-serif !important;
+  font-size: 32px !important;
+  font-weight: 800 !important;
+  background: linear-gradient(135deg, #fff, #94A3B8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+}
+
+/* Stat card description */
+.dash-stat-desc {
+  font-family: 'Outfit', sans-serif !important;
+  font-size: 12px !important;
+  color: #64748B !important;
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+/* Stagger animation */
+.dash-stat-card:nth-child(1) { animation: cardFadeIn 0.5s ease 0.05s both; }
+.dash-stat-card:nth-child(2) { animation: cardFadeIn 0.5s ease 0.15s both; }
+.dash-stat-card:nth-child(3) { animation: cardFadeIn 0.5s ease 0.25s both; }
+.dash-stat-card:nth-child(4) { animation: cardFadeIn 0.5s ease 0.35s both; }
+
+@keyframes cardFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   BMI SECTION
+   ============================================ */
+
+.dash-bmi-card {
+  background: rgba(255, 255, 255, 0.03) !important;
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 16px !important;
+  padding: 24px !important;
+  position: relative;
+  overflow: hidden;
+  animation: cardFadeIn 0.5s ease 0.45s both;
+}
+
+.dash-bmi-card .card-title {
+  font-family: 'Outfit', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #F1F5F9 !important;
+  margin-bottom: 16px;
+}
+
+/* BMI visual indicator */
+.bmi-indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.bmi-value {
+  font-family: 'Outfit', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.bmi-value--underweight { color: #22D3EE; text-shadow: 0 0 20px rgba(34, 211, 238, 0.3); }
+.bmi-value--normal { color: #00FF87; text-shadow: 0 0 20px rgba(0, 255, 135, 0.3); }
+.bmi-value--overweight { color: #FFB800; text-shadow: 0 0 20px rgba(255, 184, 0, 0.3); }
+.bmi-value--obese { color: #FF4757; text-shadow: 0 0 20px rgba(255, 71, 87, 0.3); }
+
+.bmi-category {
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* BMI progress bar */
+.bmi-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  margin-top: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bmi-bar__fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bmi-bar__fill--underweight { width: 25%; background: linear-gradient(90deg, #22D3EE, #06B6D4); }
+.bmi-bar__fill--normal { width: 50%; background: linear-gradient(90deg, #00FF87, #00C9A7); }
+.bmi-bar__fill--overweight { width: 75%; background: linear-gradient(90deg, #FFB800, #FF8C00); }
+.bmi-bar__fill--obese { width: 95%; background: linear-gradient(90deg, #FF4757, #FF0000); }
+
+/* ============================================
+   MEALS TABLE SECTION
+   ============================================ */
+
+.dash-meals-card {
+  background: rgba(255, 255, 255, 0.03) !important;
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 16px !important;
+  padding: 24px !important;
+  animation: cardFadeIn 0.5s ease 0.55s both;
+}
+
+.dash-meals-card .card-title {
+  font-family: 'Outfit', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #F1F5F9 !important;
+  margin-bottom: 4px;
+}
+
+.dash-meals-card .protein-needs {
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  color: #00FF87;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+/* Meal type badges */
+.meal-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.meal-type-badge--breakfast {
+  background: rgba(255, 184, 0, 0.12);
+  color: #FFB800;
+}
+
+.meal-type-badge--lunch {
+  background: rgba(0, 255, 135, 0.12);
+  color: #00FF87;
+}
+
+.meal-type-badge--dinner {
+  background: rgba(0, 212, 255, 0.12);
+  color: #00D4FF;
+}
+
+.meal-type-badge--snack {
+  background: rgba(168, 85, 247, 0.12);
+  color: #A855F7;
+}
+
+/* ============================================
+   WEIGHT GOAL SECTION
+   ============================================ */
+
+.dash-weight-card {
+  background: rgba(255, 255, 255, 0.03) !important;
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 16px !important;
+  padding: 24px !important;
+  animation: cardFadeIn 0.5s ease 0.65s both;
+}
+
+.weight-target {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.weight-target__value {
+  font-family: 'Outfit', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.weight-target__value--gain {
+  color: #00FF87;
+  text-shadow: 0 0 20px rgba(0, 255, 135, 0.3);
+}
+
+.weight-target__value--loss {
+  color: #FF6B35;
+  text-shadow: 0 0 20px rgba(255, 107, 53, 0.3);
+}
+
+.weight-target__label {
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.weight-target__time {
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  color: #94A3B8;
+  margin-top: 4px;
+}
+
+/* Category count badges */
+.category-count {
+  display: inline-block;
+  margin: 2px 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 12px;
+  color: #94A3B8;
+}
+
+.category-count span {
+  color: #00D4FF;
+  font-weight: 600;
 }
