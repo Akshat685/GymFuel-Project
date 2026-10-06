@@ -1,5 +1,6 @@
 // dietCategoryController.js
 import DietCategory from '../models/dietCategoryModel.js';
+import DietPlan from '../models/dietModel.js';
 
 // Create a new Diet Category
 export const addDietCategory  = async (req, res) => {
@@ -44,8 +45,8 @@ export const updateDietCategory = async (req, res) => {
   try {
     const updatedCategory = await DietCategory.findByIdAndUpdate(
       req.params.id,
-      req.body,
-      { new: true }
+      { name: req.body.name, description: req.body.description },
+      { new: true, runValidators: true }
     );
     if (!updatedCategory) return res.status(404).json({ message: 'Category not found' });
     res.status(200).json({ message: 'Category updated successfully', updatedCategory });
@@ -57,6 +58,7 @@ export const updateDietCategory = async (req, res) => {
 // Delete a Diet Category
 export const deleteDietCategory = async (req, res) => {
   try {
+    if (await DietPlan.exists({ category: req.params.id })) return res.status(409).json({ message: 'Move or delete the meals in this category before deleting it.' });
     const deletedCategory = await DietCategory.findByIdAndDelete(req.params.id);
     if (!deletedCategory) return res.status(404).json({ message: 'Category not found' });
     res.status(200).json({ message: 'Category deleted successfully' });

@@ -20,7 +20,7 @@ export function selectMeals(meals, target) {
   return selected;
 }
 export function adultBmi(customer) {
-  if (!customer || Number(customer.age) < 20 || !(Number(customer.weight) > 0) || !(Number(customer.height) > 0)) return null;
+  if (!customer || ![customer.age, customer.weight, customer.height].every(value => Number.isFinite(Number(value))) || Number(customer.age) < 20 || !(Number(customer.weight) > 0) || !(Number(customer.height) > 0)) return null;
   const value = Number(customer.weight) / (Number(customer.height) / 100) ** 2;
   // CDC adult categories: https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html
   return { value: value.toFixed(1), category: value < 18.5 ? 'Underweight' : value < 25 ? 'Healthy weight' : value < 30 ? 'Overweight' : 'Obesity' };

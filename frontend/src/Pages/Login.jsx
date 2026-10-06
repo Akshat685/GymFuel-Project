@@ -1,7 +1,6 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { toast } from 'react-toastify';
 import { login } from '../redux/authSlice';
 import FuelHero from '../components/fuel/FuelHero';
 import '../styles/FuelLogin.css';
@@ -22,6 +21,8 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+  useEffect(() => { document.title = 'GymFuel · Plan with intention'; }, []);
   const dispatch = useDispatch();
   const { error, loading } = useSelector((state) => state.auth);
   const handleLogin = async (event) => {
@@ -30,7 +31,6 @@ export default function Login() {
     if (login.fulfilled.match(result)) {
       localStorage.setItem('token', result.payload.token);
       localStorage.setItem('email', result.payload.email);
-      toast.success('Login successful! Welcome back!');
       navigate('/dashboard');
     }
   };
@@ -42,14 +42,14 @@ export default function Login() {
     </header>
     <main className="fuel-main">
       <section className="fuel-editorial" aria-labelledby="fuel-heading">
-        <div className="fuel-eyebrow">NUTRITION MEETS INTENTION</div>
-        <h1 id="fuel-heading">Fuel your body.<br /><em>Build your better.</em></h1>
-        <p className="fuel-intro">Good nutrition is a daily practice. Bring your meals, your plans, and your progress together.</p>
+        <div className="fuel-eyebrow">THE DAILY PRACTICE</div>
+        <h1 id="fuel-heading">Fuel the work.<br /><em>Build the progress.</em></h1>
+        <p className="fuel-intro">Good coaching starts with a clear plan. Bring your customers, nutrition, and meal ideas together.</p>
         <FuelHero />
         <div className="fuel-pillars">
-          <div className="fuel-pillar"><Icon name="leaf" /><span>Smarter nutrition</span></div>
-          <div className="fuel-pillar"><Icon name="plan" /><span>Personalized plans</span></div>
-          <div className="fuel-pillar"><Icon name="progress" /><span>Everyday progress</span></div>
+          <div className="fuel-pillar"><Icon name="leaf" /><span>Nutrition library</span></div>
+          <div className="fuel-pillar"><Icon name="plan" /><span>Thoughtful plans</span></div>
+          <div className="fuel-pillar"><Icon name="progress" /><span>Customer care</span></div>
         </div>
       </section>
       <section id="fuel-signin" aria-labelledby="signin-heading" tabIndex={-1}>
@@ -57,6 +57,7 @@ export default function Login() {
           <p className="fuel-form-kicker">YOUR NEXT CHAPTER STARTS HERE</p>
           <h2 id="signin-heading">Welcome back.</h2>
           <p className="fuel-form-subtitle">Ready to keep the momentum going?<br />Sign in to your GymFuel account.</p>
+          {location.state?.registered && <p role="status" className="fuel-success">Account created. Sign in to get started.</p>}
           <form onSubmit={handleLogin} aria-busy={loading}>
             {error && <p role="alert" className="fuel-error">{typeof error === 'string' ? error : 'Unable to sign in. Please try again.'}</p>}
             <div className="fuel-field"><label htmlFor="fuel-email">Email address</label><input id="fuel-email" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="you@example.com" /></div>
@@ -65,9 +66,10 @@ export default function Login() {
           </form>
           <p className="fuel-form-signup">New to GymFuel? <Link to="/signup">Create an account</Link></p>
         </div>
-        <p className="fuel-form-note"><Icon name="lock" size={13} /> Your goals. Your space. Your pace.</p>
+        <p className="fuel-form-note"><Icon name="lock" size={13} /> Your daily coaching workspace.</p>
       </section>
     </main>
+    <section className="fuel-workflow" aria-labelledby="workflow-title"><div><p className="fuel-eyebrow">A CLEARER WAY TO COACH</p><h2 id="workflow-title">All the essentials.<br />Room to focus.</h2><a href="#fuel-signin">Open your workspace ↗</a></div><ol><li><span>01 / PEOPLE</span><h3>Know your customers.</h3><p>Keep goals, membership details, and measurements in one organized view.</p></li><li><span>02 / NUTRITION</span><h3>Build your foundation.</h3><p>A practical food library with serving sizes, macros, and dietary details.</p></li><li><span>03 / PLANNING</span><h3>Make the next meal count.</h3><p>Group meals by goal and explore suggestions from the foods you already use.</p></li></ol></section>
     <footer className="fuel-footer"><span>© {new Date().getFullYear()} GymFuel</span><span>Made for the work you put in. Every day.</span></footer>
   </div>;
 }

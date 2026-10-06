@@ -9,7 +9,7 @@ export const registerUser = async (req, res) => {
   }
   try {
     const normalizedEmail = email.trim().toLowerCase();
-    if (await User.findOne({ email: normalizedEmail })) return res.status(409).json({ message: 'An account with this email already exists.' });
+    if (await User.findOne({ email: normalizedEmail }).collation({ locale: 'en', strength: 2 })) return res.status(409).json({ message: 'An account with this email already exists.' });
     const user = new User({ username: username.trim(), email: normalizedEmail, password: await bcrypt.hash(password, 10) });
     await user.save();
     res.status(201).json({ message: 'Account created successfully.' });
@@ -23,7 +23,7 @@ export const loginUser = async (req, res) => {
   if (typeof email !== 'string' || typeof password !== 'string' || !email.trim() || !password) return res.status(400).json({ message: 'Email and password are required.' });
   if (!process.env.JWT_SECRET) return res.status(503).json({ message: 'Authentication is temporarily unavailable.' });
   try {
-    const user = await User.findOne({ email: email.trim().toLowerCase() });
+    const user = await User.findOne({ email: email.trim().toLowerCase() }).collation({ locale: 'en', strength: 2 });
     if (!user || !(await bcrypt.compare(password, user.password))) return res.status(401).json({ message: 'Invalid credentials' });
     const token = jwt.sign({ id: String(user._id) }, process.env.JWT_SECRET, { algorithm: 'HS256', expiresIn: '10h' });
     res.json({ token, user: { id: user._id, username: user.username, email: user.email } });

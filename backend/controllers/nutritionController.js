@@ -53,7 +53,7 @@ export const updateNutrition = async (req, res) => {
     try {
         const nutrition = await Nutrition.findByIdAndUpdate(id, {
             foodItem, protein, carbs, fats, calories, servingSize, category, dietaryRestrictions, fiber, sugar, micronutrients, foodType
-        }, { new: true });
+        }, { new: true, runValidators: true });
 
         if (!nutrition) {
             return res.status(404).json({ message: "Nutrition item not found" });

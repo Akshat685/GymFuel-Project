@@ -14,6 +14,8 @@ const persistConfig = {
   key: 'root',
   storage,
   whitelist: ['auth'],
+  version: 1,
+  migrate: async state => state ? { auth: state.auth, _persist: state._persist } : state,
 };
 
 // Combine reducers

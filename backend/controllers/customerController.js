@@ -55,7 +55,7 @@ export const updateCustomer = async (req, res) => {
             name, email, phone, age, gender, subscription, 
             startDate, endDate, goal, weight, height, 
             emergencyContact, medicalConditions, dietPreference 
-        }, { new: true });
+        }, { new: true, runValidators: true });
 
         if (!customer) {
             return res.status(404).json({ message: "Customer not found" });
@@ -72,7 +72,6 @@ export const deleteCustomer = async (req, res) => {
     const { id } = req.params;
     try {
         await Customer.findByIdAndDelete(id);
-        console.log(`Customer with ID ${id} deleted successfully`);
         res.status(200).json({ message: 'Customer deleted' });
     } catch (error) {
         res.status(500).json({ message: error.message });

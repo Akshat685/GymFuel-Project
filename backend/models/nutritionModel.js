@@ -2,10 +2,10 @@ import mongoose from 'mongoose';
 
 const nutritionSchema = new mongoose.Schema({
     foodItem: { type: String, required: true },
-    protein: { type: Number, required: true },
-    carbs: { type: Number, required: true },
-    fats: { type: Number, required: true },
-    calories: { type: Number, required: true },
+    protein: { type: Number, min: 0, required: true },
+    carbs: { type: Number, min: 0, required: true },
+    fats: { type: Number, min: 0, required: true },
+    calories: { type: Number, min: 0, required: true },
     servingSize: { type: String, required: true },
     category: { 
         type: String, 
@@ -16,12 +16,12 @@ const nutritionSchema = new mongoose.Schema({
         type: [String], 
         enum: ['Vegan', 'Vegetarian', 'Gluten-Free', 'Dairy-Free', 'Nut-Free', 'None'] 
     },
-    fiber: { type: Number },
-    sugar: { type: Number },
+    fiber: { type: Number, min: 0 },
+    sugar: { type: Number, min: 0 },
     micronutrients: {
         
-        calcium: { type: Number },
-        iron: { type: Number }
+        calcium: { type: Number, min: 0 },
+        iron: { type: Number, min: 0 }
     },
     foodType: { type: String, enum: ['Veg', 'Non-Veg'], required: true }
 });

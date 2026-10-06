@@ -1,159 +1,20 @@
-import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
-import '../styles/Signup.css';
-
-const SignUp = () => {
-  const [username, setUsername] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState(null);
-  const [validationError, setValidationError] = useState({});
-  const [loading, setLoading] = useState(false);
+import React, { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import api, { apiError } from '../lib/api';
+import '../styles/FuelLogin.css';
+export default function Signup() {
+  const [form,setForm] = useState({username:'',email:'',password:''});
+  const [error,setError] = useState('');
+  const [busy,setBusy] = useState(false);
   const navigate = useNavigate();
-
-  const validateInputs = () => {
-    let errors = {};
-    if (username.length < 3) errors.username = "Username must be at least 3 characters.";
-    if (!/\S+@\S+\.\S+/.test(email)) errors.email = "Please enter a valid email address.";
-    if (password.length < 6) errors.password = "Password must be at least 6 characters.";
-    setValidationError(errors);
-    return Object.keys(errors).length === 0;
+  useEffect(() => { document.title = 'Create an account · GymFuel'; },[]);
+  const submit = async event => {
+    event.preventDefault(); if (busy) return; setError('');
+    if (new TextEncoder().encode(form.password).length > 72) { setError('Use a password of at most 72 UTF-8 bytes.');return; }
+    setBusy(true);
+    try { await api.post('/api/auth/register',{...form,username:form.username.trim(),email:form.email.trim()});navigate('/',{state:{registered:true},replace:true}); }
+    catch (failure) { setError(apiError(failure)); }
+    finally { setBusy(false); }
   };
-
-  const handleSignUp = async (e) => {
-    e.preventDefault();
-    setError(null);
-
-    if (!validateInputs()) return;
-
-    setLoading(true);
-    try {
-      const response = await fetch("/api/auth/register", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ username, email, password }),
-      });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        toast.success("Registration successful!");
-        navigate("/");
-      } else {
-        setError(data.message);
-      }
-    } catch (error) {
-      console.error("Error during signup:", error);
-      setError("An unexpected error occurred.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return (
-    <div className="signup-3d">
-      {/* Header */}
-      <header className="signup-header">
-        <Link className="signup-brand" to="/" aria-label="GymFuel home">
-          <span className="signup-brand__mark" aria-hidden="true">ϟ</span>
-          GymFuel<span style={{ color: '#00D4FF' }}>.</span>
-        </Link>
-        <nav>
-          <Link className="signup-nav-link" to="/">
-            Sign In <span aria-hidden="true">→</span>
-          </Link>
-        </nav>
-      </header>
-
-      {/* Main Content */}
-      <main className="signup-main">
-        <div className="signup-card">
-          <div className="signup-kicker">JOIN THE MOVEMENT</div>
-          <h1 className="signup-title">Create your account</h1>
-          <p className="signup-subtitle">
-            Start your fitness journey today.<br />
-            Track, plan, and achieve your goals with GymFuel.
-          </p>
-
-          <form onSubmit={handleSignUp}>
-            {error && <div className="signup-error" role="alert">{error}</div>}
-
-            {/* Username */}
-            <div className="signup-field">
-              <label htmlFor="signup-username">Username</label>
-              <input
-                id="signup-username"
-                type="text"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                required
-                placeholder="Enter your username"
-                style={validationError.username ? {borderColor: '#FF4757'} : {}}
-              />
-              {validationError.username && (
-                <p style={{color: '#FF4757', fontSize: '12px', marginTop: '4px'}}>{validationError.username}</p>
-              )}
-            </div>
-
-            {/* Email */}
-            <div className="signup-field">
-              <label htmlFor="signup-email">Email address</label>
-              <input
-                id="signup-email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                placeholder="you@example.com"
-                autoComplete="email"
-                style={validationError.email ? {borderColor: '#FF4757'} : {}}
-              />
-              {validationError.email && (
-                <p style={{color: '#FF4757', fontSize: '12px', marginTop: '4px'}}>{validationError.email}</p>
-              )}
-            </div>
-
-            {/* Password */}
-            <div className="signup-field">
-              <label htmlFor="signup-password">Password</label>
-              <input
-                id="signup-password"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                placeholder="Create a strong password"
-                autoComplete="new-password"
-                style={validationError.password ? {borderColor: '#FF4757'} : {}}
-              />
-              {validationError.password && (
-                <p style={{color: '#FF4757', fontSize: '12px', marginTop: '4px'}}>{validationError.password}</p>
-              )}
-            </div>
-
-            {/* Submit */}
-            <button className="signup-submit" type="submit" disabled={loading}>
-              <span>{loading ? 'Creating account…' : 'Create Account'}</span>
-              <span aria-hidden="true">→</span>
-            </button>
-          </form>
-
-          <p className="signup-login-link">
-            Already have an account? <Link to="/">Sign in</Link>
-          </p>
-        </div>
-      </main>
-
-      {/* Footer */}
-      <footer className="signup-footer">
-        <span>© {new Date().getFullYear()} GymFuel. Built for the work you put in.</span>
-      </footer>
-    </div>
-  );
-};
-
-export default SignUp;
+  return <div className="fuel-login"><header className="fuel-nav"><Link className="fuel-brand" to="/"><span className="fuel-brand__mark" aria-hidden="true">ϟ</span>GymFuel<span className="brand-dot">.</span></Link><Link className="fuel-nav__link" to="/">Sign in ↗</Link></header><main className="signup-layout"><section className="signup-story"><p className="fuel-eyebrow">MAKE ROOM FOR PROGRESS</p><h1>Better plans.<br /><em>Stronger routines.</em></h1><p>Your customers, nutrition library, and meal plans. One place to make the daily work a little simpler.</p><ol><li><span>01</span>Keep customer details close.</li><li><span>02</span>Build a useful food library.</li><li><span>03</span>Plan with a clearer picture.</li></ol><Link to="/">← Back to GymFuel</Link></section><section className="fuel-form-card" aria-labelledby="signup-title"><p className="fuel-form-kicker">YOUR WORKSPACE STARTS HERE</p><h2 id="signup-title">Create an account.</h2><p className="fuel-form-subtitle">Join the GymFuel shared coaching workspace.</p><form onSubmit={submit} aria-busy={busy}>{error && <p role="alert" className="fuel-error">{error}</p>}{[['username','Your name','text','name'],['email','Email address','email','email'],['password','Password','password','new-password']].map(([key,label,type,complete]) => <div className="fuel-field" key={key}><label htmlFor={`signup-${key}`}>{label}</label><input id={`signup-${key}`} name={key} type={type} autoComplete={complete} required disabled={busy} minLength={key === 'password' ? 8 : key === 'username' ? 3 : undefined} maxLength={key === 'password' ? 72 : 150} value={form[key]} onChange={event => setForm({...form,[key]:event.target.value})} aria-describedby={key === 'password' ? 'password-hint' : undefined} /></div>)}<p id="password-hint" className="fuel-form-subtitle">Use at least 8 characters for your password.</p><button className="fuel-submit" type="submit" disabled={busy}><span>{busy ? 'Creating account…' : 'Create account'}</span><span aria-hidden="true">→</span></button></form><p className="fuel-form-signup">Already have an account? <Link to="/">Sign in</Link></p></section></main><footer className="fuel-footer"><span>© {new Date().getFullYear()} GymFuel</span><span>Built for the work you put in.</span></footer></div>;
+}

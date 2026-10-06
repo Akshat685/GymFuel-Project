@@ -1,10 +1,12 @@
 import DietPlan from '../models/dietModel.js';
+import DietCategory from '../models/dietCategoryModel.js';
 
 // Create a new diet plan
 export const createDietPlan = async (req, res) => {
     const { mealType, foodItem, servingSize, calories, protein, carbs, fats, fiber, notes,category } = req.body;
 
     try {
+        if (!await DietCategory.exists({ _id: category })) return res.status(400).json({ message: 'Choose an existing diet category.' });
         const newDietPlan = new DietPlan({
             mealType,
             foodItem,
@@ -59,10 +61,11 @@ export const updateDietPlan = async (req, res) => {
         existingDietPlan.carbs = carbs !== undefined ? carbs : existingDietPlan.carbs;
         existingDietPlan.fats = fats !== undefined ? fats : existingDietPlan.fats;
         existingDietPlan.fiber = fiber !== undefined ? fiber : existingDietPlan.fiber;
-        existingDietPlan.notes = notes || existingDietPlan.notes;
+        existingDietPlan.notes = notes !== undefined ? notes : existingDietPlan.notes;
 
         // Ensure category is updated only if present
         if (category) {
+            if (!await DietCategory.exists({ _id: category })) return res.status(400).json({ message: 'Choose an existing diet category.' });
             existingDietPlan.category = category;
         }
 

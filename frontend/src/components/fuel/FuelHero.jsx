@@ -44,6 +44,7 @@ export default function FuelHero() {
     observer.observe(container.current);
     document.addEventListener('visibilitychange', sync);
     const scroll = () => {
+      if (!container.current) return;
       const rect = container.current.getBoundingClientRect();
       motion.current.scroll = Math.max(-1, Math.min(1, (window.innerHeight / 2 - rect.top - rect.height / 2) / window.innerHeight));
     };
