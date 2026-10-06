@@ -19,7 +19,7 @@ beforeEach(() => {
 });
 function renderLogin() {
   const store = configureStore({ reducer: { auth: authReducer } });
-  return render(<Provider store={store}><MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><Routes><Route path="/" element={<Login />} /><Route path="/dashboard" element={<h1>Dashboard destination</h1>} /></Routes></MemoryRouter></Provider>);
+  return render(<Provider store={store}><MemoryRouter><Routes><Route path="/" element={<Login />} /><Route path="/dashboard" element={<h1>Dashboard destination</h1>} /></Routes></MemoryRouter></Provider>);
 }
 
 test('reduced motion keeps real form content accessible without loading WebGL', () => {

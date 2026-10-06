@@ -29,7 +29,7 @@ export default function App() {
     window.addEventListener('storage', sync);
     return () => { window.removeEventListener('gymfuel:session-expired', expire); window.removeEventListener('storage', sync); };
   }, [dispatch]);
-  return <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><RouteBoundary><Suspense fallback={<div className="route-message" role="status">Opening GymFuel…</div>}><Routes>
+  return <BrowserRouter><RouteBoundary><Suspense fallback={<div className="route-message" role="status">Opening GymFuel…</div>}><Routes>
     <Route path="/" element={<Login />} /><Route path="/signup" element={<Signup />} />
     <Route element={<ProtectedWorkspace />}><Route path="/dashboard" element={<Dashboard />} /><Route path="/customers" element={<Customers />} /><Route path="/nutrition" element={<Nutrition />} /><Route path="/diet" element={<Diet />} /><Route path="/dietcategory" element={<Categories />} /><Route path="/profile" element={<Profile />} /></Route>
     <Route path="*" element={<main className="route-message"><h1>Page not found</h1><Link to="/dashboard">Open your workspace</Link></main>} />
