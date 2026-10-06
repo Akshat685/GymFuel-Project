@@ -5,17 +5,17 @@
     "desktop": {
       "metrics": {
         "samples": [
-          54.6,
+          52.5,
           60,
           60,
           60,
+          60.1,
           60,
           60,
           60,
-          60,
-          59
+          60
         ],
-        "frames": 544,
+        "frames": 563,
         "drawCalls": 10,
         "triangles": 5120,
         "dpr": 1
@@ -23,33 +23,33 @@
       "cls": 0.0000017330970293209875,
       "horizontalOverflow": false,
       "canvasSize": {
-        "width": 400,
-        "height": 340
+        "width": 500,
+        "height": 437
       }
     },
     "mobile": {
       "metrics": {
         "samples": [
-          58.4,
+          59.1,
           60,
-          59.9,
-          60.1,
+          60,
+          60,
           60,
           60,
           60,
           60,
           60
         ],
-        "frames": 551,
+        "frames": 560,
         "drawCalls": 10,
         "triangles": 5120,
         "dpr": 1
       },
-      "cls": 0.000011647980224256028,
+      "cls": 0.000004448842277830283,
       "horizontalOverflow": false,
       "canvasSize": {
         "width": 342,
-        "height": 260
+        "height": 275
       },
       "offscreenPaused": true
     },
@@ -70,15 +70,15 @@
       "network": "1.6 Mbps / 150 ms",
       "metrics": {
         "samples": [
-          28.6,
+          58.4,
+          60,
           60,
           60,
           60.1,
           60,
-          60,
-          60
+          59.9
         ],
-        "frames": 424,
+        "frames": 430,
         "drawCalls": 10,
         "triangles": 5120,
         "dpr": 1.25

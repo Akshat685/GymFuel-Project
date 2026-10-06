@@ -1,18 +1,83 @@
 [
   {
-    "file": "build/static/js/191.eea2faed.chunk.js",
-    "bytes": 997837,
-    "gzipBytes": 257995
+    "file": "build/static/js/161.b22d45c2.chunk.js",
+    "bytes": 73247,
+    "gzipBytes": 21533
   },
   {
-    "file": "build/static/js/779.04323545.chunk.js",
-    "bytes": 6344,
-    "gzipBytes": 2527
+    "file": "build/static/js/266.623c0d23.chunk.js",
+    "bytes": 101418,
+    "gzipBytes": 34310
   },
   {
-    "file": "build/static/js/main.9cd72f60.js",
-    "bytes": 693184,
-    "gzipBytes": 213526
+    "file": "build/static/js/318.a19e3e0a.chunk.js",
+    "bytes": 30382,
+    "gzipBytes": 9388
+  },
+  {
+    "file": "build/static/js/329.8cc5264b.chunk.js",
+    "bytes": 9984,
+    "gzipBytes": 3621
+  },
+  {
+    "file": "build/static/js/471.251fa88c.chunk.js",
+    "bytes": 924751,
+    "gzipBytes": 237371
+  },
+  {
+    "file": "build/static/js/534.d0023dda.chunk.js",
+    "bytes": 8528,
+    "gzipBytes": 3011
+  },
+  {
+    "file": "build/static/js/677.94bfa128.chunk.js",
+    "bytes": 14999,
+    "gzipBytes": 5105
+  },
+  {
+    "file": "build/static/js/719.47a665c2.chunk.js",
+    "bytes": 11703,
+    "gzipBytes": 4225
+  },
+  {
+    "file": "build/static/js/741.52c10f73.chunk.js",
+    "bytes": 3694,
+    "gzipBytes": 1564
+  },
+  {
+    "file": "build/static/js/764.0c54684e.chunk.js",
+    "bytes": 3622,
+    "gzipBytes": 1616
+  },
+  {
+    "file": "build/static/js/779.22a26848.chunk.js",
+    "bytes": 6390,
+    "gzipBytes": 2512
+  },
+  {
+    "file": "build/static/js/821.3983eed9.chunk.js",
+    "bytes": 17434,
+    "gzipBytes": 6072
+  },
+  {
+    "file": "build/static/js/825.33026b13.chunk.js",
+    "bytes": 511,
+    "gzipBytes": 378
+  },
+  {
+    "file": "build/static/js/927.a67623df.chunk.js",
+    "bytes": 8463,
+    "gzipBytes": 3100
+  },
+  {
+    "file": "build/static/js/98.f56611ef.chunk.js",
+    "bytes": 10181,
+    "gzipBytes": 3626
+  },
+  {
+    "file": "build/static/js/main.2d72e297.js",
+    "bytes": 281302,
+    "gzipBytes": 92333
   },
   {
     "file": "build/fuel-studio.bin",

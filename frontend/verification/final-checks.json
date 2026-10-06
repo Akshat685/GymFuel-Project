@@ -3,5 +3,6 @@
   "productionWarnings": [],
   "touchDrag": true,
   "skipLink": true,
+  "keyboardRotateReset": true,
   "hiddenPauseResume": true
 }
