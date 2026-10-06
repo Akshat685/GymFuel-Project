@@ -93,3 +93,12 @@
 @media(max-width:1300px) { .fuel-workflow{margin:0 36px}.fuel-main{gap:48px} }
 @media(max-width:1000px) { .fuel-main{gap:32px}.signup-layout{gap:40px}.fuel-workflow{gap:45px}.fuel-stage{height:330px} }
 @media(max-width:700px) { .fuel-main{padding:36px 24px 50px;gap:40px;min-height:auto}.fuel-editorial h1{font-size:43px;letter-spacing:-2px}.fuel-stage{height:275px}.fuel-form-card{padding:30px 25px}.fuel-workflow{margin:0 24px;padding:50px 0;grid-template-columns:1fr;gap:36px}.fuel-workflow h2{font-size:34px}.signup-layout{padding:36px 24px 50px;grid-template-columns:1fr;gap:40px}.signup-story h1{font-size:40px}.signup-story ol,.signup-story>a{display:none}.fuel-stage__caption{font-size:7px;letter-spacing:1.2px}.fuel-scene-controls{top:0}.fuel-nav{height:80px} }
+.fuel-drag-hint { position:absolute;left:14px;top:38px;color:var(--fuel-muted);font-size:7px;letter-spacing:1.3px;pointer-events:none; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fuel-workflow li { animation:fuel-arrive linear both;animation-timeline:view();animation-range:entry 5% entry 90%; }
+    @keyframes fuel-arrive { from { opacity:.45;transform:translateY(24px); } to { opacity:1;transform:translateY(0); } }
+  }
+}
+@media(prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
+@media(max-width:700px) { .fuel-drag-hint { left:0;top:17px;font-size:6px;letter-spacing:1px; } }

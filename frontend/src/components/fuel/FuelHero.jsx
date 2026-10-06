@@ -82,6 +82,10 @@ export default function FuelHero() {
     }
   };
   const release = () => { motion.current.drag = false; };
+  const reset = () => {
+    Object.assign(motion.current, { x: 0, y: 0, spin: 0, velocity: 0, drag: false, shine: 0 });
+    setPaused(false);
+  };
   return <div ref={container} className="fuel-stage" data-scene-state={live ? (ready ? 'ready' : 'loading') : 'poster'}
     onPointerMove={move} onPointerDown={event => {
       if (!live || paused || event.target.closest('button')) return;
@@ -99,7 +103,9 @@ export default function FuelHero() {
       <button type="button" disabled={paused} aria-label="Rotate shaker left" onClick={() => { motion.current.spin -= .5; }}>↶</button>
       <button type="button" disabled={paused} aria-label="Rotate shaker right" onClick={() => { motion.current.spin += .5; }}>↷</button>
       <button type="button" aria-label={paused ? 'Resume shaker animation' : 'Pause shaker animation'} aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? '▷' : 'Ⅱ'}</button>
+      <button type="button" aria-label="Reset shaker view" onClick={reset}>⟲</button>
     </div>}
+    {live && ready && <span className="fuel-drag-hint" aria-hidden="true">DRAG TO EXPLORE</span>}
     <div className="fuel-stage__caption"><span className="fuel-status-dot" />{live ? (ready ? 'BUILT FOR YOUR DAILY MOMENTUM' : 'PREPARING YOUR FUEL…') : 'SMALL HABITS. STRONGER EVERY DAY.'}</div>
   </div>;
 }

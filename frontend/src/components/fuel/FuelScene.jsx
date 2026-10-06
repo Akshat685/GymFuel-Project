@@ -126,8 +126,14 @@ function PerformanceProbe() {
 }
 
 export default function FuelScene({ active, motion, onReady, onFailure }) {
-  const mobile = window.matchMedia('(max-width: 700px), (pointer: coarse)').matches;
+  const [mobile, setMobile] = useState(() => window.matchMedia('(max-width: 700px), (pointer: coarse)').matches);
   const [dpr, setDpr] = useState(mobile ? 1 : 1.25);
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 700px), (pointer: coarse)');
+    const change = () => { setMobile(query.matches); setDpr(query.matches ? 1 : 1.25); };
+    query.addEventListener('change', change);
+    return () => query.removeEventListener('change', change);
+  }, []);
   const [compiled, setCompiled] = useState(false);
   const ready = useCallback(() => { setCompiled(true); onReady(); }, [onReady]);
   return <div className="fuel-canvas" aria-hidden="true">
