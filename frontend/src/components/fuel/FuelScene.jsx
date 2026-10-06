@@ -1,10 +1,11 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
 import { CanvasTexture, CubeUVReflectionMapping, DataTexture, FileLoader, HalfFloatType, LinearFilter, LinearSRGBColorSpace, MathUtils, Object3D, RGBAFormat, SRGBColorSpace, Vector2 } from 'three';
 import studioMap from './studio-map.json';
-import { useGLTF } from '@react-three/drei/core/Gltf';
 import { PerformanceMonitor } from '@react-three/drei/core/PerformanceMonitor';
-import { useAnimations } from '@react-three/drei/core/useAnimations';
+
+// Keep GLB decoders out of the procedural scene's download and startup path.
+const FuelModel = lazy(() => import('./FuelModel'));
 
 // One-line asset swap: set a centered, ~2.8-unit tall optimized GLB URL here.
 const MODEL_URL = null;
@@ -75,17 +76,6 @@ function Shaker() {
     <mesh position={[0, 1.43, -.38]} rotation={[0, 0, 0]}><torusGeometry args={[.28, .064, 12, 40, Math.PI]} /><meshStandardMaterial color="#1b2941" roughness={.36} metalness={.4} /></mesh>
     <mesh position={[0, -1.2, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[.58, .037, 12, 64]} /><meshStandardMaterial color="#1e3a8a" roughness={.4} metalness={.4} /></mesh>
   </>;
-}
-
-function ExternalModel({ active }) {
-  const { scene, animations } = useGLTF(MODEL_URL);
-  const { actions } = useAnimations(animations, scene);
-  useEffect(() => {
-    const clips = Object.values(actions);
-    clips.forEach(action => { action.play(); action.paused = !active; });
-    return () => clips.forEach(action => action.stop());
-  }, [actions, active]);
-  return <primitive object={scene} />;
 }
 
 function Lifecycle({ onReady, onFailure }) {
@@ -169,6 +159,6 @@ function MotionRig({ motion, active }) {
     reveal.current.intensity = damp(reveal.current.intensity, state.shine * 6);
   });
   return <><pointLight ref={reveal} intensity={0} distance={7} color="#b9d3ff" />
-    <group ref={model} rotation={[.1, -.25, -.22]} position={[0, -.08, 0]}>{MODEL_URL ? <ExternalModel active={active} /> : <Shaker />}</group>
+    <group ref={model} rotation={[.1, -.25, -.22]} position={[0, -.08, 0]}>{MODEL_URL ? <FuelModel url={MODEL_URL} active={active} /> : <Shaker />}</group>
   </>;
 }
