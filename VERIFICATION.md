@@ -1,3 +1,5 @@
+> Latest UI pass: [7 October design refinement and measurements](DESIGN.md#verified-result). The report below records the preceding 6 October baseline; current evidence is in `frontend/verification/design-2026-10-07/`.
+
 # GymFuel verification — 6 October 2026
 
 Branch: `codex/gymfuel-platform-refresh`. Existing user changes were preserved before implementation. This report supersedes the earlier sign-in-only verification from 5 October.

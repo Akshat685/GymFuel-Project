@@ -1,0 +1,34 @@
+{
+  "baseURL": "http://127.0.0.1:3001",
+  "api": "Mocked fixtures; no database writes",
+  "viewports": {
+    "desktop": {
+      "customers": "rendered without horizontal page overflow",
+      "nutrition": "rendered without horizontal page overflow",
+      "dietcategory": "rendered without horizontal page overflow",
+      "diet": "rendered without horizontal page overflow",
+      "profile": "rendered without horizontal page overflow"
+    },
+    "mobile": {
+      "customers": "rendered without horizontal page overflow",
+      "nutrition": "rendered without horizontal page overflow",
+      "dietcategory": "rendered without horizontal page overflow",
+      "diet": "rendered without horizontal page overflow",
+      "profile": "rendered without horizontal page overflow"
+    }
+  },
+  "checks": [
+    "Failed save keeps dialog and entered values",
+    "desktop: nutrition create/edit/delete/cancel, zero values, nested micronutrients",
+    "desktop: categories and meals create/edit/delete, zero macros, category-in-use error",
+    "desktop: customer nested update, search, logout and protected-route reload",
+    "desktop: signup success and expired-session redirect",
+    "Mobile menu: focus restored after Escape",
+    "mobile: nutrition create/edit/delete/cancel, zero values, nested micronutrients",
+    "mobile: categories and meals create/edit/delete, zero macros, category-in-use error",
+    "mobile: customer nested update, search, logout and protected-route reload",
+    "mobile: signup success and expired-session redirect"
+  ],
+  "errors": [],
+  "warnings": []
+}

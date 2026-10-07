@@ -1,3 +1,4 @@
+const outputDir = process.env.VERIFY_OUTPUT || 'verification';
 const { chromium, expect } = require('@playwright/test');
 const fs = require('node:fs');
 (async () => {
@@ -48,6 +49,6 @@ const fs = require('node:fs');
     await page.waitForTimeout(500);
     expect(await page.evaluate(()=>window.__fuelMetrics.frames)).toBeGreaterThan(frames);
     console.log('Visibility change: render loop pauses while hidden and resumes PASS.');
-    fs.writeFileSync('verification/final-checks.json',JSON.stringify({productionErrors:errors,productionWarnings:warnings,touchDrag:true,skipLink:true,keyboardRotateReset:true,hiddenPauseResume:true},null,2));
+    fs.writeFileSync(`${outputDir}/final-checks.json`,JSON.stringify({productionErrors:errors,productionWarnings:warnings,touchDrag:true,skipLink:true,keyboardRotateReset:true,hiddenPauseResume:true},null,2));
   } finally {await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

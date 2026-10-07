@@ -1,3 +1,4 @@
+import UiIcon from './UiIcon';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Dialog, DialogTitle, DialogContent, DialogActions, Button } from '@mui/material';
@@ -9,7 +10,7 @@ function setField(record, path, value) {
 }
 const message = error => typeof error === 'string' ? error : error?.message || 'Unable to save. Please try again.';
 
-export function PageHeading({ eyebrow = 'THE DAILY PRACTICE', title, description, children }) {
+export function PageHeading({ eyebrow = 'WORKSPACE / LIBRARY', title, description, children }) {
   return <div className="page-heading"><div><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p>{description}</p></div>{children}</div>;
 }
 
@@ -56,7 +57,7 @@ export default function ResourcePage({ config, filter, toolbar }) {
     {notice && <p className="save-notice" role="status">{notice}</p>}
     {error && <div className="workspace-error" role="alert">{error} <button className="quiet-button" onClick={load}>Retry</button></div>}
     {toolbar}
-    <div className="resource-toolbar"><label className="search-field"><span className="sr-only">Search {config.title.toLowerCase()}</span><span aria-hidden="true">⌕</span><input type="search" placeholder={`Search ${config.title.toLowerCase()}…`} value={query} onChange={event => setQuery(event.target.value)} /></label><span>{loading ? 'Loading…' : `${visible.length} ${visible.length === 1 ? 'record' : 'records'}`}</span></div>
+    <div className="resource-toolbar"><label className="search-field"><span className="sr-only">Search {config.title.toLowerCase()}</span><UiIcon name="search" /><input type="search" placeholder={`Search ${config.title.toLowerCase()}…`} value={query} onChange={event => setQuery(event.target.value)} /></label><span>{loading ? 'Loading…' : `${visible.length} ${visible.length === 1 ? 'record' : 'records'}`}</span></div>
     {loading ? <div className="empty-state" role="status">Loading {config.title.toLowerCase()}…</div> : !visible.length ? <div className="empty-state"><span className="empty-symbol" aria-hidden="true">◇</span><h2>{query ? 'No matching records' : `Your ${config.title.toLowerCase()} start here`}</h2><p>{query ? 'Try a different name or clear your search.' : config.emptyText}</p>{query && <button className="quiet-button" onClick={() => setQuery('')}>Clear search</button>}</div> : <div className={config.table ? 'table-scroll' : 'resource-grid'} tabIndex={config.table ? 0 : undefined} aria-label={config.table ? 'Customer records, scroll horizontally for more fields' : undefined}>
       {config.table ? <table><caption className="sr-only">Customer records</caption><thead><tr>{config.columns.map(column => <th scope="col" key={column.label}>{column.label}</th>)}<th scope="col">Actions</th></tr></thead><tbody>{visible.map(record => <tr key={record._id}>{config.columns.map(column => <td key={column.label}>{column.render(record)}</td>)}<td><div className="record-actions"><button className="quiet-button" aria-label={`Edit ${config.name(record)}`} onClick={() => edit(record)}>Edit</button><button className="quiet-button danger-text" aria-label={`Delete ${config.name(record)}`} onClick={() => { setFormError(''); setDeleting(record); }}>Delete</button></div></td></tr>)}</tbody></table> : visible.map((record, index) => <article className="resource-card" key={record._id}><div className="record-number">{String(index + 1).padStart(2, '0')} <span>{config.badge?.(record)}</span></div><h2>{config.name(record)}</h2>{config.render(record)}<div className="record-actions"><button className="quiet-button" onClick={() => edit(record)} aria-label={`Edit ${config.name(record)}`}>Edit <span aria-hidden="true">↗</span></button><button className="quiet-button danger-text" aria-label={`Delete ${config.name(record)}`} onClick={() => { setFormError(''); setDeleting(record); }}>Delete</button></div></article>)}
     </div>}

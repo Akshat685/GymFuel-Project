@@ -45,10 +45,13 @@ npm run verify:3d
 
 For a static production preview, run `npm --prefix frontend run preview` after building and open http://127.0.0.1:3001. This preview serves the frontend only; it does not proxy the API. Set `VERIFY_URL=http://127.0.0.1:3001` to run mocked production workflow tests. From `frontend`, `node scripts/lighthouse.cjs` audits the production preview. `node scripts/final-checks.cjs` needs both development and preview servers.
 
-## 3D and project review
+## Design and project review
 
+- [Current design direction and references](DESIGN.md)
 - [Project review and implementation notes](PROJECT_REVIEW.md)
 - [Measured verification results](VERIFICATION.md)
 - [Asset provenance and one-line GLB replacement](ASSETS.md)
 
 The scene runs live in WebGL2, with lazy loading, a CSS poster, responsive quality, touch/keyboard controls, and reduced-motion support. It does not use video, GIFs, external fonts, or downloaded models. Optional GLB loading is isolated in its own chunk.
+
+To keep browser evidence separate from earlier runs, set `VERIFY_OUTPUT` to an existing output folder (for example `verification/design-2026-10-07`). Scene and workflow scripts create that folder automatically.

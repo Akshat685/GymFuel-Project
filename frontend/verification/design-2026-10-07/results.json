@@ -1,0 +1,98 @@
+{
+  "url": "http://localhost:3000",
+  "renderer": "Chrome / hardware WebGL2",
+  "scenarios": {
+    "desktop": {
+      "metrics": {
+        "samples": [
+          54.4,
+          59.9,
+          60.1,
+          60,
+          60,
+          60,
+          60,
+          60,
+          56.1
+        ],
+        "frames": 537,
+        "drawCalls": 10,
+        "triangles": 5120,
+        "dpr": 1.25
+      },
+      "cls": 9.787058470507544e-7,
+      "horizontalOverflow": false,
+      "canvasSize": {
+        "width": 500,
+        "height": 362
+      },
+      "pauseVerified": true
+    },
+    "mobile": {
+      "metrics": {
+        "samples": [
+          58.1,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          54.1
+        ],
+        "frames": 548,
+        "drawCalls": 10,
+        "triangles": 5120,
+        "dpr": 1
+      },
+      "cls": 0.0000026654808246641315,
+      "horizontalOverflow": false,
+      "canvasSize": {
+        "width": 342,
+        "height": 275
+      },
+      "pauseVerified": true,
+      "offscreenPaused": true
+    },
+    "reduced-motion": {
+      "poster": true,
+      "canvasCount": 0
+    },
+    "save-data": {
+      "poster": true,
+      "canvasCount": 0
+    },
+    "low-end": {
+      "poster": true,
+      "canvasCount": 0
+    },
+    "throttled": {
+      "cpu": "4x slowdown",
+      "network": "1.6 Mbps / 150 ms",
+      "metrics": {
+        "samples": [
+          46.3,
+          60.2,
+          57.9,
+          59.9,
+          60,
+          60,
+          60.1
+        ],
+        "frames": 436,
+        "drawCalls": 10,
+        "triangles": 5120,
+        "dpr": 1.25
+      }
+    },
+    "contextLoss": {
+      "poster": true
+    },
+    "webglDisabled": {
+      "poster": true
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

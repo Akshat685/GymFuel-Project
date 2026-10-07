@@ -1,3 +1,4 @@
+const outputDir = process.env.VERIFY_OUTPUT || 'verification';
 const { chromium, expect } = require('@playwright/test');
 const fs = require('node:fs');
 const baseURL = process.env.VERIFY_URL || 'http://localhost:3000';
@@ -13,7 +14,7 @@ const capture = page => {
   });
 };
 (async () => {
-  fs.mkdirSync('verification', { recursive: true });
+  fs.mkdirSync(outputDir, { recursive: true });
   const browser = await chromium.launch({ channel: 'chrome', headless: true, args });
   try {
     for (const [name, viewport] of Object.entries({ desktop: {width:1440,height:900}, mobile: {width:390,height:844} })) {
@@ -26,8 +27,8 @@ const capture = page => {
       await page.goto(`${baseURL}/?sceneDebug=1`);
       await page.waitForSelector('[data-scene-state="ready"]', { timeout: 60000 });
       await page.waitForTimeout(8500);
-      await page.screenshot({ path: `verification/${name}.png`, scale: 'css' });
-      await page.screenshot({ path: `verification/${name}-full.png`, fullPage: true });
+      await page.screenshot({ path: `${outputDir}/${name}.png`, scale: 'css' });
+      await page.screenshot({ path: `${outputDir}/${name}-full.png`, fullPage: true });
       result.scenarios[name] = await page.evaluate(() => ({ metrics: window.__fuelMetrics, cls: window.__cls, horizontalOverflow: document.documentElement.scrollWidth > window.innerWidth, canvasSize: {width: document.querySelector('canvas').width, height: document.querySelector('canvas').height} }));
       expect(result.scenarios[name].horizontalOverflow).toBe(false);
       const canvas = page.locator('.fuel-canvas canvas');
@@ -37,8 +38,31 @@ const capture = page => {
       await page.getByRole('button', { name:'Pause shaker animation' }).click();
       await page.waitForTimeout(300);
       const paused = await canvas.screenshot();
+      const pausedFrames = await page.evaluate(() => window.__fuelMetrics.frames);
       await page.waitForTimeout(400);
-      expect(paused.equals(await canvas.screenshot())).toBe(true);
+      const still = await canvas.screenshot();
+      expect(await page.evaluate(() => window.__fuelMetrics.frames)).toBe(pausedFrames);
+      // High-DPR compositing can dither a few static pixels by one color level.
+      const delta = await page.evaluate(async sources => {
+        const decoded = [];
+        for (const source of sources) {
+          const img = new Image(); img.src = source; await img.decode();
+          const surface = document.createElement('canvas'); surface.width = img.width; surface.height = img.height;
+          const context = surface.getContext('2d'); context.drawImage(img, 0, 0);
+          decoded.push(context.getImageData(0, 0, img.width, img.height).data);
+        }
+        if (decoded[0].length !== decoded[1].length) return { max: 255, fraction: 1 };
+        let max = 0; let changed = 0;
+        for (let i = 0; i < decoded[0].length; i += 4) {
+          let difference = 0;
+          for (let channel = 0; channel < 4; channel++) difference = Math.max(difference, Math.abs(decoded[0][i + channel] - decoded[1][i + channel]));
+          max = Math.max(max, difference); if (difference) changed++;
+        }
+        return { max, fraction: changed / (decoded[0].length / 4) };
+      }, [paused, still].map(buffer => 'data:image/png;base64,' + buffer.toString('base64')));
+      expect(delta.max).toBeLessThanOrEqual(1);
+      expect(delta.fraction).toBeLessThan(.001);
+      result.scenarios[name].pauseVerified = true;
       await page.getByRole('button', { name:'Resume shaker animation' }).click();
       if (name === 'mobile') {
         await page.evaluate(() => { document.querySelector('.fuel-footer').style.marginBottom = '900px'; window.scrollTo(0, document.querySelector('.fuel-stage').getBoundingClientRect().bottom + window.scrollY + 20); });
@@ -47,7 +71,7 @@ const capture = page => {
         await page.waitForTimeout(600);
         expect(await page.evaluate(() => window.__fuelMetrics?.frames)).toBe(frames);
         result.scenarios.mobile.offscreenPaused = true;
-        await page.screenshot({ path: 'verification/mobile-form.png' });
+        await page.screenshot({ path: `${outputDir}/mobile-form.png` });
       }
       await page.close();
     }
@@ -61,7 +85,7 @@ const capture = page => {
       await expect(page.locator('.fuel-stage')).toHaveAttribute('data-scene-state', 'poster');
       expect(await page.locator('canvas').count()).toBe(0);
       await expect(page.getByLabel('Email address')).toBeVisible();
-      await page.screenshot({ path:`verification/${scenario}.png`, fullPage:true });
+      await page.screenshot({ path:`${outputDir}/${scenario}.png`, fullPage:true });
       result.scenarios[scenario] = { poster: true, canvasCount: 0 };
       await page.close();
     }
@@ -91,7 +115,7 @@ const capture = page => {
     result.scenarios.webglDisabled = { poster: true };
   } finally { await disabled.close(); }
   result.errors = errors; result.warnings = warnings;
-  fs.writeFileSync(process.env.SOFTWARE ? 'verification/results-software.json' : 'verification/results.json', JSON.stringify(result,null,2));
+  fs.writeFileSync(process.env.SOFTWARE ? `${outputDir}/results-software.json` : `${outputDir}/results.json`, JSON.stringify(result,null,2));
   console.log(JSON.stringify(result,null,2));
   expect(errors).toEqual([]);
   expect(warnings.filter(m => /deprecated/i.test(m))).toEqual([]);

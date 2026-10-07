@@ -38,14 +38,14 @@ export default function Login() {
     <a className="fuel-skip" href="#fuel-signin">Skip to sign in</a>
     <header className="fuel-nav">
       <Link className="fuel-brand" to="/" aria-label="GymFuel home"><span className="fuel-brand__mark" aria-hidden="true">ϟ</span>GymFuel<span style={{ color: 'var(--fuel-blue)' }}>.</span></Link>
-      <nav className="fuel-nav__right" aria-label="Account"><span>A little consistency. A lot of progress.</span><Link className="fuel-nav__link" to="/signup">Join GymFuel <span aria-hidden="true">↗</span></Link></nav>
+      <nav className="fuel-nav__right" aria-label="Account"><span>The coaching workspace</span><Link className="fuel-nav__link" to="/signup">Join GymFuel <span aria-hidden="true">↗</span></Link></nav>
     </header>
     <main className="fuel-main">
       <section className="fuel-editorial" aria-labelledby="fuel-heading">
-        <div className="fuel-eyebrow">THE DAILY PRACTICE</div>
-        <h1 id="fuel-heading">Fuel the work.<br /><em>Build the progress.</em></h1>
-        <p className="fuel-intro">Good coaching starts with a clear plan. Bring your customers, nutrition, and meal ideas together.</p>
-        <FuelHero />
+        <div className="fuel-eyebrow">GYMFUEL / COACHING, ORGANIZED</div>
+        <h1 id="fuel-heading">Less admin.<br /><em>More coaching.</em></h1>
+        <p className="fuel-intro">Customer records, nutrition, and meal planning. Everything you need before the next session.</p>
+        <a className="fuel-mobile-signin" href="#fuel-signin">Go to sign in <span aria-hidden="true">↓</span></a><div className="fuel-object-label"><span>THE DAILY ESSENTIAL</span><span>01 / GYMFUEL</span></div><FuelHero />
         <div className="fuel-pillars">
           <div className="fuel-pillar"><Icon name="leaf" /><span>Nutrition library</span></div>
           <div className="fuel-pillar"><Icon name="plan" /><span>Thoughtful plans</span></div>
@@ -54,9 +54,9 @@ export default function Login() {
       </section>
       <section id="fuel-signin" aria-labelledby="signin-heading" tabIndex={-1}>
         <div className="fuel-form-card">
-          <p className="fuel-form-kicker">YOUR NEXT CHAPTER STARTS HERE</p>
+          <p className="fuel-form-kicker">YOUR WORKSPACE</p>
           <h2 id="signin-heading">Welcome back.</h2>
-          <p className="fuel-form-subtitle">Ready to keep the momentum going?<br />Sign in to your GymFuel account.</p>
+          <p className="fuel-form-subtitle">Sign in to manage your customers and plans.</p>
           {location.state?.registered && <p role="status" className="fuel-success">Account created. Sign in to get started.</p>}
           <form onSubmit={handleLogin} aria-busy={loading}>
             {error && <p role="alert" className="fuel-error">{typeof error === 'string' ? error : 'Unable to sign in. Please try again.'}</p>}
@@ -69,7 +69,7 @@ export default function Login() {
         <p className="fuel-form-note"><Icon name="lock" size={13} /> Your daily coaching workspace.</p>
       </section>
     </main>
-    <section className="fuel-workflow" aria-labelledby="workflow-title"><div><p className="fuel-eyebrow">A CLEARER WAY TO COACH</p><h2 id="workflow-title">All the essentials.<br />Room to focus.</h2><a href="#fuel-signin">Open your workspace ↗</a></div><ol><li><span>01 / PEOPLE</span><h3>Know your customers.</h3><p>Keep goals, membership details, and measurements in one organized view.</p></li><li><span>02 / NUTRITION</span><h3>Build your foundation.</h3><p>A practical food library with serving sizes, macros, and dietary details.</p></li><li><span>03 / PLANNING</span><h3>Make the next meal count.</h3><p>Group meals by goal and explore suggestions from the foods you already use.</p></li></ol></section>
-    <footer className="fuel-footer"><span>© {new Date().getFullYear()} GymFuel</span><span>Made for the work you put in. Every day.</span></footer>
+    <section className="fuel-workflow" aria-labelledby="workflow-title"><div><p className="fuel-eyebrow">FROM FIRST SESSION TO DAILY PLAN</p><h2 id="workflow-title">A better prepared<br />coaching day.</h2><a href="#fuel-signin">Open your workspace ↗</a></div><ol><li><span>01 / PEOPLE</span><h3>Know your customers.</h3><p>Keep goals, membership details, and measurements in one organized view.</p></li><li><span>02 / NUTRITION</span><h3>Build your foundation.</h3><p>A practical food library with serving sizes, macros, and dietary details.</p></li><li><span>03 / PLANNING</span><h3>Make the next meal count.</h3><p>Group meals by goal and explore suggestions from the foods you already use.</p></li></ol></section>
+    <footer className="fuel-footer"><span>© {new Date().getFullYear()} GymFuel</span><span>Built around your coaching day.</span></footer>
   </div>;
 }
