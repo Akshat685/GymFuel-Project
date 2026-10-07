@@ -1,13 +1,13 @@
 import React, { Suspense, useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { createTheme, ThemeProvider, Drawer } from '@mui/material';
+import { ThemeProvider, Drawer } from '@mui/material';
 import { logout } from '../../redux/authSlice';
 import '../../styles/theme-3d.css';
 import UiIcon from './UiIcon';
+import theme from '../../theme/visionTheme';
 
 const routes = [ ['/dashboard', 'Overview', 'overview'], ['/customers', 'Customers', 'people'], ['/nutrition', 'Nutrition library', 'nutrition'], ['/dietcategory', 'Diet categories', 'category'], ['/diet', 'Meal plans', 'meals'], ['/profile', 'My profile', 'profile'] ];
-const theme = createTheme({ palette: { mode: 'light', primary: { main: '#2456d9' }, background: { paper: '#ffffff', default: '#f5f5f2' }, text: { primary: '#182329', secondary: '#626e78' } }, typography: { fontFamily: 'Inter, ui-sans-serif, system-ui, sans-serif', button: { textTransform: 'none', fontWeight: 650 } }, shape: { borderRadius: 8 }, components: { MuiDialog: { defaultProps: { fullWidth: true, maxWidth: 'sm' } }, MuiButton: { defaultProps: { disableElevation: true } } } });
 
 export default function AppShell() {
   const location = useLocation();

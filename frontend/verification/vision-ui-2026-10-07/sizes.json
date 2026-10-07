@@ -1,0 +1,77 @@
+[
+  {
+    "file": "build/static/js/AppShell-iskyo8t6.js",
+    "bytes": 24102,
+    "gzipBytes": 8559
+  },
+  {
+    "file": "build/static/js/CustomerManagement-B-tdMrwq.js",
+    "bytes": 2582,
+    "gzipBytes": 1098
+  },
+  {
+    "file": "build/static/js/Dashboard-JM6cKCcM.js",
+    "bytes": 139044,
+    "gzipBytes": 45021
+  },
+  {
+    "file": "build/static/js/Diet-iDkGx9tO.js",
+    "bytes": 2944,
+    "gzipBytes": 1436
+  },
+  {
+    "file": "build/static/js/DietCategory-C6U45sLt.js",
+    "bytes": 1005,
+    "gzipBytes": 598
+  },
+  {
+    "file": "build/static/js/FuelModel-D2JMPI_h.js",
+    "bytes": 72267,
+    "gzipBytes": 21260
+  },
+  {
+    "file": "build/static/js/FuelScene-LaLlZDYH.js",
+    "bytes": 877829,
+    "gzipBytes": 230563
+  },
+  {
+    "file": "build/static/js/index-Bx8gXuEw.js",
+    "bytes": 287408,
+    "gzipBytes": 94880
+  },
+  {
+    "file": "build/static/js/Modal-B3LToDAC.js",
+    "bytes": 91825,
+    "gzipBytes": 32370
+  },
+  {
+    "file": "build/static/js/Nutrition-DEYaO33s.js",
+    "bytes": 2224,
+    "gzipBytes": 1055
+  },
+  {
+    "file": "build/static/js/planning-CuLrcG40.js",
+    "bytes": 1025,
+    "gzipBytes": 571
+  },
+  {
+    "file": "build/static/js/Profile-CbVaVewa.js",
+    "bytes": 1048,
+    "gzipBytes": 529
+  },
+  {
+    "file": "build/static/js/ResourcePage-C7sk-i6T.js",
+    "bytes": 34609,
+    "gzipBytes": 10902
+  },
+  {
+    "file": "build/static/js/Signup-C06Ay52V.js",
+    "bytes": 3510,
+    "gzipBytes": 1456
+  },
+  {
+    "file": "build/fuel-studio.bin",
+    "bytes": 688128,
+    "gzipBytes": 112370
+  }
+]

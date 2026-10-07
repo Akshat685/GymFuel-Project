@@ -1,3 +1,5 @@
+> Superseded visually by the requested [Vision UI integration](VISION_UI.md). Its current evidence is in `frontend/verification/vision-ui-2026-10-07/`.
+
 # GymFuel design refinement — 7 October 2026
 
 The interface now uses a warm paper background, white content surfaces, a navy navigation rail, and cobalt actions. The sign-in page gives the live shaker its own editorial panel; the workspace prioritizes records and planning. Existing account and CRUD behavior is retained.

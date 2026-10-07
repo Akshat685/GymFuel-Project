@@ -47,7 +47,8 @@ For a static production preview, run `npm --prefix frontend run preview` after b
 
 ## Design and project review
 
-- [Current design direction and references](DESIGN.md)
+- [Current Vision UI theme and cursor trail](VISION_UI.md)
+- [Earlier design refinement](DESIGN.md)
 - [Project review and implementation notes](PROJECT_REVIEW.md)
 - [Measured verification results](VERIFICATION.md)
 - [Asset provenance and one-line GLB replacement](ASSETS.md)

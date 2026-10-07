@@ -37,7 +37,7 @@ export default function Login() {
   return <div className="fuel-login">
     <a className="fuel-skip" href="#fuel-signin">Skip to sign in</a>
     <header className="fuel-nav">
-      <Link className="fuel-brand" to="/" aria-label="GymFuel home"><span className="fuel-brand__mark" aria-hidden="true">ϟ</span>GymFuel<span style={{ color: 'var(--fuel-blue)' }}>.</span></Link>
+      <Link className="fuel-brand" to="/" aria-label="GymFuel home"><span className="fuel-brand__mark" aria-hidden="true">ϟ</span>GymFuel<span aria-hidden="true" style={{ color: 'var(--fuel-blue)' }}>.</span></Link>
       <nav className="fuel-nav__right" aria-label="Account"><span>The coaching workspace</span><Link className="fuel-nav__link" to="/signup">Join GymFuel <span aria-hidden="true">↗</span></Link></nav>
     </header>
     <main className="fuel-main">

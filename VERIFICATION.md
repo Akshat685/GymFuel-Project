@@ -1,3 +1,5 @@
+> Superseded visually by the requested [Vision UI integration](VISION_UI.md). Its current evidence is in `frontend/verification/vision-ui-2026-10-07/`.
+
 > Latest UI pass: [7 October design refinement and measurements](DESIGN.md#verified-result). The report below records the preceding 6 October baseline; current evidence is in `frontend/verification/design-2026-10-07/`.
 
 # GymFuel verification — 6 October 2026

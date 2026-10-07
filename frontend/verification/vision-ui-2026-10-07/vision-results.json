@@ -1,0 +1,27 @@
+{
+  "scenarios": {
+    "desktop": {
+      "cursorTrail": true,
+      "idleCleanup": true,
+      "actualReadiness": 25,
+      "emptyLibrary": true
+    },
+    "mobile": {
+      "cursorTrailDisabled": true,
+      "actualReadiness": 25,
+      "emptyLibrary": true
+    },
+    "reduced-motion": {
+      "cursorTrailDisabled": true,
+      "actualReadiness": 25,
+      "emptyLibrary": true
+    },
+    "save-data": {
+      "cursorTrailDisabled": true,
+      "actualReadiness": 25,
+      "emptyLibrary": true
+    }
+  },
+  "errors": [],
+  "warnings": []
+}
