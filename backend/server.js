@@ -14,6 +14,7 @@ app.use(cors());
 app.use(express.json());
 
 const mongoURI = process.env.MONGODB_URI; // Ensure your .env has this
+console.log('MongoDB URI loaded:', mongoURI ? 'Yes (length: ' + mongoURI.length + ')' : 'No');
 let isConnected = false; // Flag to track connection
 
 const connectDB = async () => {
