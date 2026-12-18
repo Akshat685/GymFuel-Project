@@ -3,12 +3,14 @@
   "services": {
     "backend": {
       "root": "backend",
-      "framework": "express"
+      "framework": "express",
+      "installCommand": "env -u NPM_CONFIG_CACHE_DIR -u npm_config_cache_dir npm ci"
     },
     "frontend": {
       "root": "frontend",
       "framework": "vite",
-      "buildCommand": "npm run build",
+      "installCommand": "env -u NPM_CONFIG_CACHE_DIR -u npm_config_cache_dir npm ci",
+      "buildCommand": "env -u NPM_CONFIG_CACHE_DIR -u npm_config_cache_dir npm run build",
       "outputDirectory": "build"
     }
   },

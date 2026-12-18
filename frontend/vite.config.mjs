@@ -13,6 +13,14 @@ export default defineConfig({
     outDir: 'build',
     rolldownOptions: {
       output: {
+        // Split the lazy shaker at Three's core/renderer boundary.
+        codeSplitting: {
+          includeDependenciesRecursively: false,
+          groups: [
+            { name: 'three-core', test: /[/\\]three[/\\]build[/\\]three\.core\.js$/ },
+            { name: 'three-renderer', test: /[/\\]three[/\\]build[/\\]three\.module\.js$/ },
+          ],
+        },
         entryFileNames: 'static/js/[name]-[hash].js',
         chunkFileNames: 'static/js/[name]-[hash].js',
         assetFileNames: 'static/[ext]/[name]-[hash][extname]',
