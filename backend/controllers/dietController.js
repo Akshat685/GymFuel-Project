@@ -8,6 +8,7 @@ export const createDietPlan = async (req, res) => {
     try {
         if (!await DietCategory.exists({ _id: category })) return res.status(400).json({ message: 'Choose an existing diet category.' });
         const newDietPlan = new DietPlan({
+            ...req.photo,
             mealType,
             foodItem,
             servingSize,
@@ -69,6 +70,7 @@ export const updateDietPlan = async (req, res) => {
             existingDietPlan.category = category;
         }
 
+        if (req.photo) existingDietPlan.set(req.photo);
         const updatedDietPlan = await existingDietPlan.save();
 
         res.status(200).json({

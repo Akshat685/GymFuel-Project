@@ -27,6 +27,7 @@ export const updateDiet = createAsyncThunk("diets/updateDiet", async (diet) => {
         fiber,
         notes,
         category,  // Ensure category is sent with the request
+        image: diet.image,
     });
 
     return response.data.dietPlan;

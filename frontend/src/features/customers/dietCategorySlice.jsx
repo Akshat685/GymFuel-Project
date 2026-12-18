@@ -9,9 +9,9 @@ export const fetchDietCategories = createAsyncThunk(
       const response = await axios.get('/api/dietcategory');
       return response.data;
     } catch (error) {
-      return rejectWithValue(error.response?.data?.message || error.response?.data?.error || 'Unable to load categories. Please try again.');
+      return rejectWithValue(error.message);
     }
-  }
+  },
 );
 
 // Async thunk to add a new diet category
@@ -22,9 +22,9 @@ export const addCategory = createAsyncThunk(
       const response = await axios.post('/api/dietcategory', category);
       return response.data.newCategory;
     } catch (error) {
-      return rejectWithValue(error.response?.data?.message || error.response?.data?.error || 'Unable to load categories. Please try again.');
+      return rejectWithValue(error.message);
     }
-  }
+  },
 );
 
 // Async thunk to update an existing diet category
@@ -35,9 +35,9 @@ export const updateCategory = createAsyncThunk(
       const response = await axios.put(`/api/dietcategory/${id}`, updatedCategory);
       return response.data.updatedCategory;
     } catch (error) {
-      return rejectWithValue(error.response?.data?.message || error.response?.data?.error || 'Unable to load categories. Please try again.');
+      return rejectWithValue(error.message);
     }
-  }
+  },
 );
 
 // Async thunk to delete a diet category
@@ -48,9 +48,9 @@ export const deleteCategory = createAsyncThunk(
       await axios.delete(`/api/dietcategory/${id}`);
       return id;
     } catch (error) {
-      return rejectWithValue(error.response?.data?.message || error.response?.data?.error || 'Unable to load categories. Please try again.');
+      return rejectWithValue(error.message);
     }
-  }
+  },
 );
 
 // Diet Category Slice

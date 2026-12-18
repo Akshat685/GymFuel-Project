@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { foodPhotoFields } from '../middleware/foodPhoto.js';
 
 const nutritionSchema = new mongoose.Schema({
     foodItem: { type: String, required: true },
@@ -26,5 +27,6 @@ const nutritionSchema = new mongoose.Schema({
     foodType: { type: String, enum: ['Veg', 'Non-Veg'], required: true }
 });
 
+nutritionSchema.plugin(foodPhotoFields);
 const Nutrition = mongoose.model('Nutrition', nutritionSchema);
 export default Nutrition;

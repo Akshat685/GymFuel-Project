@@ -3,6 +3,22 @@ import ReactDOM from 'react-dom/client';
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
 import store, { persistor } from './redux/store';
+import { Busy } from './components/ui';
 import App from './App';
 import './index.css';
-ReactDOM.createRoot(document.getElementById('root')).render(<React.StrictMode><Provider store={store}><PersistGate loading={<div className="route-message" role="status">Opening GymFuel…</div>} persistor={persistor}><App /></PersistGate></Provider></React.StrictMode>);
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <Provider store={store}>
+      <PersistGate
+        loading={
+          <div className="route-message">
+            <Busy />
+          </div>
+        }
+        persistor={persistor}
+      >
+        <App />
+      </PersistGate>
+    </Provider>
+  </React.StrictMode>,
+);

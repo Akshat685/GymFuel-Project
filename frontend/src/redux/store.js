@@ -3,7 +3,7 @@ import { configureStore } from '@reduxjs/toolkit';
 import { persistStore, persistReducer } from 'redux-persist';
 import storage from 'redux-persist/lib/storage'; // defaults to localStorage for web
 import { combineReducers } from 'redux';
-import authReducer from "./authSlice";
+import authReducer from './authSlice';
 import customerReducer from '../features/customers/customerSlice';
 import nutritionReducer from '../features/customers/nutritionSlice';
 import dietCategoryReducer from '../features/customers/dietCategorySlice';
@@ -15,7 +15,8 @@ const persistConfig = {
   storage,
   whitelist: ['auth'],
   version: 1,
-  migrate: async state => state ? { auth: state.auth, _persist: state._persist } : state,
+  migrate: async (state) =>
+    state ? { auth: { ...state.auth, loading: false, error: null }, _persist: state._persist } : state,
 };
 
 // Combine reducers
@@ -27,7 +28,8 @@ const combinedReducer = combineReducers({
   diets: dietReducer,
 });
 
-const rootReducer = (state, action) => combinedReducer(action.type === 'auth/logout' ? undefined : state, action);
+const rootReducer = (state, action) =>
+  combinedReducer(action.type === 'auth/logout' ? undefined : state, action);
 
 // Create a persisted reducer
 const persistedReducer = persistReducer(persistConfig, rootReducer);

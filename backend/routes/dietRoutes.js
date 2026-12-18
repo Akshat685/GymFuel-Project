@@ -1,4 +1,6 @@
 import { requireAuth } from '../middleware/requireAuth.js';
+import { readFoodRecord, serveFoodPhoto } from '../middleware/foodPhoto.js';
+import DietPlan from '../models/dietModel.js';
 import express from 'express';
 import {
     createDietPlan,
@@ -11,13 +13,14 @@ const router = express.Router();
 router.use(requireAuth);
 
 // Create a new diet plan
-router.post('/', createDietPlan);
+router.post('/', readFoodRecord, createDietPlan);
+router.get('/:id/image', serveFoodPhoto(DietPlan));
 
 // Get all diet plans
 router.get('/', getDietPlans);
 
 // Update a diet plan by ID
-router.put('/:id', updateDietPlan);
+router.put('/:id', readFoodRecord, updateDietPlan);
 
 // Delete a diet plan by ID
 router.delete('/:id', deleteDietPlan);

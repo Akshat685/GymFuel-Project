@@ -2,7 +2,7 @@ const outputDir = process.env.VERIFY_OUTPUT || 'verification';
 const { chromium, expect } = require('@playwright/test');
 const fs = require('node:fs');
 (async () => {
-  const browser = await chromium.launch({channel:'chrome'});
+  const browser = await chromium.launch({channel:'chrome',args:process.env.SOFTWARE?['--use-angle=swiftshader','--enable-unsafe-swiftshader']:[]});
   try {
     const page = await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
     const errors=[]; const warnings=[];
@@ -15,8 +15,8 @@ const fs = require('node:fs');
     const before=await canvas.screenshot();
     const rect=await page.locator('.fuel-stage').boundingBox();
     const session=await page.context().newCDPSession(page);
-    await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:rect.x+100,y:rect.y+120}]});
-    for(let x=110;x<=230;x+=20) await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:rect.x+x,y:rect.y+120}]});
+    await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:rect.x+45,y:rect.y+120}]});
+    for(let x=55;x<=140;x+=15) await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:rect.x+x,y:rect.y+120}]});
     await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
     await page.waitForTimeout(600);
     expect(before.equals(await canvas.screenshot())).toBe(false);
@@ -37,7 +37,7 @@ const fs = require('node:fs');
     expect(rotated.equals(await canvas.screenshot())).toBe(false);
     expect(errors).toEqual([]); expect(warnings.filter(w=>/deprecated/i.test(w))).toEqual([]);
     console.log('Production: touch drag, skip link, real WebGL rendering, zero errors and deprecations PASS.');
-    await page.goto('http://localhost:3000/?sceneDebug=1');
+    await page.goto((process.env.DEV_URL||'http://127.0.0.1:3000')+'/?sceneDebug=1');
     await page.waitForSelector('[data-scene-state="ready"]');
     await page.waitForTimeout(1000);
     await page.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'));});

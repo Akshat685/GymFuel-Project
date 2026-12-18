@@ -8,6 +8,7 @@ export const createNutrition = async (req, res) => {
 
     try {
         const nutrition = new Nutrition({
+            ...req.photo,
             foodItem, protein, carbs, fats, calories, servingSize, category, dietaryRestrictions, fiber, sugar, micronutrients, foodType 
         });
 
@@ -52,6 +53,7 @@ export const updateNutrition = async (req, res) => {
 
     try {
         const nutrition = await Nutrition.findByIdAndUpdate(id, {
+            ...req.photo,
             foodItem, protein, carbs, fats, calories, servingSize, category, dietaryRestrictions, fiber, sugar, micronutrients, foodType
         }, { new: true, runValidators: true });
 

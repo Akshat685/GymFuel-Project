@@ -1,0 +1,345 @@
+.edit-sheet.MuiPaper-root {
+  --inset: 28px;
+  border-radius: 20px;
+  box-shadow:
+    0 30px 115px #070f0750,
+    0 2px 10px #13200814;
+  margin: 18px;
+  width: min(760px, calc(100% - 36px));
+  max-width: none;
+  max-height: calc(100vh - 36px);
+  max-height: calc(100dvh - 36px);
+  overflow: hidden;
+}
+.edit-sheet.editor-people {
+  width: min(810px, calc(100% - 36px));
+}
+.edit-sheet.editor-collections {
+  width: min(560px, calc(100% - 36px));
+}
+.edit-sheet.remove-sheet {
+  width: min(468px, calc(100% - 36px));
+}
+.edit-sheet form {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+  min-height: 0;
+}
+.edit-sheet header,
+.edit-sheet header > div {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.edit-sheet header {
+  flex-shrink: 0;
+  justify-content: space-between;
+  padding: 22px var(--inset);
+  border-bottom: 1px solid var(--line);
+}
+.edit-sheet header .icon-btn {
+  margin-right: -8px;
+  color: #4f594d;
+}
+.edit-sheet header h2 {
+  font-size: 1.42rem;
+  font-weight: 740;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+.edit-sheet #record-help {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.remove-sheet #record-help {
+  font-size: 1rem;
+  margin: 0;
+  line-height: 1.6;
+}
+.dialog-mark {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background: #182015;
+  border-radius: 13px;
+}
+.remove-sheet .dialog-mark {
+  background: var(--danger);
+  color: var(--negative);
+}
+.edit-sheet .notice {
+  border-radius: 0;
+  max-height: 20dvh;
+  overflow: auto;
+  flex-shrink: 0;
+}
+.edit-sheet .MuiDialogActions-root {
+  padding: 17px var(--inset) max(17px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: #f8f9f6;
+}
+.edit-sheet .MuiDialogContent-root {
+  scroll-padding-block: 18px;
+  padding: 23px var(--inset) 26px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #b8c1b2 transparent;
+}
+.edit-sheet .btn {
+  padding-inline: 21px;
+}
+.record-form {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 17px 16px;
+}
+.edit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  grid-column: span 6;
+  min-width: 0;
+}
+.edit-field.third {
+  grid-column: span 4;
+}
+.edit-field.quarter {
+  grid-column: span 3;
+}
+.edit-field .field-label {
+  margin-bottom: auto;
+}
+.record-form .wide {
+  grid-column: 1/-1;
+}
+.field-label,
+.record-form legend {
+  font-size: 0.885rem;
+  line-height: 1.35;
+  font-weight: 640;
+  color: #2f392e;
+}
+.field-label span,
+#record-help b {
+  color: var(--negative);
+}
+.group-label,
+.check-options legend {
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.group-label:before,
+.check-options legend:before {
+  content: '';
+  height: 16px;
+  width: 5px;
+  transform: skew(-15deg);
+  background: #9ec627;
+  border-radius: 1px;
+  flex: none;
+}
+.group-label:after {
+  content: '';
+  height: 1px;
+  background: var(--line);
+  flex: 1;
+  margin-left: 5px;
+}
+.group-label:not(:first-child) {
+  margin-top: 8px;
+}
+.edit-field input,
+.edit-field textarea {
+  min-width: 0;
+  border-color: #cad0c7;
+  border-radius: 10px;
+  letter-spacing: -0.01em;
+  box-shadow: 0 1px 2px #14281005;
+  font-size: 0.94rem;
+  font-weight: 480;
+  transition:
+    box-shadow var(--normal),
+    border-color var(--normal);
+}
+.edit-field input::placeholder,
+.edit-field textarea::placeholder {
+  font-weight: 410;
+  color: #687166;
+}
+.edit-field input:hover:not(:focus),
+.edit-field textarea:hover:not(:focus) {
+  border-color: #899483;
+}
+.edit-field input[type='number'] {
+  font-variant-numeric: tabular-nums;
+}
+.edit-field input:user-invalid:not(:focus),
+.edit-field select:user-invalid:not(:focus) {
+  border-color: var(--negative);
+}
+.check-options {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.check-options legend {
+  margin-bottom: 12px;
+  padding: 0;
+}
+.check-options label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  background: #fff;
+  font-size: 0.86rem;
+  font-weight: 560;
+  cursor: pointer;
+  border-radius: 9px;
+  border: 1px solid #d3d9cf;
+  transition:
+    background var(--normal),
+    border-color var(--normal);
+}
+.check-options label:has(:checked) {
+  background: #f2fbd9;
+  border-color: #b7cd72;
+}
+.check-options label:hover {
+  border-color: #8a9c7c;
+}
+.check-options label:has(:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.check-options input[type='checkbox'] {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  accent-color: #304117;
+  cursor: pointer;
+}
+@media (max-width: 735px) {
+  .edit-sheet.MuiPaper-root {
+    --inset: 20px;
+  }
+  .record-form {
+    gap: 16px 12px;
+  }
+  .edit-field.quarter,
+  .edit-field.third {
+    grid-column: span 6;
+  }
+  .editor-people .edit-field:has(input[name='phone']),
+  .editor-people .edit-field:has(input[name='subscription']),
+  .editor-meals .edit-field.third:has(+ .wide) {
+    grid-column: 1/-1;
+  }
+  .field-label {
+    font-size: 0.86rem;
+  }
+  .edit-field input,
+  .edit-field select,
+  .edit-field textarea {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 550px) {
+  .edit-sheet.MuiPaper-root {
+    --inset: 18px;
+    width: 100%;
+    max-height: calc(100dvh - 16px);
+    margin: 8px;
+    border-radius: 16px;
+  }
+  .edit-sheet header {
+    padding-block: 16px;
+  }
+  .edit-sheet header h2 {
+    font-size: 1.22rem;
+  }
+  .edit-sheet header > div,
+  .edit-sheet header {
+    gap: 10px;
+  }
+  .dialog-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+  .edit-sheet .MuiDialogContent-root {
+    padding-block: 18px;
+  }
+  .edit-sheet .MuiDialogActions-root {
+    padding-top: 13px;
+    padding-bottom: max(env(safe-area-inset-bottom), 13px);
+  }
+  .edit-sheet .btn {
+    padding-inline: 15px;
+  }
+  .edit-field,
+  .edit-field.third {
+    grid-column: 1/-1;
+  }
+  .record-form .edit-field.quarter {
+    grid-column: span 6;
+  }
+  .check-options label {
+    min-height: 42px;
+  }
+}
+@media (max-width: 375px) {
+  .edit-sheet.MuiPaper-root {
+    --inset: 14px;
+  }
+  .edit-sheet .btn {
+    padding-inline: 12px;
+  }
+  .edit-sheet header h2 {
+    font-size: 1.12rem;
+  }
+  .edit-sheet #record-help {
+    font-size: 0.79rem;
+  }
+  .dialog-mark {
+    display: none;
+  }
+}
+@media (max-height: 480px) {
+  .edit-sheet.MuiPaper-root {
+    margin-block: 6px;
+    max-height: calc(100dvh - 12px);
+    --inset: 18px;
+  }
+  .edit-sheet header {
+    padding-block: 6px;
+  }
+  .dialog-mark {
+    display: none;
+  }
+  .edit-sheet header h2 {
+    font-size: 1.1rem;
+  }
+  .edit-sheet .MuiDialogActions-root {
+    padding-block: 7px;
+  }
+  .edit-sheet .MuiDialogContent-root {
+    padding-block: 12px;
+  }
+}

@@ -11,7 +11,7 @@ dotenv.config(); // Load environment variables
 
 const app = express();
 app.use(cors());
-app.use(express.json());
+app.use(['/api/auth', '/api/customers', '/api/dietcategory'], express.json());
 
 const mongoURI = process.env.MONGODB_URI; // Ensure your .env has this
 console.log('MongoDB URI loaded:', mongoURI ? 'Yes (length: ' + mongoURI.length + ')' : 'No');

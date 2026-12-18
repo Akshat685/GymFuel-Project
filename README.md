@@ -23,7 +23,13 @@ npm --prefix backend run dev
 npm --prefix frontend start
 ```
 
-Open http://localhost:3000. The frontend proxies `/api` to http://127.0.0.1:5000. Create an account, then sign in. Data routes require a bearer token. All registered accounts currently share the same workspace; account isolation and staff roles are not implemented.
+Open http://127.0.0.1:3000. The frontend proxies `/api` to http://127.0.0.1:5000. Create an account, then sign in. Data routes require a bearer token. All registered accounts currently share the same workspace; account isolation and staff roles are not implemented.
+
+## Food photos
+
+Use **Upload photo** when adding or editing a meal or nutrition item. Choose or drop a JPG, PNG or WebP up to 10 MB. You can preview, replace, remove or undo a photo change before saving. Removing a photo restores the built-in artwork. Photos are visible to signed-in users in the shared workspace.
+
+The browser reduces large images before upload. Express validates the image with Sharp and saves a metadata-free WebP up to 1200 pixels on its longest side in the same MongoDB document. The library loads photos separately through authenticated requests. Existing records need no migration. Deploy the updated backend and frontend together.
 
 ## Build and verify
 
@@ -32,7 +38,10 @@ npm --prefix frontend run build
 npm --prefix frontend run lint
 npm --prefix frontend test
 npm --prefix backend test
+node frontend/scripts/verify-photos.mjs
 ```
+
+The photo check uses the frontend build, local Chrome and the Express food routes with temporary in-memory records. It does not connect to MongoDB.
 
 For browser verification, install Google Chrome and start the frontend. From `frontend`:
 
@@ -47,12 +56,13 @@ For a static production preview, run `npm --prefix frontend run preview` after b
 
 ## Design and project review
 
-- [Current Vision UI theme and cursor trail](VISION_UI.md)
+- [Current frontend design, test coverage and performance](FRONTEND_REDESIGN.md)
+- [Earlier Vision UI theme and cursor trail](VISION_UI.md)
 - [Earlier design refinement](DESIGN.md)
 - [Project review and implementation notes](PROJECT_REVIEW.md)
-- [Measured verification results](VERIFICATION.md)
+- [Earlier measured verification results](VERIFICATION.md)
 - [Asset provenance and one-line GLB replacement](ASSETS.md)
 
-The scene runs live in WebGL2, with lazy loading, a CSS poster, responsive quality, touch/keyboard controls, and reduced-motion support. It does not use video, GIFs, external fonts, or downloaded models. Optional GLB loading is isolated in its own chunk.
+The scene runs live in WebGL2, with lazy loading, a local WebP shaker poster, responsive quality, touch/keyboard controls, and reduced-motion support. It does not use video, GIFs, external fonts, or downloaded models. Optional GLB loading is isolated in its own chunk.
 
 To keep browser evidence separate from earlier runs, set `VERIFY_OUTPUT` to an existing output folder (for example `verification/design-2026-10-07`). Scene and workflow scripts create that folder automatically.

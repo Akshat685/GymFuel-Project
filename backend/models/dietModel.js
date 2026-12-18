@@ -1,4 +1,5 @@
 import mongoose, { Schema } from 'mongoose';
+import { foodPhotoFields } from '../middleware/foodPhoto.js';
 
 
 const dietPlanSchema = new mongoose.Schema({
@@ -16,6 +17,7 @@ const dietPlanSchema = new mongoose.Schema({
 
 });
 
+dietPlanSchema.plugin(foodPhotoFields);
 const DietPlan = mongoose.model('DietPlan', dietPlanSchema);
 export default DietPlan;
 
