@@ -15,7 +15,7 @@ test('updated Express stack preserves authentication and API contracts', async t
   process.env.JWT_SECRET = 'http-regression-key-not-for-deployment';
   const fixture = { _id:'000000000000000000000001',name:'Fixture Customer' };
   t.mock.method(Customer,'find',async () => [fixture]);
-  const app=express();app.use(express.json());
+  const app=express();app.locals.connectDB=async () => {};app.use(express.json());
   app.use('/api/auth',authRoutes);app.use('/api/customers',customerRoutes);
   app.use('/api/nutrition',nutritionRoutes);app.use('/api/diets',dietRoutes);app.use('/api/dietcategory',categoryRoutes);
   const server=app.listen(0,'127.0.0.1');await once(server,'listening');

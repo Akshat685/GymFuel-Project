@@ -19,6 +19,9 @@ test('None cannot contradict another dietary restriction', () => {
 test('server details stay private while expected validation messages survive', () => {
   const error = { response: { status: 503, data: { message: 'internal details' } } };
   expect(apiError(error)).not.toContain('internal details');
+  error.response.data.code = 'DATABASE_UNAVAILABLE';
+  expect(apiError(error)).toMatch(/reach the database/);
+  expect(apiError(error)).not.toContain('internal details');
   expect(apiError({ response: { status: 409, data: { message: 'Category already exists' } } })).toBe(
     'Category already exists',
   );

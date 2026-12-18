@@ -29,6 +29,7 @@ for (const [path, router, Model, fields] of [
     process.env.JWT_SECRET = randomBytes(32).toString('hex');
     const token = jwt.sign({ id: 'test' }, process.env.JWT_SECRET, { expiresIn: 60 });
     const app = express();
+    app.locals.connectDB = async () => {};
     app.use('/api/' + path, router);
     const server = app.listen(0, '127.0.0.1');
     await once(server, 'listening');

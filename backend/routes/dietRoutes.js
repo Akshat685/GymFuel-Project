@@ -1,4 +1,5 @@
 import { requireAuth } from '../middleware/requireAuth.js';
+import { requireDatabase } from '../config/db.js';
 import { readFoodRecord, serveFoodPhoto } from '../middleware/foodPhoto.js';
 import DietPlan from '../models/dietModel.js';
 import express from 'express';
@@ -10,7 +11,7 @@ import {
 } from '../controllers/dietController.js';
 
 const router = express.Router();
-router.use(requireAuth);
+router.use(requireAuth, requireDatabase);
 
 // Create a new diet plan
 router.post('/', readFoodRecord, createDietPlan);

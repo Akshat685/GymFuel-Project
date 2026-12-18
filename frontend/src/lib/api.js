@@ -28,6 +28,8 @@ export function apiError(error) {
   const status = error?.response?.status;
   if (status === 403) return 'Your account does not have permission to do this.';
   if (status === 429) return 'Too many requests. Wait a moment and try again.';
+  if (status === 503 && error.response.data?.code === 'DATABASE_UNAVAILABLE')
+    return 'GymFuel can’t reach the database right now. Please try again in a moment.';
   if (status >= 500) return 'The server couldn’t complete this request. Please try again.';
   if (error?.code === 'ECONNABORTED') return 'The request timed out. Please try again.';
   if (error?.code === 'ERR_NETWORK')

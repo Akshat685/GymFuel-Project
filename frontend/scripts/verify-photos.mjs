@@ -16,6 +16,7 @@ const requireBackend = createRequire(new URL('../../backend/package.json', impor
 const express = requireBackend('express');
 const jwt = requireBackend('jsonwebtoken');
 const app = express();
+app.locals.connectDB = async () => {};
 const dir = resolve(import.meta.dirname, '..');
 const output = process.env.VERIFY_OUTPUT;
 if (output) mkdirSync(output, { recursive: true });

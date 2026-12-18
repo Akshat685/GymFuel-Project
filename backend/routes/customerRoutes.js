@@ -1,9 +1,10 @@
 import { requireAuth } from '../middleware/requireAuth.js';
+import { requireDatabase } from '../config/db.js';
 import express from 'express';
 import { createCustomer, getCustomers, getCustomerById, updateCustomer, deleteCustomer } from '../controllers/customerController.js';
 
 const router = express.Router();
-router.use(requireAuth);
+router.use(requireAuth, requireDatabase);
 
 // Create a new customer
 router.post('/', createCustomer);
@@ -21,4 +22,3 @@ router.put('/:id', updateCustomer);
 router.delete('/:id', deleteCustomer);
 
 export default router;
- 
