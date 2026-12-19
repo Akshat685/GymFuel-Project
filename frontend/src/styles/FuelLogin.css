@@ -56,48 +56,48 @@
   isolation: isolate;
   user-select: none;
 }
-.fuel-stage[data-scene-state='ready'] {
+.fuel-orbit {
   cursor: grab;
-  touch-action: pan-y pinch-zoom;
+  touch-action: pinch-zoom;
 }
-.fuel-stage[data-scene-state='ready']:active {
+.fuel-orbit:active {
   cursor: grabbing;
 }
+.fuel-orbit,
 .fuel-canvas,
 .fuel-poster {
   position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.fuel-canvas {
+  top: 0;
   width: auto;
   height: 100%;
   aspect-ratio: 4/5;
   max-width: 100%;
   left: 50%;
-  right: auto;
   transform: translateX(-50%);
-  opacity: 0;
-  transition: opacity 0.25s;
 }
+.fuel-canvas,
+.fuel-poster {
+  pointer-events: none;
+}
+.fuel-orbit,
+.fuel-canvas {
+  visibility: hidden;
+}
+.fuel-stage[data-scene-state='ready'] .fuel-orbit,
 .fuel-stage[data-scene-state='ready'] .fuel-canvas {
-  opacity: 1;
+  visibility: visible;
 }
 .fuel-poster {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-bottom: 12px;
-  transition: opacity 0.25s;
+  overflow: hidden;
 }
-.fuel-poster--hidden {
-  opacity: 0;
-}
+/* Match the camera's fixed vertical field of view on wide and narrow stages. */
 .fuel-poster img {
-  height: 94%;
+  position: absolute;
+  left: 50%;
+  height: 100%;
   width: auto;
-  transform: rotate(13deg);
-  filter: drop-shadow(-5px 12px 16px #0008);
+  max-width: none;
+  transform: translateX(-50%);
 }
 .fuel-scene-controls {
   position: absolute;
@@ -196,9 +196,6 @@
   display: grid;
   gap: 22px;
   margin-top: clamp(24px, 4vh, 42px);
-}
-.access-content > .notice {
-  margin-top: 18px;
 }
 .access-field label {
   display: block;
@@ -382,6 +379,7 @@
     width: 52%;
     margin: 0;
   }
+  .fuel-orbit,
   .fuel-poster,
   .fuel-canvas {
     left: -13%;
@@ -389,12 +387,6 @@
     width: 100%;
     aspect-ratio: auto;
     transform: none;
-  }
-  .fuel-poster img {
-    height: 92%;
-  }
-  .fuel-poster {
-    padding: 0;
   }
   .fuel-scene-controls {
     right: 5px;
@@ -454,9 +446,6 @@
   .fuel-stage {
     inset-block: 21px;
     width: 52%;
-  }
-  .fuel-poster img {
-    height: 78%;
   }
   .headline {
     font-size: 7.15vw;

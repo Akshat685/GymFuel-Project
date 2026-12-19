@@ -1,13 +1,11 @@
 import React, { Component, lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { LuRotateCcw, LuRotateCw, LuPause, LuPlay, LuRefreshCcw } from 'react-icons/lu';
-import smallPoster from '../../images/gymfuel-shaker-small.webp';
-import shakerPoster from '../../images/gymfuel-shaker.webp';
+import openingFrame from '../../images/shaker-first-frame.webp';
 
 const FuelScene = lazy(() => import('./FuelScene'));
 
 export function canRenderScene() {
-  if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-    return false;
+  if (!window.IntersectionObserver) return false;
   if (
     navigator.connection?.saveData ||
     navigator.deviceMemory <= 2 ||
@@ -42,15 +40,13 @@ class SceneBoundary extends Component {
 export default function FuelHero() {
   const container = useRef(null);
   const motion = useRef({
-    x: 0,
-    y: 0,
-    spin: 0,
-    velocity: 0,
-    drag: false,
-    lastX: 0,
+    yaw: 0,
+    pitch: 0,
+    inspecting: false,
+    drag: null,
     scroll: 0,
-    shine: 0,
   });
+  const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [enabled, setEnabled] = useState(false);
   const [active, setActive] = useState(false);
   const [ready, setReady] = useState(false);
@@ -63,6 +59,7 @@ export default function FuelHero() {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     const connection = navigator.connection;
     const update = () => {
+      setReduced(media.matches);
       const available = canRenderScene();
       setEnabled(available);
       if (!available) setReady(false);
@@ -79,6 +76,7 @@ export default function FuelHero() {
       };
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      if (visible) setRequested(true);
       sync();
     });
     observer.observe(container.current);
@@ -101,75 +99,77 @@ export default function FuelHero() {
       window.removeEventListener('scroll', scroll);
     };
   }, []);
-  useEffect(() => {
-    if (!enabled || !active || requested) return;
-    if ('requestIdleCallback' in window) {
-      const handle = window.requestIdleCallback(() => setRequested(true), { timeout: 1200 });
-      return () => window.cancelIdleCallback(handle);
-    }
-    const handle = window.setTimeout(() => setRequested(true), 250);
-    return () => window.clearTimeout(handle);
-  }, [enabled, active, requested]);
   const live = enabled && !failed;
-  const move = (event) => {
-    if (!ready || !live || paused || event.target.closest('button')) return;
-    const rect = container.current.getBoundingClientRect();
+  const orient = useCallback((yaw, pitch, inspecting = true) => {
     const state = motion.current;
-    state.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-    state.y = ((event.clientY - rect.top) / rect.height) * 2 - 1;
-    state.shine = 1;
-    if (state.drag) {
-      state.velocity = Math.max(-0.07, Math.min(0.07, (event.clientX - state.lastX) * 0.007));
-      state.spin += state.velocity;
-      state.lastX = event.clientX;
+    state.yaw = yaw;
+    state.pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, pitch));
+    state.inspecting = inspecting;
+    state.invalidate?.();
+  }, []);
+  const center = useCallback(() => {
+    motion.current.drag = null;
+    orient(0, 0, false);
+  }, [orient]);
+  useEffect(() => {
+    if (paused) return;
+    window.addEventListener('blur', center);
+    return () => window.removeEventListener('blur', center);
+  }, [center, paused]);
+
+  const move = (event) => {
+    if (paused || !event.isPrimary) return;
+    const { drag } = motion.current;
+    if (!drag && event.pointerType === 'touch') return;
+    const box = event.currentTarget.getBoundingClientRect();
+    if (drag) {
+      const yaw = drag.yaw + ((event.clientX - drag.x) / box.width) * Math.PI * 2;
+      const pitch = drag.pitch - ((event.clientY - drag.y) / box.height) * Math.PI;
+      orient(yaw, pitch);
+      return;
     }
+    // The center is the label. Reach the back before the cursor leaves the bottle.
+    const x = ((event.clientX - box.left) / box.width - 0.5) / 0.32;
+    const y = (0.5 - (event.clientY - box.top) / box.height) / 0.44;
+    orient(Math.max(-1, Math.min(1, x)) * Math.PI, y * Math.abs(y) * Math.PI / 2);
   };
   const release = () => {
-    motion.current.drag = false;
+    motion.current.drag = null;
   };
   const reset = () => {
-    Object.assign(motion.current, { x: 0, y: 0, spin: 0, velocity: 0, drag: false, shine: 0 });
+    center();
     setPaused(false);
   };
+  const pauseButton = (
+    <button
+      type="button"
+      aria-label={paused ? 'Resume shaker animation' : 'Pause shaker animation'}
+      aria-pressed={paused}
+      onClick={() => {
+        release();
+        setPaused((value) => !value);
+      }}
+    >
+      {paused ? <LuPlay /> : <LuPause />}
+    </button>
+  );
   return (
     <div
       ref={container}
       className="fuel-stage"
       data-scene-state={live ? (ready ? 'ready' : 'loading') : 'poster'}
-      onPointerMove={move}
-      onPointerDown={(event) => {
-        if (!live || paused || event.target.closest('button')) return;
-        motion.current.drag = true;
-        motion.current.lastX = event.clientX;
-        motion.current.velocity = 0;
-        event.currentTarget.setPointerCapture(event.pointerId);
-      }}
-      onLostPointerCapture={release}
-      onPointerUp={release}
-      onPointerCancel={release}
-      onPointerLeave={() => {
-        motion.current.x = 0;
-        motion.current.y = 0;
-        motion.current.shine = 0;
-        release();
-      }}
     >
-      <div className={`fuel-poster ${live && ready ? 'fuel-poster--hidden' : ''}`} aria-hidden="true">
-        <img
-          src={shakerPoster}
-          srcSet={`${smallPoster} 288w, ${shakerPoster} 512w`}
-          sizes="(max-width: 500px) 150px, (max-width: 760px) 202px, 512px"
-          width="512"
-          height="768"
-          alt=""
-          draggable={false}
-        />
-      </div>
+      {(!live || !ready) && (
+        <div className="fuel-poster" aria-hidden="true">
+          <img src={openingFrame} width="900" height="1125" alt="" draggable={false} />
+        </div>
+      )}
       {live && requested && (
         <SceneBoundary onFailure={onFailure}>
           <Suspense fallback={null}>
             <FuelScene
               active={active && !paused}
+              reduced={reduced}
               motion={motion}
               onReady={onReady}
               onFailure={onFailure}
@@ -177,6 +177,23 @@ export default function FuelHero() {
           </Suspense>
         </SceneBoundary>
       )}
+      <div
+        className="fuel-orbit"
+        aria-hidden="true"
+        onPointerMove={move}
+        onPointerDown={(event) => {
+          if (paused || !event.isPrimary || event.button !== 0) return;
+          const { yaw, pitch } = motion.current;
+          motion.current.drag = { x: event.clientX, y: event.clientY, yaw, pitch };
+          event.currentTarget.setPointerCapture(event.pointerId);
+        }}
+        onLostPointerCapture={release}
+        onPointerUp={release}
+        onPointerCancel={center}
+        onPointerLeave={(event) => {
+          if (!paused && event.pointerType !== 'touch' && !motion.current.drag) center();
+        }}
+      />
       {live && ready && (
         <div className="fuel-scene-controls" role="group" aria-label="Shaker view controls">
           <button
@@ -184,7 +201,7 @@ export default function FuelHero() {
             disabled={paused}
             aria-label="Rotate shaker left"
             onClick={() => {
-              motion.current.spin -= 0.5;
+              orient(motion.current.yaw - Math.PI / 2, motion.current.pitch);
             }}
           >
             <LuRotateCcw />
@@ -194,22 +211,12 @@ export default function FuelHero() {
             disabled={paused}
             aria-label="Rotate shaker right"
             onClick={() => {
-              motion.current.spin += 0.5;
+              orient(motion.current.yaw + Math.PI / 2, motion.current.pitch);
             }}
           >
             <LuRotateCw />
           </button>
-          <button
-            type="button"
-            aria-label={paused ? 'Resume shaker animation' : 'Pause shaker animation'}
-            aria-pressed={paused}
-            onClick={() => {
-              release();
-              setPaused((value) => !value);
-            }}
-          >
-            {paused ? <LuPlay /> : <LuPause />}
-          </button>
+          {pauseButton}
           <button type="button" aria-label="Reset shaker view" onClick={reset}>
             <LuRefreshCcw />
           </button>
@@ -217,7 +224,7 @@ export default function FuelHero() {
       )}
       {live && ready && (
         <span className="fuel-drag-hint" aria-hidden="true">
-          DRAG TO EXPLORE
+          HOVER OR DRAG TO ROTATE
         </span>
       )}
       <div className="fuel-stage__caption">

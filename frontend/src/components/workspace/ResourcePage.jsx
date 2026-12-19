@@ -11,9 +11,9 @@ import {
   LuPencil,
   LuPlus,
   LuTrash2,
-  LuX,
 } from 'react-icons/lu';
 import { Notice } from '../ui';
+import { useToast } from '../Toast';
 import CustomerTable from './CustomerTable';
 import Choice from './Choice';
 import { Ingredient, CategoryCover } from './RecordArt';
@@ -109,7 +109,7 @@ export default function ResourcePage({ config, filter, toolbar, filterKey }) {
 }
 
 function RecordList({ config, filter, toolbar, records, loading, error, load }) {
-  const [notice, setNotice] = useState('');
+  const notify = useToast();
   const [action, setAction] = useState(null);
   const [query, setQuery] = useState('');
   const [choice, setChoice] = useState('');
@@ -143,7 +143,7 @@ function RecordList({ config, filter, toolbar, records, loading, error, load }) 
     search.current.focus();
   }
   function done(message) {
-    setNotice(message);
+    notify(message);
     if (!action.record) {
       setQuery('');
       setChoice('');
@@ -163,18 +163,6 @@ function RecordList({ config, filter, toolbar, records, loading, error, load }) 
           <LuPlus aria-hidden size={18} /> Add {config.singular.toLowerCase()}
         </button>
       </PageHeading>
-      {notice && (
-        <Notice
-          kind="good"
-          action={
-            <button aria-label="Dismiss" onClick={() => setNotice('')}>
-              <LuX />
-            </button>
-          }
-        >
-          {notice}
-        </Notice>
-      )}
       {toolbar}
       <div className="toolbar">
         <label className="search-field">

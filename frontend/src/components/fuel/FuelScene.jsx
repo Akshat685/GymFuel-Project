@@ -1,7 +1,6 @@
-import React, { lazy, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Canvas, extend, useFrame, useLoader, useThree } from '@react-three/fiber';
 import {
-  CanvasTexture,
   CatmullRomCurve3,
   CubeUVReflectionMapping,
   DataTexture,
@@ -12,19 +11,21 @@ import {
   MathUtils,
   Object3D,
   RGBAFormat,
-  SRGBColorSpace,
   Vector2,
   Vector3,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import studioMap from './studio-map.json';
 import { PerformanceMonitor } from '@react-three/drei/core/PerformanceMonitor';
+import BottleFinish, { useLidProjection } from './BottleFinish';
 
 // Keep GLB decoders out of the procedural scene's download and startup path.
 const FuelModel = lazy(() => import('./FuelModel'));
 
 // One-line asset swap: set a centered, ~2.8-unit tall optimized GLB URL here.
 const MODEL_URL = null;
+const CAMERA_DISTANCE = 13.1;
+const REST_TILT = -13 * Math.PI / 180;
 extend({ RoundedBoxGeometry });
 
 function StudioLighting() {
@@ -46,7 +47,7 @@ function StudioLighting() {
     map.colorSpace = LinearSRGBColorSpace;
     map.needsUpdate = true;
     scene.environment = map;
-    scene.environmentIntensity = 0.65;
+    scene.environmentIntensity = 0.22;
     return () => {
       scene.environment = null;
       map.dispose();
@@ -54,10 +55,11 @@ function StudioLighting() {
   }, [buffer, scene]);
   return (
     <>
-      <hemisphereLight args={['#f5f8ff', '#263965', 0.55]} />
-      <directionalLight position={[-6, 3, 2]} intensity={3.4} color="#fffaff" />
-      <directionalLight position={[-3, 2, -4]} intensity={3} color="#b6ceff" />
-      <directionalLight position={[3, 1, -4]} intensity={10} color="#359aff" />
+      <hemisphereLight args={['#fff9f5', '#172356', 0.45]} />
+      <directionalLight position={[-6, 4, 2]} intensity={1.95} color="#fff3e6" />
+      <directionalLight position={[-2, 6, 1]} intensity={1.35} color="#fffbf6" />
+      <directionalLight position={[-4, 1, -3]} intensity={3.5} color="#f1efeb" />
+      <directionalLight position={[4, 0, -4]} intensity={8} color="#008dff" />
     </>
   );
 }
@@ -65,32 +67,41 @@ function StudioLighting() {
 // Radii and heights in model space, from the bottom of each part to the top.
 const profile = (points) => points.map(([radius, y]) => new Vector2(radius, y));
 const foot = profile([
-  [0, -1.43],
+  [0, -1.396],
+  [0.23, -1.396],
+  [0.24, -1.402],
+  [0.265, -1.402],
+  [0.275, -1.396],
+  [0.33, -1.396],
+  [0.35, -1.426],
   [0.37, -1.43],
-  [0.405, -1.423],
-  [0.43, -1.405],
-  [0.442, -1.38],
-  [0.449, -1.24],
-  [0.445, -1.226],
-  [0.43, -1.22],
+  [0.404, -1.421],
+  [0.424, -1.398],
+  [0.432, -1.36],
+  [0.437, -1.25],
+  [0.433, -1.239],
+  [0.425, -1.234],
+  [0.425, -1.219],
 ]);
 const collar = profile([
   [0.5, 0.682],
-  [0.53, 0.685],
-  [0.542, 0.693],
-  [0.548, 0.752],
-  [0.54, 0.764],
-  [0.51, 0.766],
+  [0.522, 0.686],
+  [0.524, 0.692],
+  [0.524, 0.75],
+  [0.518, 0.754],
+  [0.506, 0.76],
 ]);
 const lid = profile([
   [0, 0.758],
-  [0.515, 0.758],
-  [0.545, 0.774],
-  [0.55, 0.79],
-  [0.544, 0.99],
-  [0.534, 1.028],
-  [0.51, 1.06],
-  [0.475, 1.075],
+  [0.502, 0.758],
+  [0.52, 0.771],
+  [0.524, 0.779],
+  [0.522, 0.79],
+  [0.517, 0.794],
+  [0.517, 0.984],
+  [0.51, 1.018],
+  [0.487, 1.05],
+  [0.465, 1.067],
   [0.432, 1.078],
   [0.405, 1.09],
   [0.35, 1.145],
@@ -99,81 +110,51 @@ const lid = profile([
   [0, 1.19],
 ]);
 const spout = profile([
-  [0.23, 1.045],
-  [0.211, 1.13],
-  [0.205, 1.265],
+  [0.231, 1.038],
+  [0.218, 1.126],
+  [0.218, 1.145],
+  [0.211, 1.149],
+  [0.215, 1.154],
+  [0.206, 1.265],
   [0.198, 1.284],
   [0, 1.284],
 ]);
 const flipTop = profile([
   [0, -0.033],
   [0.213, -0.033],
-  [0.232, -0.024],
-  [0.236, 0.015],
-  [0.223, 0.03],
-  [0.18, 0.035],
-  [0, 0.035],
+  [0.232, -0.026],
+  [0.236, -0.007],
+  [0.232, 0.01],
+  [0.206, 0.023],
+  [0.17, 0.029],
+  [0, 0.029],
 ]);
 const handle = new CatmullRomCurve3(
   [
-    [0.29, 1.12, 0],
-    [0.48, 1.29, 0],
-    [0.65, 1.35, 0],
-    [0.764, 1.316, 0],
-    [0.797, 1.206, 0],
-    [0.735, 1.08, 0],
-    [0.61, 0.98, 0],
-    [0.49, 0.89, 0],
+    [0.32, 1.113, 0],
+    [0.49, 1.292, 0],
+    [0.654, 1.345, 0],
+    [0.737, 1.304, 0],
+    [0.725, 1.206, 0],
+    [0.65, 1.079, 0],
+    [0.58, 1.008, 0],
+    [0.457, 0.955, 0],
   ].map((point) => new Vector3(...point)),
 );
 
-function createBottleTexture() {
-  const canvas = document.createElement('canvas');
-  canvas.width = 1024;
-  canvas.height = 640;
-  const ctx = canvas.getContext('2d');
-  const paint = ctx.createLinearGradient(0, 0, 0, canvas.height);
-  paint.addColorStop(0, '#06103a');
-  paint.addColorStop(0.035, '#0b35a8');
-  paint.addColorStop(0.92, '#072985');
-  paint.addColorStop(1, '#041649');
-  ctx.fillStyle = paint;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.font = '900 100px "Arial Black", Arial, sans-serif';
-  ctx.fillStyle = ctx.strokeStyle = '#f8fbff';
-  ctx.lineWidth = 4;
-  ctx.textAlign = 'center';
-  ctx.translate(512, 212);
-  ctx.transform(1, 0, -0.26, 1, 0, 0);
-  for (const [word, y] of [
-    ['GYM', 0],
-    ['FUEL', 88],
-  ]) {
-    ctx.save();
-    ctx.scale(275 / ctx.measureText(word).width, 1);
-    ctx.strokeText(word, 0, y);
-    ctx.fillText(word, 0, y);
-    ctx.restore();
-  }
-  const map = new CanvasTexture(canvas);
-  map.colorSpace = SRGBColorSpace;
-  return map;
-}
-
-function BottleFinish() {
-  // Compile the first material with its map attached, even on a cold start.
-  const [texture] = useState(createBottleTexture);
-  useEffect(() => () => texture.dispose(), [texture]);
-  return <meshStandardMaterial map={texture} metalness={0.39} roughness={0.33} />;
-}
-
-function Shaker() {
+function Shaker({ model }) {
+  const { project, viewToBottle } = useLidProjection();
+  useFrame(({ camera }) => {
+    model.current.updateMatrixWorld();
+    camera.updateMatrixWorld();
+    viewToBottle.copy(model.current.matrixWorld).invert().multiply(camera.matrixWorld);
+  });
   const ribs = useRef();
   useLayoutEffect(() => {
     const rib = new Object3D();
     for (let i = 0; i < ribs.current.count; i++) {
       const angle = (i / ribs.current.count) * Math.PI * 2;
-      rib.position.set(Math.sin(angle) * 0.544, 0.909, Math.cos(angle) * 0.544);
+      rib.position.set(Math.sin(angle) * 0.516, 0.916, Math.cos(angle) * 0.516);
       rib.rotation.set(0, angle, 0);
       rib.rotateX(-0.036);
       rib.updateMatrix();
@@ -185,56 +166,64 @@ function Shaker() {
   return (
     <>
       <mesh position={[0, -0.265, 0]}>
-        <cylinderGeometry args={[0.534, 0.448, 1.93, 64, 1, false, Math.PI]} />
+        <cylinderGeometry args={[0.522, 0.437, 1.93, 128, 1, true, Math.PI]} />
         <BottleFinish />
       </mesh>
       <mesh>
         <latheGeometry args={[foot, 64]} />
-        <meshStandardMaterial color="#072677" metalness={0.45} roughness={0.36} />
+        <BottleFinish base />
       </mesh>
       <mesh>
         <latheGeometry args={[collar, 64]} />
-        <meshStandardMaterial color="#e2e4eb" metalness={0.91} roughness={0.24} />
+        <meshStandardMaterial onBeforeCompile={project} color="#dcd4d0" metalness={0.88} roughness={0.23} envMapIntensity={0.57} />
       </mesh>
       <mesh>
         <latheGeometry args={[lid, 64]} />
-        <meshStandardMaterial color="#16171d" roughness={0.38} />
+        <meshStandardMaterial onBeforeCompile={project} color="#1b191b" roughness={0.58} />
       </mesh>
       <instancedMesh ref={ribs} args={[null, null, 18]}>
-        <roundedBoxGeometry args={[0.054, 0.215, 0.041, 1, 0.015]} />
-        <meshStandardMaterial color="#1b1c23" roughness={0.39} />
+        <roundedBoxGeometry args={[0.058, 0.225, 0.034, 2, 0.014]} />
+        <meshStandardMaterial onBeforeCompile={project} color="#1b191c" roughness={0.56} />
       </instancedMesh>
-      <group rotation={[0, 0.41, 0]}>
+      <group rotation={[0, 0.2, 0]}>
         <mesh>
-          <tubeGeometry args={[handle, 36, 0.061, 12, false]} />
-          <meshStandardMaterial color="#16171d" roughness={0.4} />
+          <tubeGeometry args={[handle, 40, 0.052, 20, false]} />
+          <meshStandardMaterial onBeforeCompile={project} color="#151416" roughness={0.49} />
         </mesh>
         <mesh position={[-0.258, 0, 0]}>
           <latheGeometry args={[spout, 40]} />
-          <meshStandardMaterial color="#111217" roughness={0.55} />
+          <meshStandardMaterial onBeforeCompile={project} color="#111217" roughness={0.55} />
         </mesh>
-        <mesh position={[-0.274, 1.32, 0]}>
+        <mesh position={[-0.265, 1.316, 0]} rotation={[0, 0, 0.09]}>
           <latheGeometry args={[flipTop, 40]} />
-          <meshStandardMaterial color="#134ae2" roughness={0.29} />
+          <meshStandardMaterial onBeforeCompile={project} color="#0634ba" roughness={0.42} />
         </mesh>
-        <mesh position={[0.018, 1.298, 0]} rotation={[0, 0, -0.17]}>
-          <roundedBoxGeometry args={[0.43, 0.071, 0.23, 3, 0.034]} />
-          <meshStandardMaterial color="#1142db" roughness={0.31} />
+        <mesh position={[0.025, 1.285, 0]} rotation={[0, 0, -0.245]}>
+          <roundedBoxGeometry args={[0.352, 0.073, 0.23, 3, 0.035]} />
+          <meshStandardMaterial onBeforeCompile={project} color="#0634ba" roughness={0.42} />
         </mesh>
+        <group position={[-0.31, 1.34, 0]} rotation={[0, 0, 0.09]}>
+          {[-2, -1, 0, 1, 2].map((i) => (
+            <mesh key={i} position={[i * 0.047, 0, 0]}>
+              <roundedBoxGeometry args={[0.022, 0.019, 0.27 - Math.abs(i) * 0.031, 1, 0.009]} />
+              <meshStandardMaterial onBeforeCompile={project} color="#0b3fbb" roughness={0.46} />
+            </mesh>
+          ))}
+        </group>
         <mesh position={[0.18, 1.199, 0]}>
           <roundedBoxGeometry args={[0.132, 0.205, 0.296, 3, 0.064]} />
-          <meshStandardMaterial color="#1b1c22" roughness={0.38} />
+          <meshStandardMaterial onBeforeCompile={project} color="#1b1c22" roughness={0.38} />
         </mesh>
         <mesh position={[0.18, 1.24, 0]} rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[0.033, 0.033, 0.307, 24]} />
-          <meshStandardMaterial color="#d8d9de" metalness={0.84} roughness={0.25} />
+          <meshStandardMaterial onBeforeCompile={project} color="#d8d9de" metalness={0.84} roughness={0.25} />
         </mesh>
       </group>
     </>
   );
 }
 
-function Lifecycle({ onReady, onFailure }) {
+function Lifecycle({ onCompiled, onReady, onFailure }) {
   const { gl, scene, camera } = useThree();
   useEffect(() => {
     const lost = (event) => {
@@ -243,21 +232,31 @@ function Lifecycle({ onReady, onFailure }) {
     };
     gl.domElement.addEventListener('webglcontextlost', lost);
     let cancelled = false;
+    const previous = scene.onAfterRender;
+    const reveal = (...args) => {
+      scene.onAfterRender = previous;
+      previous.apply(scene, args);
+      onReady();
+    };
     const compile = gl.extensions.has('KHR_parallel_shader_compile')
       ? gl.compileAsync(scene, camera)
       : Promise.resolve().then(() => gl.compile(scene, camera));
     compile
       .then(() => {
-        if (!cancelled) onReady();
+        if (cancelled) return;
+        // Compiling shaders doesn't draw the bottle. Keep the poster until the first draw.
+        scene.onAfterRender = reveal;
+        onCompiled(true);
       })
       .catch(() => {
         if (!cancelled) onFailure();
       });
     return () => {
       cancelled = true;
+      if (scene.onAfterRender === reveal) scene.onAfterRender = previous;
       gl.domElement.removeEventListener('webglcontextlost', lost);
     };
-  }, [gl, scene, camera, onReady, onFailure]);
+  }, [gl, scene, camera, onCompiled, onReady, onFailure]);
   return null;
 }
 
@@ -286,7 +285,7 @@ function PerformanceProbe() {
   return null;
 }
 
-export default function FuelScene({ active, motion, onReady, onFailure }) {
+export default function FuelScene({ active, reduced, motion, onReady, onFailure }) {
   const [mobile, setMobile] = useState(
     () => window.matchMedia('(max-width: 700px), (pointer: coarse)').matches,
   );
@@ -301,16 +300,12 @@ export default function FuelScene({ active, motion, onReady, onFailure }) {
     return () => query.removeEventListener('change', change);
   }, []);
   const [compiled, setCompiled] = useState(false);
-  const ready = useCallback(() => {
-    setCompiled(true);
-    onReady();
-  }, [onReady]);
   return (
     <div className="fuel-canvas" aria-hidden="true">
       <Canvas
-        frameloop={active && compiled ? 'always' : 'never'}
+        frameloop={!active || !compiled ? 'never' : reduced ? 'demand' : 'always'}
         dpr={dpr}
-        camera={{ position: [0, 0.3, 5.3], fov: 36 }}
+        camera={{ position: [0, 0, CAMERA_DISTANCE], fov: 14 }}
         gl={{ alpha: true, antialias: !mobile, powerPreference: 'low-power' }}
       >
         <PerformanceMonitor
@@ -323,42 +318,55 @@ export default function FuelScene({ active, motion, onReady, onFailure }) {
         />
         {import.meta.env.DEV && <PerformanceProbe />}
         <StudioLighting />
-        <MotionRig motion={motion} active={active} />
-        <Lifecycle onReady={ready} onFailure={onFailure} />
+        <MotionRig motion={motion} active={active} reduced={reduced} />
+        <Lifecycle onCompiled={setCompiled} onReady={onReady} onFailure={onFailure} />
       </Canvas>
     </div>
   );
 }
 
-function MotionRig({ motion, active }) {
+function MotionRig({ motion, active, reduced }) {
   const model = useRef();
-  const reveal = useRef();
   const elapsed = useRef(0);
+  const invalidate = useThree((state) => state.invalidate);
+  useEffect(() => {
+    const state = motion.current;
+    if (!reduced || !active) return;
+    state.invalidate = invalidate;
+    invalidate();
+    return () => { delete state.invalidate; };
+  }, [motion, active, reduced, invalidate]);
   useFrame(({ camera }, rawDelta) => {
     const dt = Math.min(rawDelta, 0.05);
     elapsed.current += dt;
-    const state = motion.current;
-    if (!state.drag) {
-      state.spin += state.velocity * dt * 60;
-      state.velocity *= Math.exp(-5 * dt);
+    const { yaw, pitch, inspecting, scroll } = motion.current;
+    const damp = (from, to) => reduced ? to : MathUtils.damp(from, to, 12, dt);
+    const { rotation, position } = model.current;
+    // Turn around the bottle's own axis before tipping it toward the camera.
+    // The shortest angular distance avoids unwinding after several turns.
+    const delta = yaw - rotation.y;
+    const turn = Math.atan2(Math.sin(delta), Math.cos(delta));
+    rotation.set(
+      damp(rotation.x, pitch + 0.025 * Math.cos(pitch)),
+      reduced ? yaw : rotation.y + damp(0, turn),
+      REST_TILT,
+      'ZXY',
+    );
+    if (import.meta.env.DEV && window.__fuelMetrics) {
+      window.__fuelMetrics.view = {
+        yaw: Math.atan2(Math.sin(rotation.y), Math.cos(rotation.y)),
+        pitch: rotation.x,
+      };
     }
-    const damp = (from, to, speed = 4) => MathUtils.damp(from, to, speed, dt);
-    model.current.rotation.x = damp(model.current.rotation.x, 0.1 + state.y * 0.11);
-    model.current.rotation.y = damp(model.current.rotation.y, state.x * 0.2 + state.spin);
-    model.current.rotation.z = damp(model.current.rotation.z, -0.22 + state.x * 0.035);
-    model.current.position.y = 0.085 + Math.sin(elapsed.current * 0.8) * 0.035;
-    camera.position.z = damp(camera.position.z, 5.3 - state.scroll * 0.12);
-    camera.position.x = damp(camera.position.x, state.x * 0.1);
-    camera.lookAt(0, 0, 0);
-    reveal.current.position.set(state.x * 2, 1 - state.y * 2, 3);
-    reveal.current.intensity = damp(reveal.current.intensity, state.shine * 6);
-  });
+    const float = reduced || inspecting ? 0 : Math.sin(elapsed.current * 0.8) * 0.019;
+    position.y = damp(position.y, 0.015 + float);
+    // Leave clearance for the carry loop as it turns toward the lens.
+    const distance = CAMERA_DISTANCE + 0.55 * Math.abs(Math.sin(rotation.y));
+    camera.position.z = damp(camera.position.z, distance - (reduced ? 0 : scroll * 0.12));
+  }, -1); // Set the pose before sampling the lid projection, including on-demand frames.
   return (
-    <>
-      <pointLight ref={reveal} intensity={0} distance={7} color="#b9d3ff" />
-      <group ref={model} rotation={[0.1, 0, -0.22]} position={[0, 0.085, 0]}>
-        {MODEL_URL ? <FuelModel url={MODEL_URL} active={active} /> : <Shaker />}
-      </group>
-    </>
+    <group ref={model} rotation={[0.025, 0, REST_TILT]} position={[0, 0.015, 0]}>
+      {MODEL_URL ? <FuelModel url={MODEL_URL} active={active} /> : <Shaker model={model} />}
+    </group>
   );
 }

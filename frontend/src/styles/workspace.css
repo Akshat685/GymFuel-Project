@@ -8,6 +8,39 @@
 .workspace.compact {
   --rail: 84px;
 }
+.MuiDialog-paper.signout-dialog {
+  margin: 16px;
+  width: min(408px, calc(100% - 32px));
+  border-radius: var(--radius);
+  padding: clamp(20px, 5vw, 28px);
+}
+.signout-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--accent);
+}
+.signout-dialog h2 {
+  margin: 18px 0 8px;
+  font-size: 1.5rem;
+  letter-spacing: -0.035em;
+}
+.signout-dialog p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.signout-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+.signout-actions .btn {
+  flex: 1;
+}
 .rail {
   --focus: var(--accent);
   background: #121511;

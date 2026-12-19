@@ -15,6 +15,7 @@ import {
 import { login, signup, clearError } from '../redux/authSlice';
 import FuelHero from './fuel/FuelHero';
 import { Brand, Notice } from './ui';
+import { useToast } from './Toast';
 import '../styles/FuelLogin.css';
 
 function AccessField({ id, label, icon: Icon, children, ...props }) {
@@ -62,7 +63,7 @@ export default function CoachAccess({ registering = false }) {
   const busy = useSelector((s) => s.auth.loading);
   const [visible, setVisible] = useState(false);
   const [error, setError] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const notify = useToast();
   const title = registering ? 'Create an account.' : 'Welcome back.';
   const action = registering ? 'Create account' : 'Sign in';
   // A native skip link changes the hash and may clear the router's location state.
@@ -85,7 +86,6 @@ export default function CoachAccess({ registering = false }) {
     event.preventDefault();
     if (busy) return;
     setError('');
-    setSubmitted(true);
     const fields = new FormData(event.currentTarget);
     const username = fields.get('username')?.trim();
     const email = fields.get('email').trim();
@@ -101,13 +101,15 @@ export default function CoachAccess({ registering = false }) {
       request(registering ? { username, email, password } : { email, password }),
     );
     if (request.fulfilled.match(result)) {
-      if (registering) navigate('/', { state: { registered: true, from }, replace: true });
+      notify(registering ? 'Account created. Sign in to get started.' : 'Signed in successfully.');
+      if (registering) navigate('/', { state: { from }, replace: true });
       else navigate(from, { replace: true });
     } else
-      setError(
+      notify(
         typeof result.payload === 'string'
           ? result.payload
           : 'We couldn’t complete your request. Try again.',
+        'error',
       );
   }
   return (
@@ -133,9 +135,6 @@ export default function CoachAccess({ registering = false }) {
                 ? 'Join the shared GymFuel workspace. All accounts can view and edit the same records.'
                 : 'Sign in to manage customers and meal plans.'}
             </p>
-            {!registering && !submitted && state?.registered && (
-              <Notice kind="good">Account created. Sign in to get started.</Notice>
-            )}
             <form onSubmit={submit} aria-busy={busy}>
               {registering && (
                 <AccessField

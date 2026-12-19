@@ -13,6 +13,52 @@ const capture = page => {
     if (message.type() === 'warning') warnings.push(message.text());
   });
 };
+async function verifyOpeningFrame(page) {
+  // Hold the studio lighting so even a fast local refresh shows the loading state.
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  await page.route('**/fuel-studio.bin', async route => {
+    await gate;
+    await route.continue();
+  }, { times: 1 });
+  const poster = page.locator('.fuel-poster');
+  const canvas = page.locator('.fuel-canvas');
+  let bounds;
+  try {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('[data-scene-state="loading"]');
+    const image = poster.locator('img');
+    await image.evaluate(img => img.decode());
+    expect(await image.evaluate(img => img.currentSrc)).toContain('shaker-first-frame');
+    await page.evaluate(() => document.fonts.ready);
+    await expect(canvas).toBeHidden();
+    bounds = await poster.boundingBox();
+  } finally {
+    release();
+  }
+  await page.waitForSelector('[data-scene-state="ready"]', { timeout: 60000 });
+  await expect(poster).toHaveCount(0);
+  await expect(canvas).toBeVisible();
+  expect(await canvas.boundingBox()).toEqual(bounds);
+}
+async function verifyRotation(page) {
+  const box = await page.locator('.fuel-orbit').boundingBox();
+  for (const [x, y, yaw, pitch] of [
+    [.5, .5, 0, 0], [.66, .5, 90, 0], [.82, .5, 180, 0],
+    [.34, .5, -90, 0], [.5, .04, 0, 90], [.5, .96, 0, -90],
+  ]) {
+    await page.mouse.move(box.x + box.width * x, box.y + box.height * y);
+    await expect.poll(async () => {
+      const view = await page.evaluate(() => window.__fuelMetrics?.view);
+      if (!view) return Infinity;
+      const delta = view.yaw - yaw * Math.PI / 180;
+      return Math.max(Math.abs(Math.atan2(Math.sin(delta), Math.cos(delta))),
+        Math.abs(view.pitch - pitch * Math.PI / 180));
+    }, { timeout: 15000 }).toBeLessThan(.06);
+  }
+  await page.mouse.move(2, 2);
+  await expect.poll(() => page.evaluate(() => window.__fuelMetrics.view.pitch)).toBeCloseTo(.025, 2);
+}
 (async () => {
   fs.mkdirSync(outputDir, { recursive: true });
   const browser = await chromium.launch({ channel: 'chrome', headless: true, args });
@@ -26,12 +72,14 @@ const capture = page => {
       });
       await page.goto(`${baseURL}/?sceneDebug=1`);
       await page.waitForSelector('[data-scene-state="ready"]', { timeout: 60000 });
+      await verifyOpeningFrame(page);
       await page.waitForTimeout(8500);
       await page.screenshot({ path: `${outputDir}/${name}.png`, scale: 'css' });
       await page.screenshot({ path: `${outputDir}/${name}-full.png`, fullPage: true });
       result.scenarios[name] = await page.evaluate(() => ({ metrics: window.__fuelMetrics, cls: window.__cls, horizontalOverflow: document.documentElement.scrollWidth > window.innerWidth, canvasSize: {width: document.querySelector('canvas').width, height: document.querySelector('canvas').height} }));
       expect(result.scenarios[name].horizontalOverflow).toBe(false);
       const canvas = page.locator('.fuel-canvas canvas');
+      if (name === 'desktop') await verifyRotation(page);
       const a = await canvas.screenshot();
       await page.waitForTimeout(600);
       expect(a.equals(await canvas.screenshot())).toBe(false);
@@ -81,13 +129,23 @@ const capture = page => {
       capture(page);
       if (scenario === 'save-data') await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true, addEventListener() {}, removeEventListener() {} } }));
       if (scenario === 'low-end') await page.addInitScript(() => Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 2 }));
-      await page.goto(baseURL);
+      await page.goto(`${baseURL}/?sceneDebug=1`);
       await page.waitForTimeout(1500);
-      await expect(page.locator('.fuel-stage')).toHaveAttribute('data-scene-state', 'poster');
-      expect(await page.locator('canvas').count()).toBe(0);
+      const manual = scenario === 'reduced-motion';
+      await expect(page.locator('.fuel-stage')).toHaveAttribute('data-scene-state', manual ? 'ready' : 'poster');
+      expect(await page.locator('canvas').count()).toBe(manual ? 1 : 0);
       await expect(page.getByLabel('Email address')).toBeVisible();
       await page.screenshot({ path:`${outputDir}/${scenario}.png`, fullPage:true });
-      result.scenarios[scenario] = { poster: true, canvasCount: 0 };
+      if (manual) {
+        const initial = await page.evaluate(() => window.__fuelMetrics.frames);
+        await page.waitForTimeout(400);
+        expect(await page.evaluate(() => window.__fuelMetrics.frames)).toBe(initial);
+        await verifyRotation(page);
+        const frames = await page.evaluate(() => window.__fuelMetrics.frames);
+        await page.waitForTimeout(400);
+        expect(await page.evaluate(() => window.__fuelMetrics.frames)).toBe(frames);
+      }
+      result.scenarios[scenario] = { initialPoster: !manual, manual3D: manual };
       await page.close();
     }
     const page = await browser.newPage({ viewport: {width:390,height:844}, isMobile:true, hasTouch:true });

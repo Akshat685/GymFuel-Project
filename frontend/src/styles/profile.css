@@ -30,9 +30,6 @@
   color: var(--muted);
   margin-bottom: 6px;
 }
-.profile .notice {
-  margin-top: 20px;
-}
 .access-policy {
   background: var(--ink);
   color: white;

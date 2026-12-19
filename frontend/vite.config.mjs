@@ -3,6 +3,15 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
+  // Prepare lazy scene dependencies before the first local hover or render.
+  optimizeDeps: {
+    include: [
+      'three',
+      'three/addons/geometries/RoundedBoxGeometry.js',
+      '@react-three/fiber',
+      '@react-three/drei/core/PerformanceMonitor',
+    ],
+  },
   server: {
     host: '127.0.0.1',
     port: 3000,

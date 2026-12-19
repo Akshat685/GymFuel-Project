@@ -1,7 +1,7 @@
 import React, { Suspense, useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { ThemeProvider, Drawer, useMediaQuery } from '@mui/material';
+import { ThemeProvider, Dialog, Drawer, useMediaQuery } from '@mui/material';
 import {
   LuApple,
   LuArrowUpRight,
@@ -18,6 +18,7 @@ import {
 } from 'react-icons/lu';
 import { logout } from '../../redux/authSlice';
 import { Brand, Busy } from '../ui';
+import { useToast } from '../Toast';
 import theme from '../../theme/visionTheme';
 import '../../styles/directory.css';
 import '../../styles/recordEditor.css';
@@ -95,8 +96,10 @@ export default function AppShell() {
   const type = useNavigationType();
   const main = useRef(null);
   const dispatch = useDispatch();
+  const notify = useToast();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+  const [confirmSignOut, setConfirmSignOut] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const desktop = useMediaQuery('(min-width: 980px)');
   const reduce = useMediaQuery('(prefers-reduced-motion: reduce)');
@@ -104,6 +107,7 @@ export default function AppShell() {
   useEffect(() => {
     document.title = title + ' · GymFuel';
     setOpen(false);
+    setConfirmSignOut(false);
     if (type !== 'POP' && !location.hash) {
       main.current.focus({ preventScroll: true });
       window.scrollTo(0, 0);
@@ -145,17 +149,41 @@ export default function AppShell() {
               </span>
               <strong>{title}</strong>
             </div>
-            <button
-              className="exit"
-              onClick={() => {
-                dispatch(logout());
-                navigate('/', { replace: true });
-              }}
-            >
+            <button className="exit" aria-haspopup="dialog" onClick={() => setConfirmSignOut(true)}>
               <LuLogOut size={17} aria-hidden />
               Sign out
             </button>
           </header>
+          <Dialog
+            open={confirmSignOut}
+            onClose={() => setConfirmSignOut(false)}
+            aria-labelledby="signout-title"
+            aria-describedby="signout-description"
+            transitionDuration={reduce ? 0 : 180}
+            maxWidth="xs"
+            PaperProps={{ className: 'signout-dialog' }}
+          >
+            <span className="signout-icon" aria-hidden>
+              <LuLogOut size={23} />
+            </span>
+            <h2 id="signout-title">Sign out of GymFuel?</h2>
+            <p id="signout-description">You’ll need to sign in again to access your workspace.</p>
+            <div className="signout-actions">
+              <button className="btn outline" autoFocus onClick={() => setConfirmSignOut(false)}>
+                Cancel
+              </button>
+              <button
+                className="btn"
+                onClick={() => {
+                  dispatch(logout());
+                  notify('Signed out successfully.');
+                  navigate('/', { replace: true });
+                }}
+              >
+                Sign out
+              </button>
+            </div>
+          </Dialog>
           <main id="workspace-main" tabIndex={-1} ref={main}>
             <Suspense fallback={<Busy>Loading workspace…</Busy>}>
               <div key={location.pathname} className="route-view">

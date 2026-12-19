@@ -5,6 +5,7 @@ import FoodPhotoField from './FoodPhotoField';
 import { LuCheck, LuX, LuLoader2, LuTrash2 } from 'react-icons/lu';
 import { useDispatch } from 'react-redux';
 import { Notice } from '../ui';
+import { useToastSlot } from '../Toast';
 
 function fieldValue(record, path) {
   return path.split('.').reduce((value, key) => value?.[key], record);
@@ -97,6 +98,7 @@ export default function RecordDialog({ config, action, onClose, onDone }) {
   const [open, setOpen] = useState(true);
   const [draft, setDraft] = useState(() => draftFor(config, action.record));
   const [error, setError] = useState('');
+  const { notify, toast, dismiss: clearToast } = useToastSlot();
   const [busy, setBusy] = useState(false);
   const [processing, setProcessing] = useState(false);
   const deleting = action.remove;
@@ -105,6 +107,7 @@ export default function RecordDialog({ config, action, onClose, onDone }) {
   async function submit(event) {
     event.preventDefault();
     if (busy || processing || !open) return;
+    clearToast();
     const blank =
       !deleting &&
       config.fields.find((f) => !f.optional && !String(fieldValue(draft, f.key) ?? '').trim());
@@ -125,10 +128,14 @@ export default function RecordDialog({ config, action, onClose, onDone }) {
           : config.create(draft);
       await dispatch(request).unwrap();
       setOpen(false);
-      onDone(config.singular + ' ' + (deleting ? 'deleted' : draft._id ? 'updated' : 'added') + '.');
+      const actionText = deleting ? 'deleted' : draft._id ? 'updated' : 'added';
+      const photo =
+        deleting || draft.image === undefined ? '' : draft.image ? ' Photo saved.' : ' Photo removed.';
+      onDone(config.singular + ' ' + actionText + '.' + photo);
     } catch (e) {
       setBusy(false);
-      setError(typeof e === 'string' ? e : e?.message || 'Unable to save. Try again.');
+      const fallback = deleting ? 'Unable to delete. Try again.' : 'Unable to save. Try again.';
+      notify(typeof e === 'string' ? e : e?.message || fallback, 'error');
     }
   }
   const dismiss = () => {
@@ -173,6 +180,7 @@ export default function RecordDialog({ config, action, onClose, onDone }) {
             <LuX size={20} />
           </button>
         </header>
+        {toast}
         {error && <Notice kind="bad">{error}</Notice>}
         <DialogContent>
           {deleting && (

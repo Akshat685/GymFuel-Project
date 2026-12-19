@@ -1,20 +1,20 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
-import { LuCopy, LuArrowRight, LuCheck, LuUsers } from 'react-icons/lu';
-import { Notice } from '../components/ui';
+import { LuCopy, LuArrowRight, LuUsers } from 'react-icons/lu';
+import { useToast } from '../components/Toast';
 import { PageHeading } from '../components/workspace/ResourcePage';
 import '../styles/profile.css';
 
 export default function Profile() {
   const { username, email } = useSelector((s) => s.auth);
-  const [copied, setCopied] = useState(null);
+  const notify = useToast();
   async function copy() {
     try {
       await navigator.clipboard.writeText(email);
-      setCopied(true);
+      notify('Email address copied.');
     } catch {
-      setCopied(false);
+      notify('Couldn’t copy the address. Select your email and copy it manually.', 'error');
     }
   }
   return (
@@ -38,14 +38,8 @@ export default function Profile() {
           </dl>
           {email && (
             <button className="btn outline" onClick={copy}>
-              {copied ? <LuCheck /> : <LuCopy />}
-              {copied ? 'Copied' : 'Copy email address'}
+              <LuCopy /> Copy email address
             </button>
-          )}
-          {copied !== null && (
-            <Notice kind={copied ? 'good' : 'bad'}>
-              {copied ? 'Email address copied.' : 'Select your email address above to copy it manually.'}
-            </Notice>
           )}
         </section>
         <section className="access-policy panel">

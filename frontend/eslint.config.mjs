@@ -24,4 +24,8 @@ export default [
     },
   },
   { files: ['src/components/fuel/FuelScene.jsx', 'src/components/fuel/FuelModel.jsx'], rules: { 'react/no-unknown-property': 'off' } },
+  {
+    files: ['src/components/fuel/BottleFinish.jsx'],
+    rules: { 'react/no-unknown-property': ['error', { ignore: ['vertexShader', 'fragmentShader', 'uniforms'] }] },
+  },
 ];

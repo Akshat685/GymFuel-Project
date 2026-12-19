@@ -1,8 +1,9 @@
 # GymFuel 3D assets
 
 - Shaker model: original procedural geometry created for this project. No external model or texture downloads and no third-party asset attribution required. Uses the repository's licensing terms.
-- Label on the live model uses the system Arial Black or Arial font and the GymFuel wordmark. The system fonts used for the label are not bundled.
-- The login poster at `frontend/src/images/gymfuel-shaker.webp` is a transparent product image generated with OpenAI ImageGen for GymFuel and encoded as a 512 × 768 WebP. It stays visible while the live shaker loads and when motion, device or rendering settings disable WebGL.
+- The supplied 1024 × 1536 PNG at `frontend/src/images/gymfuel-shaker.png` provides the front texture for the 3D model. The sides, back and measuring scale are modeled in code. The projection in `BottleFinish.jsx` is calibrated to this image's crop and proportions.
+- Login and signup use `frontend/src/images/shaker-first-frame.webp` during loading and when WebGL is unavailable. After changing the model, lighting or opening pose, run `npm run build` followed by `node scripts/render-shaker.cjs` in `frontend` with Chrome installed. Rebuild to include the new frame.
+- Reduced motion keeps the model still until the user turns it. Devices without WebGL and devices using data saver keep the still image.
 - Studio lighting: generated locally with Three.js RoomEnvironment (MIT license) and baked into frontend/public/fuel-studio.bin. This is a static lighting map, not a render of the model. It is 688,128 bytes raw / 112,370 bytes gzip. Rebuild it from frontend with node scripts/bake-studio.cjs; metadata is saved in studio-map.json.
 - Three.js, React Three Fiber and Drei: MIT-licensed dependencies; dependency notices remain in the production bundle.
 
@@ -21,7 +22,6 @@ Refresh note (6 October 2026): the original procedural assets were retained. `Fu
 ## December 2026 visual update
 
 - OpenAI ImageGen generated the original campaign backgrounds. The chalk texture is in `frontend/src/images/chalk.webp` with a smaller `chalk-small.webp` for phones. The panoramic dashboard artwork is in `frontend/src/images/sprint.webp`. It depicts a fictional adult athlete. Neither image represents a customer or endorsement. FFmpeg created the local WebP encodings.
-- The responsive poster adds `frontend/src/images/gymfuel-shaker-small.webp` at 288 × 432. Its source is the existing 512 × 768 shaker poster.
 - The custom GymFuel mark is in `frontend/public/mark.svg`. Interface icons use the Lucide family via react-icons.
 - DM Sans Variable and Barlow Condensed ExtraBold Italic are served locally from Fontsource packages under the SIL Open Font License. Distribution notices live in [dm-sans.txt](frontend/public/licenses/dm-sans.txt) and [barlow-condensed.txt](frontend/public/licenses/barlow-condensed.txt).
 

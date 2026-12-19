@@ -1,0 +1,58 @@
+.fuel-toast {
+  --signal: var(--accent);
+  --toast-offset: 24px;
+  position: fixed;
+  z-index: var(--toast);
+  top: max(var(--toast-offset), env(safe-area-inset-top));
+  right: max(var(--toast-offset), env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: min(400px, calc(100vw - 32px));
+  max-height: 35dvh;
+  overflow: auto;
+  padding: 8px 8px 8px 18px;
+  border: 1px solid #ffffff24;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: white;
+  box-shadow: 0 12px 32px #10170e33, 0 2px 6px #10170e14;
+  font: 600 0.9375rem/1.45 var(--body);
+  animation: enter var(--normal) var(--ease);
+}
+.fuel-toast--error {
+  --signal: #ff918b;
+}
+.fuel-toast--info {
+  --signal: #99caff;
+}
+.fuel-toast > svg {
+  color: var(--signal);
+}
+.fuel-toast > span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.fuel-toast > button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--control);
+  color: #dce0d9;
+}
+.fuel-toast > button:hover,
+.fuel-toast > button:focus-visible {
+  background: #ffffff1f;
+  color: white;
+  outline-color: var(--signal);
+}
+@media (max-width: 600px) {
+  .fuel-toast {
+    --toast-offset: 16px;
+  }
+}
+#root[aria-hidden='true'] > .fuel-toast {
+  visibility: hidden;
+}
